@@ -1,0 +1,13 @@
+# w2 g105
+- main 0x001FD240 entryOskName_STAT_01__15OneSkinMgrClassFP11DATAENT_REQ: nomatch (11 B distintos: orden de cargas de los 3 args de ADXF_ReadNw32 [orig a2,a0,a1; mio a0,a1,a2] y sb/li -1 en slot de delay invertidos)
+- main 0x002017B0 __dt__19OverLapAfterPutTaskFv: nomatch (plantilla C con ptrs: 25 B distintos; mwcc deja nop en delay del primer beqz a0 y el orig lo rellena con lui; con clases C++ virtuales sale con delete y s1 extra)
+- main 0x00201840 __dt__15OverLapCtrlTaskFv: nomatch (misma plantilla que 0x2017B0, sin intentar por separado)
+- main 0x00203480 __dt__13NoGameHitTaskFv: nomatch (misma plantilla que 0x2017B0)
+- main 0x00203510 __dt__14GameScreenTaskFv: nomatch (misma plantilla que 0x2017B0)
+- main 0x0020D5F0 __dt__7BudTaskFv: nomatch (misma plantilla que 0x2017B0; vbptr en 0x140)
+- main 0x00215F60 checkRankIn__15RankingMgrClassFi: nomatch (i*=840 casa el prologo; faltan delay-slots con lui $at tras bne, mwcc deja 3 nops de mas: 140 B vs 128 B)
+- main 0x002202E0 __dt__18KomonoTrnRigidTaskFv: nomatch (misma plantilla que 0x2017B0)
+- main 0x002203C0 __dt__25TrnKomonoTumiageColliTaskFv: nomatch (misma plantilla que 0x2017B0)
+- shpmod 0x009D0400 __dt__15OriginalMotTaskFv: nomatch (misma plantilla que 0x2017B0, llama func_1A4220)
+- shpmod 0x009D0490 __dt__10DogKeyTaskFv: nomatch (misma plantilla que 0x2017B0, llama func_1A4220)
+- trnmod 0x009EBAC0 trn_09_init__12TrainingTaskFv: nomatch (53 B distintos: orig usa $t0 para idx y materializa &sel con lui compartido + dos addiu; mio asigna registros distintos)

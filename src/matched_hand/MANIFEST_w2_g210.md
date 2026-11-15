@@ -1,0 +1,5 @@
+# w2 g210 manifest
+- nomatch gamemod 0x00980640 opmp_strip_init__12TStage5WaterFP19tagNL_PF_StripParam: 36 B distintos; difiere orden prologo (move s3,a0 vs addiu s1), registros temporales del final del bucle (orig a2/a3/t0, mio v1/a0/a1) y f3 vs f1 en div.s.
+- nomatch main 0x001DD270 initBoss6B4MaskL__9FcvEffectFv: difiere scheduling (addiu a1,2 antes del sw 0x30; sw 0x28 en delay slot de getMotAnmAdrFcv en mio), orden de addiu t0 en setKey, y la copia de 3 floats de D_0026B018 (orig: lui+addiu v1 y 3 lwc1 seguidos; mio: lui $at por cada lwc1).
+- nomatch main 0x001E9300 init2__12FileMgrClassFv: el bucle de puesta a cero sale desenrollado x8 con i<0x11 en el orig; mi version con 8 sw explicitos casi iguala, difiere la posicion del addiu a0,8 (tras sw 0x18 en orig) y el segundo bucle (delay slot de beqz con lui, sll antes de addiu).
+- nomatch main 0x001E9EE0 SetTable__11FogCtrlTaskFP9FOG_PARAM: casi (struct y switch con casos 1,2,3 correctos, asm .word VU0); difiere el relleno de delay slots en la cadena de beq del switch (orig rellena con li siguiente, mio nop) y desplaza el resto 1 palabra.

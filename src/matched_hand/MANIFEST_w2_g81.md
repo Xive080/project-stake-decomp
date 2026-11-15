@@ -1,0 +1,13 @@
+# w2 g81 (grupo 81)
+- main 001E1240 ctrl__13FcvEffectTaskFv: match (c++)
+- main 001E4C70 BRANCHADR__13EventCtrlTaskFv: nomatch - solo difiere el orden de los dos li iniciales (a3=0 antes de t0=-1; mio al reves)
+- main 001FA5D0 motChangeDivKeep__12BodyMgrClassFP10MotObjTaski: nomatch - addiu v0,s0,0x70 se emite antes de sw s0,4(a0) (orden de 2 instrucciones)
+- main 001FB970 partsPut__15MotionPartsTaskFv: nomatch - vsqi/vlqd como .word bien; difiere solo el orden a1/a3 (addiu a3 va en el delay slot del jal en el original)
+- main 001FDBC0 freeOskBank__15OneSkinMgrClassFP11DATAENT_REQ: match (c++)
+- main 00202720 ChgMode__14GameScreenTaskFc: nomatch - 2 instrucciones: li a3,1 antes/despues de dsra32
+- main 0020AF90 addRescuePeopleNum__10PeopleTaskFv: nomatch - el li v1,10 va hoisteado antes del incremento en el original (5 instrucciones reordenadas)
+- main 00219840 threadCtrlLevelCheck__20SystemTaskLevelCheckFv: match (c++)
+- main 0021A610 entryBank_STAT_01__11TexMgrClassFP11DATAENT_REQ: nomatch - solo se invierte el orden de lw a2,4(v0) / lw a1,0xC(v0)
+- main 002271C0 sprPutTaskEd__11TRankSprPutFv: nomatch - el original rellena el delay slot del bc1t con el lui de la constante; mio deja nop (15 bytes distintos)
+- optmod 0092B0C0 JvsConnect_Init__Fv: nomatch - scheduling inicial (lui v0 tras sq ra) y li v0,1 en delay del beqz
+- shpmod 009C5A50 inplaycheck__12OriginalTaskFv: nomatch - bucle con if-chain 10/5/3/0, no reproduzco la forma (28 palabras distintas)

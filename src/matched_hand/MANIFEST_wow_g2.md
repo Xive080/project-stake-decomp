@@ -1,0 +1,6 @@
+- nlPrtclPut @ 0x001C6350: match (main_f_001C6350.cpp)
+- nlSetFontSize @ 0x001ABAD0: match (main_f_001ABAD0.cpp)
+- nlSetBackColorUnUpdateZBuff @ 0x001AF190: match (main_f_001AF190.cpp)
+- nlSetFog @ 0x001A6580: match (main_f_001A6580.cpp)
+- nlObjPutSetAlphaForce @ 0x001A9140: match (main_f_001A9140.cpp)
+- nlDofSetTexAddr @ 0x001A58B0: match (main_f_001A58B0.cpp)

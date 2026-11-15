@@ -1,0 +1,5 @@
+# MANIFEST w2 g344
+- gamemod 0x0093FBF0 Ctrl5_Pos__13EnEtcThrowObjFv: nomatch - estructura y ordenes correctos salvo los 3 tests de flags: el original usa movz (patron ((f&m)?1:0)==0) y mwcc no lo emite si la funcion contiene asm{.word} de vsqi/vlqd (usa beqz/b/addiu); resto de diferencias derivan de ello.
+- gamemod 0x00962230 AttackPosSet2__12EnZombieTaskFP11tagNLpoint3Us: nomatch - 37 bytes distintos de 464: planificacion de delay slots (sw $v0,0x58($sp) vs addiu $a1 en el jal de func_1AFC00; orden paddub a1,a2 / addiu a0 al inicio; lui $v0 0xBFC0 antes del sll en la rama 2); probable efecto del asm{.word} en el scheduler.
+- hntmod 0x009C5900 Select_Colli__12HuntFileTaskFi: nomatch - switch (orden de comparaciones 3,2,1) resuelto con case 1 / case 2 / case 3; falla el prologo (a1 vs a0 en idx*100), orden lw/lw de a/b y los bucles de rectangulos (el original carga x0,x1,y1 por adelantado y usa slt $at + bnel).
+- main 0x001E3BF0 NEXTEV__13EventCtrlTaskFv: nomatch - el original usa $a1 (this) tras jal EventStageClear (sin s0), lo que sugiere uso de registros por IPA de funcion en el mismo TU; mi borrador usa s0 y frame 0x20 vs 0x10.

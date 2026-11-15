@@ -1,0 +1,13 @@
+# w2 g119
+- match  bs3mod 009CCAE0 CtrlPre_Float__10TBoss3BombFv (bs3mod_f_009CCAE0.cpp, c++)
+- match  bs3mod 009CC070 SetTargetWorld__10TBoss3BombFv (bs3mod_f_009CC070.cpp, c++; VU vsqi/vlqd via asm .word)
+- match  bs3mod 009CE100 CtrlPut__13TBoss3BombEyeFv (bs3mod_f_009CE100.cpp, c++; VU via asm .word)
+- nomatch aomod 009F3E00 new_KomonoKusariHahenTask__Fffff: placement new + ctor; only diff is the beqz a0 delay slot (target fills with mov.s $f12,$f23, mwcc leaves nop)
+- nomatch bs6mod 009C7900 Damage__9Boss6TaskFUi: only scheduling diffs (target hoists move a1,0 and puts addiu a2,1 in the jal slot; bne slot filled with move a0,s0 vs nop); body logic identical
+- nomatch bs4mod 009CB180 NoWeakHit__6TBoss4Fii: switch(k){0,1,2} with t0=1 shared gets right size (156 B) but head layout differs (target beq a3,3 body + b end; mine bne a3,3 end) and case-1/2 range tests use different slt/bnel order
+- nomatch bs3mod 009D04A0 __dt__10TBoss3BombFv: hierarchy A{0x160 B, nonvirtual ~A} + C:A,virtual V(:W:X) reproduces everything except beqz a0 delay slot (nop vs lui) and move a1,0 / sw a2 order at 0x38-0x40
+- nomatch bs2mod 009CC140 __dt__14TBoss2WarpEff2Fv: same dtor pattern as 009D04A0 (offsets 0x674/0x650/0x678/0x6A8), not retried
+- nomatch bs2mod 009CFB20 __dt__10TSonicWaveFv: same dtor pattern (0xECC/0x160/0xED0/0xF00), not retried
+- nomatch bs2mod 009D4550 __dt__18TFlyingPillarBlockFv: same dtor pattern, not retried
+- nomatch bs2mod 009D45F0 __dt__22TFlyingPillarBlockPartFv: same dtor pattern, not retried
+- nomatch bs4mod 009D28E0 __dt__9TBoss4IwaFv: same dtor pattern (0x1C0/0x160/0x1C4/0x1F4), not retried

@@ -1,0 +1,4 @@
+- match trnmod 0x009F21B0 trn_10_init__12TrainingTaskFv (c++): trnmod_f_009F21B0.cpp
+- nomatch bs2mod 0x009C7F20 oskDispFunc__9Boss2TaskFii - c++, asm .word para vsqi/vlqd; mismo tamano (268 B) pero el flag (x&0x20 ? 1:0) sale en $a0 en vez de $v1 y el bnez/beqz $s0 -> break (asm .word 0x0D) queda con nop en el delay slot (orig: lui $at en el slot) y polaridad distinta
+- nomatch bs2mod 0x009CF800 new_SwordFire__FP9Boss2Taski - c++, 268 B igual pero en el orig $s3=e(g5 deref)/$s2=primer func en rama 1 y $s3/$s2 al reves en rama 2 (mio inverso), y el resultado de func_1A4100 se testea en $v0 con beqz y se mueve a $a0 despues (mio: move a0,v0 antes del beqz)
+- nomatch bs3mod 0x009C7110 oskDispFunc__9Boss3TaskFii - identica a la de Boss2 (mismo asm); misma ultima diferencia ($a0 vs $v1 en el flag, delay slot del beqz $s0)

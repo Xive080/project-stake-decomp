@@ -1,0 +1,1 @@
+- nomatch gamemod 0x00940B00 Ctrl7_Pre__13EnEtcThrowObjFv (0x980 B): frame $fp 0x190 con 4 bloques de EH muertos (jal func_1C7140 + bucle b .) que mwcc -O4,p no genera (mismo fallo que otros 33 grupos), bools estilo movz (flag&mask como int), vsqi/vlqd VU0 (necesitan asm .word), jump table de 6 casos (jtbl_009A8A50); no cae en el presupuesto.

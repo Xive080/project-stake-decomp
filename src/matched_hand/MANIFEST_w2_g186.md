@@ -1,0 +1,4 @@
+- nomatch optmod 0x0093CC40 __dt__11CDifficultyFv - dtor con EH (frame $fp 0x80, jal 1C7140 muerto, flag short en s2); mi C da 224 B vs 256 B (sin frame $fp ni stub de EH); C++ con clase/delete tampoco reproduce el frame ni el vtbl slot 8; plantilla ya agotada en otros grupos.
+- nomatch optmod 0x0093CD40 __dt__11CGameSystemFv - igual que CDifficulty (mismo cuerpo, solo cambia el vtable D_2C8550).
+- nomatch optmod 0x0093CE40 __dt__8COptionsFv - igual que CDifficulty (solo cambia el vtable D_2C85A0).
+- nomatch orgmod 0x00A11260 OrgAddSilver__Fi - con globals lejanos como extern int[] la mayor parte coincide (prologo, lui $at, gp loads); difiere el salto tras comparar g_pt==1: orig usa `beql a0,v1` con lui del clamp en delay slot y `b epilogo; lq $ra` (return duplicado), mi C da `bne ...; nop` (248 B vs 256 B). Probadas: if anidado, &&, return temprano, else return, ternario clamp, orden then/else; ademas orig asigna s2=1a llamada, s1=2a (invertido en el mio).

@@ -1,0 +1,13 @@
+# Manifest w2 g96 (groups_all.json[96])
+- match | trnmod 0x009EB3D0 trn_04__12TrainingTaskFv | trnmod_f_009EB3D0.cpp (lang c)
+- match | acmod 0x00A10990 Ranking__Fv | acmod_f_00A10990.cpp (lang c)
+- match | aomod 0x009DFAE0 ctrl__15ItemGetDispTaskFv | aomod_f_009DFAE0.cpp (lang c)
+- match | bs2mod 0x009C9F60 BranchInit__9Boss2TaskFP12BS2BRANCHPRM | bs2mod_f_009C9F60.cpp (lang c)
+- nomatch | shpmod 0x009CBAE0 dirsw_check__12OriginalTaskFv | mejor intento (2 instr): en el clamp, el original hace `b fin` con addiu s1,-1 en el delay slot y salta la 2a comparacion; mi version cae a slti $at,s1,2
+- nomatch | trnmod 0x009E0820 shotsw_check__12TrainingTaskFv | estructura switch correcta; el original rellena el delay slot del bnez con `lui $at,hi(0x5005F2)` (hoist del bloque destino), mwcc aqui deja nop
+- nomatch | acmod 0x00A0FAF0 Adver2_Init__Fv | orden a1=0/a2=1 invertido y el original hoistea `lui $v0` al delay slot de beqz $s0
+- nomatch | acmod 0x00A15730 chkmode__8LogoTaskFv | switch case 0x11,0x12,0x13 (orden de tests ok); difieren los delay slots (original hoistea li v1 en los beq)
+- nomatch | bs2mod 0x009CF780 SetTakion__10TSwordFireFi | 8 bytes: original pone `addiu $a0,$s1,0x2480` en el delay slot de beqz, yo en el del jal
+- nomatch | bs4mod 0x009CECB0 DispMaskModel__6TBoss4Fv | switch con cases 0x1B0,0x1AF,0x1C3 (orden de tests ok); original hoistea li a1 en delay slots de beq
+- nomatch | bs5mod 0x009C58F0 EntryCollision__6TBoss5Fv | casi: inline chk() (c++) da el movz; falta que el 2o beql del switch(0x20/0x21) sea branch-likely con `addiu a2,0xb` en el slot (yo emito beq+nop)
+- nomatch | bs6mod 0x009D1CA0 new_Boss6_2CameraCtrl__FP9Boss6Taski | casi (void, decl s0 antes que s1); original rellena delay slots de beqz (a2=s3) y jal (a1=1), yo dejo nop

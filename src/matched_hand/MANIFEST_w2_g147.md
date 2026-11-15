@@ -1,0 +1,13 @@
+# w2 g147 manifest
+- match gamemod 0x009649D0 LifeSet__12EnZombieTaskFv -> gamemod_f_009649D0.cpp (c++)
+- nomatch bs3mod 0x009CBEB0 SetTargetLocalFloat__10TBoss3BombFv: cuerpo equivalente (asm .word para vsqi/vlqd); difiere solo la planificacion: el original deja el sw del ultimo float local antes del addiu a0 y rellena el delay del jal con addiu a1; mwcc pone el sw en el delay (6 instr movidas, 2 llamadas)
+- nomatch bs3mod 0x009CE6A0 CtrlPre__11TBoss3LaserFv: switch/if-chain dan 204 B (extra); el original rellena el delay de `beq v1,2` con `addiu v0,1`, el mio deja nop (24 permutaciones de case probadas)
+- nomatch bs4mod 0x009C7CF0 ControlAttack_battle3__6TBoss4Fv: con `(x&0x10)?1:0` coincide movz y bucle; falta `beq c,0x12 ; nop ; b fin` (el mio da bne). Con switch en c el bucle sale de 204 B
+- nomatch bs5mod 0x009CD600 CheckAttackEnd__9TBoss5IceFv: 200 B igual, solo difiere el delay de bc1t final (orig: move a0,s0 en delay; mio: nop y move en el delay del jal)
+- nomatch bs6mod 0x009C9B50 SetBulletNum__9Boss6TaskFSc: switch 6/5/4/0 (bullet=4/6/Get(-1)->tbl/1); orig hoistea `a1=-1` y `addiu v1` en delays y tiene prologo con lui intercalado; el mio 216 B
+- nomatch gamemod 0x009300C0 __ct__14LifeUpTubuTaskFi11tagNLpoint3: no intentado, ctor sin optimizar (this en stack 0x2C)
+- nomatch gamemod 0x0093F160 EnEtcThrowObj3Init__13EnEtcThrowObjFUi: el orig accede a las tablas con lui+addiu+lw 8(v1) (puntero), el mio con lui $at directo; 188 vs 200 B
+- nomatch gamemod 0x009426E0 EnSndReq__Fii: casi (abs/bucle OK); difiere orden del prologo (move s2,a0 antes del 2o lui) y t0=0x40 que el orig deja en el delay del jal
+- nomatch gamemod 0x009460A0 __dt__9TFireDustFv: no intentado, dtor con bases inline y bucle de 10 elementos
+- nomatch gamemod 0x00954370 changeDeadMot__13EnVampireTaskFv: casi con herencia multiple (this->base +0x30 con null check) y n=10 local; difiere delay de beqz s0 (lui hoisteado) y orden lui/ori del 1er call
+- nomatch gamemod 0x00974D20 b6_bs01_00_mae_Job00__7NpcTaskFv: casi (asm .word VU0); el orig recarga p y calcula &p->f1ca0 en el delay del bc1t, y hoistea 1.0f antes del add.s; mio 204 B

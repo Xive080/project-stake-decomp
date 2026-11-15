@@ -1,0 +1,13 @@
+# w2 g23
+- match terminate__3stdFv 001C74B0 (main)
+- match unexpected__3stdFv 001C74D0 (main)
+- match __as__4XYZAFRC4XYZA 001CBC50 (main)
+- match __as__11tagNLpoint3FRC11tagNLpoint3 001CBC70 (main)
+- nomatch ctrl__9FcvEffectFf 001E0D90 (main): ptmf call (this->*pm)(a), pm at 0x114; swc1 f12,0x24 and addiu t9 swapped in delay slot (orig swc1 before jal, t9 in delay)
+- match FLRTB__13EventCtrlTaskFv 001E2EE0 (main)
+- match changeBuf__11PalMgrClassFiPv 00203C90 (main)
+- match init1st3__12PolyMgrClassFi 00213B10 (main)
+- match startFnameLp__14SofdecMgrClassFP7_MVI_HDPc 00216A20 (main)
+- match setSofdecBgmVolume__13SoundMgrClassFP7_MVI_HDi 00217D50 (main)
+- nomatch chkColli__22KomonoTumiageColliTaskFv 009E7600 (aomod): register allocation, r lands in a0 instead of v0 (orig v0 used for both flag and return)
+- nomatch SetDeadMotion__9Boss2TaskFv 009C93D0 (bs2mod): arg setup order (orig a1 after sq ra, a3 in jal delay slot; mine hoists a1,a3 before sq)

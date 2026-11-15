@@ -1,0 +1,1 @@
+- libreria: __ct__9EnEffTaskFP9EnemyTaskP4ANPOcc @ 0x00934620 (gamemod, 0xB0C B) - codigo no-mwcc (ee-gcc): prologo con sq de s0-s5/ra, moves como paddub, this respillado en 0x7C($sp) y recargado; mwcc -O4,p y -O0 generan un prologo distinto. No se escribio .cpp.

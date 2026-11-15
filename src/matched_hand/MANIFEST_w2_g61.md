@@ -1,0 +1,13 @@
+# Manifest w2 g61
+- main 0x001FD020 entryBodyNo_Next__15OneSkinMgrClassFP11DATAENT_REQ: nomatch - cuerpo correcto (tail con ret var ok); difiere solo la cabecera: orig lw v0/addiu v1,v0,1/sw (usa v0,v1) y luego carga g_p; mwcc mete la carga del puntero antes y usa a0
+- main 0x00210680 dispCartridgeInit__10PlayerTaskFv: nomatch - solo 2 instrucciones: orig sw 0x24E0 antes que addiu a1,a0,0x24E4; mwcc las intercambia
+- main 0x002150D0 init__16PostMainMgrClassFv: nomatch - orig mete addiu a1 (lo) en el delay slot del jal y move a0,s0 antes; mwcc pone move a0 en el delay slot
+- main 0x00216A60 getHandleStat__14SofdecMgrClassFUi: nomatch - orig 'beqz a0,end' con v0=4 en delay slot y 'b end;nop' tras el jalr; mwcc genera bnez/b distinto
+- main 0x00220370 __dt__25KomonoTrnCrosetKowareTaskFv: match
+- main 0x002273F0 __dt__11TRankSprPutFv: match
+- main 0x002274F0 __dt__16ClearRankingTaskFv: match
+- optmod 0x00934570 resetScale__5CMenuFv: match (c++, slots virtuales 4 y 10)
+- optmod 0x009367B0 setVibrationSysCfg__12CsOptionTaskFv: nomatch - orig rellena el delay slot del bne con lui at (else) y repite lui en la rama then; mwcc deja nop y 84 B vs 76 B
+- shpmod 0x009C9120 ShopScriptInit__12OriginalTaskFv: nomatch - orig: move a0,s0 en delay del beqz y addiu a1,2 en delay del jal; ademas sq s0 antes de addiu -1
+- shpmod 0x009D0260 ShopBook_Loop__Fv: nomatch - 11 bytes: orden de prologo (lui/move s0/addiu s1) o asignacion de registros i/p intercambiada segun variante
+- shpmod 0x009D02B0 ShopBook_Delete__Fv: nomatch - igual que ShopBook_Loop

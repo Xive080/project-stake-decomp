@@ -1,0 +1,13 @@
+# w2 g175 (12 funciones, 248 B cada una)
+- aomod 00A036F0 objUVMove__11Komono2TaskFv: nomatch - casi (solo 3 bloques): orig `addu $a1,$a0,$a2` (idx*0xD0 + gG) vs mio `addu $a1,$a2,$a0`, y orig rellena el delay slot del primer bc1t con `lui $v1,0x3f99` (mio nop).
+- bs2mod 009D1290 CtrlPut__18TSonicWaveEffHahenFv: match (bs2mod_f_009D1290.cpp; -lang c++; asm .word para vsqi/vlqd; `if (c--) do {...; e++;} while (c--);`).
+- bs3mod 009C5470 CtrlPre_battle1__9Boss3TaskFv: nomatch - func_1C6C80 es __ptmf_scall (tabla de PTMF D_26B400, copia de D_009D0800.. con stride 16 en origen); el orig copia el 1er elemento con ld/sd+lwc1 y los otros 3 con lwc1/swc1 por puntero; no consegui reproducir esa mezcla (mio 256 B vs 248 B).
+- bs3mod 009CB180 CtrlPut__14TBS3XWingLightFv: match (bs3mod_f_009CB180.cpp; -lang c++; asm .word para vsqi/vlqd).
+- bs4mod 009CB7C0 SetDamageMotion__6TBoss4Fv: nomatch - cadena de comparaciones del switch interior: orig usa `beql` solo para 0x1C4 y `beq` a una etiqueta compartida (s0=0x1C5) para 0x1BA/0x1B1/0x1AE/0x1AD; mio emite beql en 0x1BA tambien (62 bytes distintos con el mejor orden de case).
+- gamemod 00942800 __ct__8EnEtcSndFiUi: nomatch - ctor con base virtual (flag in-charge short, vbase en +0x3C con ctor func_2197F0, vptrs D_2C9290/D_2C929C, this spilled a 0x4C(sp)); no reconstruida la jerarquia, no probado a fondo.
+- gamemod 0094CAF0 PrePut__12TSt4BgKemuriFv: nomatch - casi (6 bytes): orig carga q en $a2 y gG en $a1 (mio al reves) y `addu $a0,$v1,$a1` (idx*0xD0 + gG) vs mio `addu $a0,$a2,$v1`. Resto igual (bucle 2 iteraciones, 0.5f tras la llamada).
+- gamemod 00958260 Ctrl_Pre__12EnZombieTaskFv: nomatch - casi (8 bytes): llamada PTMF final `(this->*pm)()`: orig `move $a0,$s0` antes del jal y `addiu $t9,$s0,0x1DC4` en el delay slot; mio al reves (t9 antes, move en delay).
+- gamemod 009648D0 PosSet__12EnZombieTaskFv: nomatch - casi (3 instr): orig `mtc1 $zero,$f0` va tras `lw $v1,0x1D98($a0)`; mio lo hoistea antes del sq $ra (prologo).
+- gamemod 00969BD0 Wait_Acl__12EnZombieTaskFv: nomatch - la copia D_009A1D20 -> this+0x1DC4 (3 floats) sale por puntero ($v1 = lui/addiu) en el orig y por `lui $at` directo en el mio (+16 B); tambien a1=0xF en el delay del beqz.
+- gamemod 0097EA80 pndtPtclLoop__10ResultTaskFv: match (gamemod_f_0097EA80.cpp; -lang c++; `int r = f(); int i = 0; if (r <= 0)` para el delay slot y `cnt > 0x78` para slti $at).
+- main 001CB210 finishJob__22CameraMgrInternalClassFi: nomatch - mio 220 B vs 248 B: el orig usa `this` en $s2 e idx en $s1 (prologo 0x40), ramas explicitas para (b<a)?8:0 (mio emite movz) y __ptmf_scall.

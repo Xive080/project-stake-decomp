@@ -1,0 +1,3 @@
+# w2 g446
+- main 0x001D8F60 initPlant01__9FcvEffectFv: nomatch. Estructura casi igual (bucle con 6 bloques if por rango de i, s2+=0xF0 en el ultimo bloque) pero el obj sale 788 B vs 776: sobra un `slti $at,$s0,5` al inicio del cuerpo (orig salta con bnez a `beqz $at` ya sin ese slti, el slti $at va solo en el delay slot del bnez del final del bucle) y un `nop` tras el `addiu $s1,$s1,1` del bloque 1; ademas `move $s3,$a0` va antes del `addiu $a1,0x1c` en el orig.
+- main 0x001D9820 initSt3Plant01__9FcvEffectFv: nomatch. Mismo cuerpo que initPlant01 (solo cambian constantes 0x2xxx/0x40003x y el global D_0026A4A8), mismo desajuste.

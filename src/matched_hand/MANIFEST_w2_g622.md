@@ -1,0 +1,2 @@
+# w2 g622
+- gamemod 0x00931B80 ctrl__15ChapterDispTaskFv (0x860): nomatch. Estructura, registros (this=s3, flag=s2, x=s4), switch descendente 49/45/43/3F/3B y asm{.word} para vsqi/vlqd correctos. Ultima diferencia: el original hace move s2,zero; li v0,5; movn s2,v0,t0 (3 instr), mwcc con asm{} en la funcion genera addiu s2,5; movz s2,zero,t0 (2 instr) -> 2140 B vs 2144 B y desplazamiento de 4 B. Cualquier asm en la funcion cambia movn por movz (verificado en minimo); sin asm sale movn pero no se pueden emitir vsqi/vlqd.

@@ -1,0 +1,2 @@
+- nlSetDisplayOffset @ 0x001AEE40 (main): nomatch. Con `#pragma opt_propagation off` y bitfield psm el prologo/estructura casi coincide (obj 300 B vs 308 B); falla la asignacion de registros (orig w=s2, psm=s1, h=s3, x=s5, y=s4; mio w=s1, psm=s5...) y faltan 8 B (probable chequeo div-por-cero/orden distinto).
+- nlTan @ 0x001A80C0 (main): libreria. cvt.w.s en linea (mwcc llama a helper y crea frame), sin frame, nops de hazard: estilo gcc, igual que nlinnerSin.

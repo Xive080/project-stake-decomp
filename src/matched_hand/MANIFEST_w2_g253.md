@@ -1,0 +1,5 @@
+# w2 grupo 253
+- main 0x001DF1A0 putBos2Hensin__9FcvEffectFv: match (main_f_001DF1A0.cpp, lang c++; bucles con i/o intercambiados y float intermedio q = s/1.2f)
+- orgmod 0x00A11EA0 SetOrgMissionOver__Fv: nomatch. Mejor intento 300 B vs 316 B; difiere el reparto de registros del bucle (m=v1,i=a0,p=a1 en el original) y la forma de los retornos (original usa bnel con delay v0=0 y b al final en lugar de movn/xori).
+- trnmod 0x009EEB70 trn_05_init__12TrainingTask: nomatch. Solo un intento (340 B vs 320 B): el sw de gp en el delay slot del primer bne y las globales gp separadas no se reproducen; placement new con 5 args (0xE28,0,q,q->f14,parent) plausible.
+- trnmod 0x009F22C0 trn_10__12TrainingTask: nomatch. Mejor 320 B vs 320 B con --t, pero faltan: reload de 0x98 tras sw con delay slot rellenado (addiu v0,1), sb via lui $at, bucle do-while con slt $at (no $v0) y constantes float exactas (usar 52.34045f/-0.05571199953f). El asm de trnmod_text.s esta truncado en 0x9F23C0; el resto se leyo de disc/TBL/TRNMOD.BIN.

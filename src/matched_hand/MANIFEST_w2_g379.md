@@ -1,0 +1,5 @@
+# w2 g379 - resultados
+- nomatch bs3mod 0x009CA760 CtrlPut__14Boss3XWingTask: estructura reconstruida (asm .word para vsqi/vlqd), pero difiere el orden de registros (this en s4, bucle con s1/s2/s3) y la codificacion de las condiciones de flags (orig usa and+movz a0/v1/v0 con beql; lo mio sltu/beqz); ~90 instrucciones distintas.
+- nomatch gamemod 0x009791D0 init__12TSparkPrtcls: el bucle de puesta a cero de 210 elementos (stride 0x20) en orig esta desenrollado x8 con resto (slti 0xCA); mwcc solo me da x2 o x1; ademas la copia de V3 global debe ser ld/sd+lwc1 (struct alineado a 8). Resto del cuerpo reconstruido.
+- nomatch main 0x001D29B0 bos2MantMove__6CCloth: logica reconstruida; mwcc hace strength-reduction del puntero base+i que el original no hace (orig mantiene indice entero i+16j con sll/addu y reserva s0-s6; mio s0-s7, frame 0xC0 vs 0xB0).
+- nomatch shpmod 0x009C6300 shop_put__12OriginalTask: casi (536 B = 536 B); quedan: swc1 $f20 antes del move $s0,$a0 (orden), y la constante double 1.0 (lui $v1 + dsll32 $a0,$v1) que mio usa $a0 directo.

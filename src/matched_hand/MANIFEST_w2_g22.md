@@ -1,0 +1,13 @@
+# w2 g22
+- main 00203CB0 reqTrans__11PalMgrClassFi: match (c++)
+- optmod 0092BD60 setFade__10CCsoptItemFfff: match (c++)
+- trnmod 009EDCA0 getPos__15CTrnKomonoBase2Fv: match (c++, devuelve V por valor)
+- bs2mod 009CA090 actExecSeqCmd__9Boss2TaskFv: match (c++)
+- bs3mod 009C91F0 actExecSeqCmd__9Boss3TaskFv: match (c++)
+- bs4mod 009CCDC0 actExecSeqCmd__6TBoss4Fv: match (c++)
+- bs5mod 009CA5C0 actExecSeqCmd__6TBoss5Fv: match (c++)
+- bs6mod 009C9720 actExecSeqCmd__9Boss6TaskFv: match (c++)
+- gamemod 00945120 ANGtoGRAD__Fs: match (c++; en C se emite tail call)
+- gamemod 00949E60 opmp_strip_texrend_setpol__FP19tagNL_PF_StripParamiPv: match (c++)
+- gamemod 00949E80 opmp_mat_texrend_setpol__FP19tagNL_PF_GloblParamiPv: match (c++)
+- gamemod 0096CC60 StageClearInit__Fv: nomatch - mwcc emite addiu $v0,6 antes de sq $ra; el original tiene sq $ra antes de addiu $v0 (2 instrucciones intercambiadas); probados char/enum/struct/int local/inline

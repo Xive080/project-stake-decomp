@@ -1,0 +1,13 @@
+# w2 grupo 139
+- bs6mod 009C9D00 TracePathParam__9Boss6TaskFv: nomatch - cuerpo y registros correctos (c++/c), pero orig pone move s0,a0 antes del jal con addiu a1,sp,0x20 en el delay slot (mio al reves) y rellena el delay slot del beqz con addiu v1,-0x81 (mio nop; 188 B vs 184 B)
+- bs6mod 009CCB90 SetPathParam__10TBoss6XBatFv: match (c++; objeto global en sdata via extern struct): bs6mod_f_009CCB90.cpp
+- bs6mod 009D17D0 CtrlPut__16TBoss6AfterImageFv: match (c++, vsqi/vlqd como asm .word): bs6mod_f_009D17D0.cpp
+- gamemod 00948EF0 ControlLifeMeter__10CLifeMeterFv: match (c++): gamemod_f_00948EF0.cpp
+- gamemod 0094F1F0 Disp__13EnEtc4ObjTaskFv: match (c++, vsqi/vlqd como asm .word): gamemod_f_0094F1F0.cpp
+- gamemod 00954440 chkParam__13EnVampireTaskFv: nomatch - switch 2/1/0 con semantica correcta (c.lt f3C<(float)a90) pero 196 B vs 180 B: orig rellena delay slots de beq/bc1t con addiu v1 (-1 / 1) y mio deja nop; tambien con if-else y en C
+- gamemod 0097FAA0 opmp_strip_init__18CWaterSurfaceModelFP19tagNL_PF_StripParam: nomatch - estructura correcta (if(n--) do{...}while(n--); float->int con inline asm { cvt.w.s x,x; mfc1 r,x } funciona y da 180 B) pero asignacion de registros/orden de carga distintos (orig n=t2,q=t1, carga b,a,q[1],q[0],out,base primero)
+- main 001DA9C0 initMonoKemu__9FcvEffectFv: nomatch - cuerpo igual salvo: orig hace move s0,a0 antes del jal newFcvDat con addiu a1,1 en delay (mio al reves y this en s1), y copia D_0026A568 (3 floats) con base lui+addiu en v1 (mio lui $at)
+- main 001E4E50 VIBRATION__13EventCtrlTaskFv: match (c++; todos los case con return): main_f_001E4E50.cpp
+- main 001E7490 calc__7CFcurveFP8_KEYDATAif: match (c++; variables flotantes declaradas en orden s,s2,s3,d,d2,d3; hermite): main_f_001E7490.cpp
+- main 00215EA0 setInitTbl__15RankingMgrClassFv: nomatch - copia de 2 tablas de 10 structs {u8[4],int,int}; 180 B igual tamano pero orig usa t0..t3 para punteros y copia lbu x4 agrupados antes de sb; mio intercala y usa a1..a3
+- main 0021B400 getHitPl__25TrnKomonoTumiageColliTaskFv: nomatch - logica y movz idiom correctos ((fl&m)?1:0 locales), 188 B vs 184 B: solo difiere que orig rellena el delay slot del primer beqz con addiu v0,1 (copia del bloque destino) y mio no

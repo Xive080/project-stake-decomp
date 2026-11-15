@@ -1,0 +1,3 @@
+# w2 g529
+- match: main 0x001EFCF0 LightCtrlParam_Init__13LightCtrlTaskFv (1088 B) -> main_f_001EFCF0.cpp (lang c; hand_check OK). Bucles con p=(W*)t y offsets +4 / +0x60, locales declaradas p,q,j.
+- nomatch: trnmod 0x009EE730 ctrl__18Trn05KomonoMgrTaskFv (1088 B). Mejor intento 1084-1100 B (lang c++, this como struct con e00/e04/e08, llamada virtual por clase con 3 virtuales, `E00 > 0x258` para el slti). Ultima diferencia: en los dos bne de `if (D_502800[g72C4]==2)` el original rellena el delay slot con `lui $v0,0x4000` (constante 2.0f) y deja un `nop` tras el jal addPos del bucle 1; mwcc mio deja `nop` en el delay slot y no emite el nop final (+3 instrucciones). Resto (vcall con $t9, init con a1=-1 / 0, loops 2/3, tail de g6F60/g7404) ya alineado hasta ese punto.

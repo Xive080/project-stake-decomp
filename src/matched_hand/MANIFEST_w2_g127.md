@@ -1,0 +1,13 @@
+# groups_all.json[127] - w2 g127
+- gamemod 0x00970EF0 __dt__19NameEntryCameraTaskFv: nomatch - C ok salvo cola: orig rellena delay de `beqz a1` con `addiu a0,s0,0x354` y el de `beqz a0` con el `lui D_2C7820`; mwcc deja nop en ambos (172 B vs 164), igual que Adver2/Rank/Logo/Title CameraTask
+- gamemod 0x009750C0 lnks_st6sc03b6_Job01__7NpcTask: nomatch - c++ con asm{.word} vsqi/vlqd casi: orig emite swc1 z antes de jal y `addiu a0,sp,0x20` en el delay (mio al reves), y lui/ori 0x44B5E000 antes del lwc1 f (mio despues)
+- gamemod 0x00977A60 colliFunc__7NpcTaskFv: match (gamemod_f_00977A60.cpp, c++)
+- gamemod 0x00978CC0 __ct__18CDistBallParticlesFv: nomatch - C con (short)n casi: orig hace sw a0,0xD0 antes de `addiu v0,s0,0xD0` y `addiu v1,s0,0x20` antes del sw a2 en la cola (3 instrucciones permutadas)
+- gamemod 0x0097DEC0 GetRateAccuracy__10ResultTaskFi: nomatch - orig hace addu/lwc1 antes del primer cvt.s.w y la rama else-if del clamp no deja el lui 0x3F80 duplicado (mio 164 B con lui repetido, o 160 B sin el else)
+- gamemod 0x0097EF80 compareNumber__16StBranchMgrClassFv: match (gamemod_f_0097EF80.cpp, c++; switch case 0 antes que case 1, devuelve int, `v > *q`)
+- gamemod 0x0097FC90 pal_chg8888__13TStage4DarkBGFPUiPUiiii: nomatch - prologo y clamp de r iguales; en los clamps de g y b orig mete el slti en el delay de bgez y borra el original (mio lo deja duplicado, 172 B vs 164)
+- gamemod 0x009816D0 Init__16TReflectingWaterFv: nomatch - c++ casi todo igual; solo difiere el orden de argumentos de TexRendInit(0,0,1): orig a1,a2 y `addiu a3,1` en delay; mio `addiu a3` primero y `move a2` en delay
+- gamemod 0x00981780 InitVertexInfoEx__16TReflectingWaterFv: nomatch - es `new V[n]` con cookie (__construct_new_array con ctor=0, dtor=0, flag s3); no he encontrado un tipo V que de ctor/dtor nulos (con ctor/dtor trae lui/addiu de direcciones)
+- hntmod 0x009C9F30 __dt__18HuntFileCameraTaskFv: nomatch - igual que NameEntryCameraTask (nop en delay de `beqz a1`/`beqz a0`)
+- main 0x001E9420 init3__12FileMgrClassFv: nomatch - bucle for(i<12) con switch (tabla 0-8, casos 6/7 y default al cuerpo, break 0 como asm .word 13): mio 180 B con sltiu duplicado al inicio del cuerpo, un nop extra y 2 instrucciones mas antes del break
+- main 0x001F8740 __dt__15McchkCameraTaskFv: nomatch - identico a NameEntryCameraTask (nop en delay)

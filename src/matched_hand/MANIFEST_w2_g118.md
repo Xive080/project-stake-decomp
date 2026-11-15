@@ -1,0 +1,13 @@
+# MANIFEST w2 g118 (0 matches de 12)
+- main 001E9520 waitIdleAll__12FileMgrClassFv: nomatch - con do{switch(GetStat){case 2:Update;break;default:busy=0}}while(busy) casi cae (152 B); solo difiere el orden de la prologue: orig sq s0; lui v1; move s0,0; addiu s1 / mio lui; sq s0; addiu s1; move s0
+- main 001FFEA0 oskAttachFunc__10MotObjTaskFii: nomatch - tamano 156 vs 152; asignacion de registros (puntero base en v1 vs v0) y relleno de delay slot de bne/PutPolyMat distintos
+- main 0020E780 gmoverLoop__10PlayerTaskFv: nomatch - 152 B, 34 B distintos; en la ruta cnt==0 orig hace move a0,s0 / li a1,9 antes del jal con li a2,1 en el delay; el mio pone li a1,li a2,jal,move a0; y la ruta default re-emite li a1,9
+- main 00218C20 entryFaMotDataImm__13EntryDatClassFi: nomatch - mio 160 B vs 152; orig carga lh 0x1000 en a1 y 0x1002 en a2 tras move s0,a1; no logre ese reparto de registros ni los delay slots del switch 0x17/0x18
+- main 0021A9B0 entryBank__11TexMgrClassFP11DATAENT_REQ: nomatch - switch 0..4 con default=STAT_00, orden de tests 4,3,2,1 ok, pero orig deja nop en delay de cada beq y mwcc los rellena con li
+- shpmod 009C5AC0 init__12OriginalTask: nomatch - 148 vs 152 B; li 1 en a2 (no a1) y el acceso D_009D0E08+8 va por lui v0/addiu v0/lw 8(v0) en vez de lui at + lw directo
+- shpmod 009CDE00 __ct__15OrgIntroMviTaskFv: nomatch - orig guarda this en 0x1C($sp) y lo recarga cada vez (no es -O0); no reproducido
+- trnmod 009E6E00 mcSave__12TrainingTaskFv: nomatch - switch con fallthrough 0,1,2 casi; orig rellena el delay de la 1a beq con li v1,1 y la 2a lo deja en nop; el mio no rellena ninguno (156 vs 152 B)
+- trnmod 009ECEA0 new_TrainingObjTask__Fv: nomatch - 160 vs 152 B; en orig 'move a0,v0' va en el delay del beqz antes de llamar al ctor; el mio deja nop
+- acmod 00A13EB0 new_RankSprPutTask__Fiffi: nomatch - igual: orig rellena el delay del beqz con move a1,s3 (arg del ctor); el mio deja nop (160 vs 156 B)
+- aomod 009E3F90 __dt__20KomonoDishKowareTaskFv: nomatch - dtor con frame fp, delete de miembro y bucle infinito tras func_1C7140 (cleanup de excepciones); no reproducido
+- aomod 009E4820 __dt__19KomonoBoxKowareTaskFv: nomatch - idem que KomonoDish (miembro en 0x78)

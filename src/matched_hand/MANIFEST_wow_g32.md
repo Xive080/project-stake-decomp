@@ -1,0 +1,2 @@
+- match   main 0x001A53A0 nlDmaEndMFifo (c) -> main_f_001A53A0.cpp
+- nomatch main 0x001B1670 nlGraphSetZBUF: mwcc convierte if(a)e=1;else e=0 en movz/sltu; el original usa bnez/b real (6 instr vs 1), resto de stores programado distinto

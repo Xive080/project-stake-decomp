@@ -1,0 +1,2 @@
+# MANIFEST w2 g682
+- aomod 0x009EA600 __ct__11Komono3TaskFP11ENEMY_TABLE (5916 B): nomatch - no se llego a un candidato comparable. Ctor C++ de ~1480 instrucciones con `this` derramado a 0xAC($sp) en cada acceso, tablas de inicializacion en bucle (offsets 0x1CC..0x2CC), switch por jump table (jtbl_00A09A50, 7 casos, tipo-0x73) con ~29 llamadas func_1A3DC0 y 8 KomonoTumiageColliTask ctor; sin diff de hand_check porque no se verifico ningun borrador completo.

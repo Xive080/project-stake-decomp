@@ -1,0 +1,2 @@
+# Manifest w2 grupo 649
+- nomatch aomod 0x009E2FB0 __ct__22KomonoCrosetKowareTaskFi4ANPOfi (0xA88): estructura completa reconstruida (4 bucles id 0x3E0001, switch id 0x3E015B, bucle rand, vsqi/vlqd via asm .word), pero el original guarda `this` en 0x6C($sp) y lo recarga antes de cada acceso; con `T * volatile s = this` se acerca el estilo pero el slot cae en el tope del frame (0xCC vs 0x6C), frame 0xD0 vs 0xC0 y el struct ANPO local en 0x50 en vez de 0x70; salida 2908 B vs 2696 B. No hay fichero .cpp.

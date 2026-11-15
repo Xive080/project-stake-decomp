@@ -1,0 +1,3 @@
+- match main 0x001A4420 nlCopyMatrix - early returns (if(!d){if(s)f(s);return;} if(!s){g(d);return;} bucle 2x8 floats), lang c; src/matched_hand/main_f_001A4420.cpp
+- nomatch main 0x001AF710 nlExecVint - casi (8 B): solo intercambia `addiu a1,zero,0x800` y `dsll32 a3,v1,16` (orig: dsll32 primero); estructura correcta con if(a!=b){...} else {FlushCache(0); return;} y sceGsSetHalfOffset(void*,int,int,short)
+- nomatch main 0x00214F20 ObjPutSetAlphaForce__Fif - casi (17 B): orig calcula `sll s0,a1,4` antes del lui/addiu y deja `mov.s f20,f12` tras el lw de flags; mio pone mov.s antes; EntryDatClass debe ser struct grande (si no usa $gp)

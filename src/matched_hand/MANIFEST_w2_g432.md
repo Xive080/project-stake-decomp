@@ -1,0 +1,5 @@
+# w2 g432 (sin matches)
+- nomatch bs6mod 0x009CFFC0 __ct__13TBoss6B5WaterFP11ENEMY_TABLE: no intentado a fondo; el asm guarda `this` en 0x3C($sp) y lo recarga en cada acceso (codegen estilo -O0), incompatible con -O4,p.
+- nomatch hntmod 0x009C7710 CheckNoData__12HuntFileTaskFUii: mejor intento 692-800 B vs 720; el switch (4,2,0) casa en orden de tests, pero el hoist de `li $v0,1` en delay slots y el reparto de los `bne $a1` con delay `subu` no cae.
+- nomatch optmod 0x009347A0 setFade__5CMenuFifff: casi igual (vtable 0x28/0x40/0x48, 4 structs de 0x50, tamano de frame 0x1A0 correcto); difieren 8 bytes de hueco en stack (structs en 0x40 vs 0x48 del original) y el orden de prologo (sll antes de swc1 $f22).
+- nomatch shpmod 0x009C9170 ShopScriptDisp__12OriginalTaskFii: el primer switch (cadena beq/beql en orden 5D,4D,4C,5B,61,51,4B,3C,3B,39,38,37,36,35 con colas fusionadas) no se reproduce ni con switch (ordena ascendente) ni con if-else; ademas asignacion de registros distinta (this en $s2 en el original).

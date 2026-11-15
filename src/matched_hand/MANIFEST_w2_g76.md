@@ -1,0 +1,13 @@
+# w2 grupo 76
+- match gamemod 00978210 init__10CParticlesFiiffi -> gamemod_f_00978210.cpp (c++)
+- nomatch gamemod 009782C0 setTex__10CParticlesFi - 6 bytes: addiu sp y addiu v0 (lo D_4A2238) en orden intercambiado
+- match gamemod 0097A150 new_PauseMenuTask__Fv -> gamemod_f_0097A150.cpp (c++)
+- nomatch gamemod 0097ECF0 new_ResultTask__Fv - igual que PauseMenu pero addiu a1,1 va en delay slot del beqz (mio: en el del jal)
+- nomatch hntmod 009C9E40 HFileFadeOutStart__Fv - lw a0 gp-0x7240 queda hoisteado al inicio en mi version, en el original va tras los stores
+- nomatch main 001A4080 threadCtrl2__11SystemTask2Fv - solo difiere el orden de sq s0 y addiu (lo D_0025F9D0)
+- nomatch main 001CCEB0 exec__17ClothPostMainTaskFv - orden lw a1,8(v0) / lw a0,0(s0) antes de changeExec
+- nomatch main 0020DD00 firstGameInit__10PlayerTaskFv - mismo patron changeExec/lui+addiu hoisted
+- nomatch main 0020E820 nameentInit__10PlayerTaskFv - solo orden de addiu v0 y move a2 (lui+addiu de D_00274C18)
+- nomatch main 0020E9A0 joinWaitInit__10PlayerTaskFv - polaridad del beq y colocacion de lui/addiu D_00274C28
+- match main 00215DE0 Entry__16CPutEntryControlFP9CPutEntryi -> main_f_00215DE0.cpp (c++)
+- nomatch main 002204E0 setDynaParam__14TrnKomono2TaskFii - 8 bytes: orden sw 0x1C y addu at

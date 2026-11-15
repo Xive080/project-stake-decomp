@@ -1,0 +1,3 @@
+# w2 grupo 568
+- nomatch shpmod 0x009C83A0 shop_melt_open_book__12OriginalTaskFv (1360 B): cabecera/switch de estado (st==2,1,0) no reproduce el orden de comparaciones ni el reparto de registros (a3/t1 para constantes 2/1, this en s1); ~985 bytes distintos, no se llego a validar el resto del cuerpo.
+- nomatch hntmod 0x009C9740 PutMovie__17HuntFileMovieTaskFPif (1364 B): mismo tamano, solo 24 instrucciones distintas: (1) en el prologo mtc1 $zero,$f0 sale antes de sq $ra en vez de despues de swc1 $f20; (2) en cada uno de los 10 func_216AB0 el delay slot del jal lleva el sw del ultimo campo en vez de addiu $a0 (orden sw/addiu a0 invertido).

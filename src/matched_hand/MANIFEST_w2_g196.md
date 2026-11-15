@@ -1,0 +1,5 @@
+# w2 grupo 196 (sin matches)
+- bs4mod 0x009C8660 StartAttackKiri_shoukan__6TBoss4Fv: nomatch - cuerpo igual salvo planificacion: orig carga gp(-0x7338) tras el div y suma `addu v0,v0,a0` (indice+base), mwcc emite `lw a0` antes del div y `addu v0,a0,v0`; ademas orig calcula lui de D_009D4240 antes del lw 0x30(s2).
+- bs6mod 0x009C6CD0 oskDispFunc__9Boss6TaskFii: nomatch - prefijo VU0 y llamadas OK (asm .word); difiere el flag: orig usa v1 (li v1,0 en delay slot) y rellena el delay slot del `beqz s0` con `lui $at`; mio usa a0 y deja nop (+4 bytes).
+- bs6mod 0x009CB170 SetAlpha__9Boss6TaskFf: nomatch - bucle correcto; difieren orden del prologo (swc1 f20 antes de mover a0->s2, mov.s f20 antes de li s0,1) y orden `lui, sll, addiu` en el indice de D_26E880 (mio lui, addiu, sll).
+- bs6mod 0x009CE740 SetShotParam__13TBoss6XBulletFv: nomatch - llamadas y division /60 OK; orden de carga de floats: orig calcula primero D_009D4A20[k*136+d*4], recarga this->0x164, luego D_009D49C8[k*28] y spd; mwcc carga D_009D49C8 primero.

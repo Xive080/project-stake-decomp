@@ -1,0 +1,3 @@
+# w2 g539
+- nomatch bs2mod 0x009D3C30 __ct__18TFlyingPillarBlockFP11ENEMY_TABLE (0x47C): el original mantiene `this` en 0x6C($sp) y lo recarga en cada uso (no en registro); con -lang c++ el borrador deja `this` en $s0. Cuerpo completo no reconstruido (parte inlined de 0x70-0x9C locals, cuenta de bucle de 3 partes, 3 llamadas func_1A3DC0).
+- nomatch aomod 0x00A04050 advMojiPut__11Komono2TaskFv (0x480): estructura casi igual (1100 vs 1152 B); difiere la asignacion de registros (this en $s5/e en $s6 en el original; mi codigo da this=$s6, e=$s2, desplazando s2-s4 de induccion), orden de carga fp/y/s0/x, y los clamps del alfa (original usa swc1 $f2/$f1 de registro flotante, el mio sw $v0/$zero).

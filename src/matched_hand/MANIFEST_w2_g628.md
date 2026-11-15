@@ -1,0 +1,2 @@
+# Manifest w2 g628
+- nomatch main 0x0020FDF0 bullet__10PlayerTask(void) (0x884 B): casi; mismo tamano (2180 B), solo 6 bytes distintos: en el despacho del switch (jump table 8..15) el objetivo emite `lui v1; sll v0,v0,2; addiu v1,v1,%lo` y mwcc emite `lui v1; addiu v1,v1,%lo; sll v0,v0,2`. Variantes probadas sin efecto: int local, unsigned, type-8, default en medio, -lang c. Fuente casi-match: scratchpad c.cpp (c++, asm{.word} para vsqi/vlqd).

@@ -1,0 +1,13 @@
+# Manifest w2 g83
+- match gamemod 00936300 DecPlayerLife_Chk__Fiii (c++; `if (a!=0){if(a!=1)return;}` evita sltiu; mode literal 0x500F14) -> gamemod_f_00936300.cpp
+- match gamemod 00943E10 Step__12CDistBodyEffFf (c++; bool como ternario `(fl&0x20)?1:0`) -> gamemod_f_00943E10.cpp
+- match bs6mod 009D2630 CtrlPut__15TBS6MaskFeatherFv (c++; vsqi/vlqd como .word) -> bs6mod_f_009D2630.cpp
+- match gamemod 0094C5E0 opmp_strip_update__15TSt4KieruKaidanFP19tagNL_PF_StripParam (c++) -> gamemod_f_0094C5E0.cpp
+- nomatch bs4mod 009CD640 DamageToPlayer__6TBoss4Fv: cuerpo igual; el original pone `move a0,s0` en el delay slot del bne y nop en el del jal; mwcc lo deja al reves (6 bytes)
+- nomatch bs6mod 009C51D0 CtrlPost__9Boss6TaskFv: igual patron; original `bne ...; move a0,s0; jal ExecCmd; nop`, el mio `bne; nop; jal; move a0,s0`. Probados if/else, switch, early return, locales
+- nomatch bs6mod 009C76E0 HitMarkEff__9Boss6TaskFi: con asm .word vsqi/vlqd todo igual salvo la ultima llamada: original `move a0,s0; jal; addiu a1,sp,0x30(delay)`, el mio `addiu a1; jal; move a0(delay)`
+- nomatch bs6mod 009C7E00 GetBS6Difficulty__9Boss6TaskFi: con switch(case1: A[idx]; case2: (t+A[1])/2; default 0) + literal 0x500DF8 coincide casi todo; difiere r en v1 (original v0) y el addiu 0x11 va en el delay del jr (original addiu; jr; nop)
+- nomatch gamemod 0092E2D0 EffSprPut2__Fiiiffi: struct local con campos en offsets correctos; solo difiere que `li v0,2` va 2 slots antes (antes de cvt.s.w f0) en el original
+- nomatch gamemod 0092E850 born__16TyakudanCtrlTaskFP13_TYAKUDAN_PRM: difiere el delay slot del jal: original `sw v0,0x50C(v1); jal; addiu a1,v1,0x40`, el mio `addiu a1; jal; sw(delay)`
+- nomatch gamemod 00947490 new_AdverOkimono__FP11ENEMY_TABLE: con 3 llamadas anidadas en args los registros coinciden; difiere delay slot: original `move a2,s2` en el beqz y `li a1,1` en el jal; el mio nop en beqz y move a2 en el jal
+- nomatch gamemod 0094C170 new_St4KieruKabe__FP21KIERUKABE_ENEMY_TABLE: mismo codigo que new_AdverOkimono (0xF4 -> 0x178), mismo desajuste de delay slot

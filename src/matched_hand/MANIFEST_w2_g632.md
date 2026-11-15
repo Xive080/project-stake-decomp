@@ -1,0 +1,2 @@
+# w2 g632
+- nomatch main 0x00204F20 __ct__10PeopleTaskFP11ENEMY_TABLE (0x95C B): ctor C++ con base virtual (flag short en a1, SystemTaskLevelCheck en this+0x1EF0). El original mantiene `this` spilleado en 0x3C($sp) y recarga en cada acceso (solo s0=tabla, s1=flag); mwcc -O4,p con mis borradores deja `this` en s0/s1, prologo -0x20 vs -0x40, y no se pudo reproducir el spill. Sin match; no se escribio fichero .cpp.

@@ -1,0 +1,4 @@
+- nlLightSwitch @ 0x001A6CC0: nomatch - 15 bytes distintos; mwcc hoistea lw del global gp (sdata) y calcula 15-i antes; el original calcula el shift despues del sh y carga el lw tras el sllv
+- nlFraction @ 0x001A7CA0: nomatch - el original usa abs.s y cvt.w.s inline (palabra .word en delay slot, probable asm/intrinseco); mwcc genera llamada a fabs y prologo con 2 regs flotantes
+- nl_set_cnv_proj_pers @ 0x001AC950: match (main_f_001AC950.cpp, lang c)
+- nlsndSetStreamVolume @ 0x001AD0B0: nomatch - original rellena delay slot del bnez con lui $at (stores a 0x308500/0x308504 absolutos) sin nop; mio emite nop y lui $at despues (100 B vs 92 B)

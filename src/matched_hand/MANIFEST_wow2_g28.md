@@ -1,0 +1,2 @@
+- nlCallBackPutEntry @ 0x001A8D80 (main): libreria. Codigo no-mwcc: bnel (branch likely) y conversion float->unsigned saturada inline con cvt.w.s en delay slot (mwcc llama a helper); el C estandar da 192 B vs 308 B.
+- nlsndInit @ 0x001ACF00 (main): nomatch. 308 B iguales, 33 bytes distintos con relleno -1 desenrollado a mano x8: en el bucle 1 el original usa contador=$a1 y puntero=$a2 (mio al reves) y en ambos bucles el addiu del contador va una instruccion mas tarde (antes del ultimo store); insensible a orden de declaracion, forma del bucle, indexado/puntero, 2D/struct.

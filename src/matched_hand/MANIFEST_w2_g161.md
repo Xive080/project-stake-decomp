@@ -1,0 +1,13 @@
+# groups_all.json[161]
+- main 0x00201250 Ctrl__15OverLapCtrlTaskFv: match -> main_f_00201250.cpp (-lang c++; switch con case 0 antes que case 1; asm .word para los 4 vsqi de VU0)
+- main 0x00217670 setCfgVolume__13SoundMgrClassFv: nomatch - 4 B: coincide todo (fptosi con float local, dos bucles for(i<1)/for(;i<7), unico fallo) salvo el `addiu $v0,$zero,1` muerto antes del jal ADXT_SetOutputMono(1) en la rama then (orig lb $v1 + v0=1; mio lb $v0 y sin ese li)
+- optmod 0x0092C100 __dt__19CCompositeCsoptItemFv: nomatch - el original usa marco con $fp, handler de excepciones (func_1C7140 + b self) y doble comprobacion de null por elemento; no reproducido (172 B vs 220 B)
+- optmod 0x009345F0 setFocusNo__12CsOptionTaskFii: nomatch - estructura y offsets correctos (sin cambios de longitud), pero mwcc planifica distinto: el orig no recarga `addiu v1,-1` entre los if(a!=-1)/if(b!=-1) y pone `sw a2,0x44` antes de `addiu v1,1`
+- trnmod 0x009E79D0 sprputm__FPUissfffUsfUi: nomatch - 8 B (2 instr): con #pragma opt_unroll_count 8 todo coincide salvo que el orig pone `sltu v0,v1,t1` antes de `addiu a0,a0,0x20` en el bucle desenrollado (mio al reves)
+- acmod 0x00A18520 ctrl_pos__10TutSprTaskFv: nomatch - 4 B: en el clamp a 1.0/0.0 el orig hace `swc1 $f1` (constante en registro FP) y mio `sw $v1`/`sw $zero` (mwcc propaga la constante); probado local float, const, static, ternario, inline
+- acmod 0x00A197D0 dispLifePtclLoop__18TutorialSampleTaskFv: nomatch - todo el cuerpo coincide salvo que el orig rellena el delay slot del bgtz con `addiu a1,zero,0` (i=0) y yo dejo nop (+ el li despues); probado i=0 antes, dentro de if, locales distintos
+- aomod 0x009FC7F0 st2KanKemu__11Komono2TaskFv: nomatch - constantes 480.0f/481.2f ok, pero el orig usa `addu a0,v1,a1` (mio a1,v1) y la cadena && con `bc1t;li v0,1;b;nop;b;nop;li v0,0` (mio duplica li v0,1); 216-228 B vs 224 B
+- bs2mod 0x009C7550 ControlPos__9Boss2TaskFv: nomatch - orig convierte float->int con cvt.w.s inline (mwcc llama al helper fptosi); con asm .word se desordena el resto
+- bs6mod 0x009C62A0 StartAttack__9Boss6TaskFSc: nomatch - orden de chequeo 0x27 luego 0x18 con bloques en orden 0x18/0x27/default y delay slots con `move a0,s0`; mwcc me coloca los li a3 en los delay slots (236 B vs 224 B)
+- bs6mod 0x009CD3A0 ExecMode__10TBoss6XBatFv: nomatch - tabla de saltos de 6 casos ok (case 0 explicito + lh/sltiu), pero el orig llama RotPos/TraceShotPath/FallDown sin `move a0,s0` (a0 intacto) y yo lo reinserto (228 B vs 224 B)
+- bs6mod 0x009D2160 __ct__11TBS6SkyFadeFii: nomatch - constructor con base virtual y `this` guardado en 0x4C($sp) estilo -O0; no reproducido (probado optimization_level 0 en C, 272 B vs 224 B)

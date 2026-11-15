@@ -1,0 +1,5 @@
+# Grupo 378 (w2) - sin matches
+- nomatch aomod 0x009F9A50 st2DoorPut__11Komono2TaskFv: estructura reconstruida (vsqi/vlqd como .word, tabla de 20 B, tolerancia 65.0<=f<66.2); quedan ~85 B distintos: el booleano 65<=f<66.2 sale con bc1f en vez de bc1t/b L98 y el puntero global se carga en $a2 en vez de $a1 (asignacion de registros).
+- nomatch bs2mod 0x009CCE00 new_WarpEffNpc__FP9EnemyTaskiii: mismo tamano (532 B) con clase de base virtual para el flag a1=1; difiere el scheduling de los argumentos del ctor (addiu a3 antes que move a2) y el delay slot del beqz tras new.
+- nomatch main 0x001DC970 initBoss6Henshin1__9FcvEffectFv: bucles con a1=i+0xAC4/0xB10 rellenado en el delay slot del bnez; mwcc deja una copia muerta de addiu a1 al inicio del cuerpo (544 B vs 532 B) y los registros i/offset salen intercambiados.
+- nomatch main 0x001EED10 read_VB__14SwitchMgrClassFv: mismo tamano (532 B); el orden de casos 7,4,6 y los tests 6,4,7 coinciden, pero mwcc rellena delay slots en la cadena de compares y hoistea li 0x80 antes de sh zero (el original no), y la asignacion s0..s6 difiere (pad=s5, sw=s6 en el original).

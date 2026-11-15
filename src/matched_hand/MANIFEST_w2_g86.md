@@ -1,0 +1,13 @@
+# w2 g86 (12 funciones)
+- acmod 0x00A14930 __dt__17RankSampleTask_ACFv: nomatch - C a 5 bytes: el lui de D_2C7820 sale antes del beqz (con addiu en el slot) en vez de en el slot del beqz $a0
+- acmod 0x00A14B00 __dt__14RankSampleTaskFv: nomatch - no intentado por separado; misma estructura que 00A14930 (mismo desajuste del slot)
+- acmod 0x00A184A0 ctrl__10TutSprTaskFv: nomatch - todo igual salvo el slot de jal: orig pone addiu $a0,$sp,0x10 y mio sw $v0,0x4C($sp) (2 instrucciones intercambiadas)
+- bs2mod 0x009CE810 init__21CSwordTakionParticlesFiffiP15CColorGradation: nomatch - solo difiere el orden: orig move $s1,$a0 antes del jal y addiu $a2,0x30 en el slot; mio al reves
+- bs2mod 0x009D4270 CtrlPut__18TFlyingPillarBlockFv: nomatch - no intentado a fondo: guarda/restaura registros VU0 (sqc2/lqc2 vf28-31), requiere tipos vectoriales
+- bs3mod 0x009C5D80 SetApproach__9Boss3TaskFi: match (-lang c++)
+- bs3mod 0x009C6970 DispLife__9Boss3TaskFv: nomatch - los (flags&mask)?1:0 salen con otro registro (v1/a0 intercambiados) y sin llenar slots con lui; 124 B vs 116 B
+- bs3mod 0x009CEE10 CtrlPre_Vanish__11TBoss3LaserFv: nomatch - 2 instrucciones: orig swc1 $f2/$f3 (constantes 0.0/1.0 en registro) en el clamp, mio sw $zero / sw $v1
+- bs4mod 0x009C6B10 BnStartShusoku__6TBoss4Fv: nomatch - mwcc eleva el 3 a un registro ($a3) antes del if; orig lo emite dos veces en $v1 (slot del b y al final)
+- bs5mod 0x009C4880 inchiki_dammot_set__Fi: nomatch - asignacion de registros distinta ($s0/$s1/$s2 permutados), y el a0=&gp en el slot del bnez; orig tiene nop antes de la condicion
+- bs5mod 0x009C6E60 InitWaitPath__6TBoss5Fv: nomatch - solo el orden del slot de jal: orig sw/move $a0/jal/addiu $a1 en slot; mio addiu $a1/sw/jal con move $a0 en slot
+- gamemod 0x00936270 __dt__15WaitPosCtrlTaskFv: nomatch - no intentado por separado; misma estructura que 00A14930

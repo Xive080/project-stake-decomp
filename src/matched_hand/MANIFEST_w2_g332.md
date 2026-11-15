@@ -1,0 +1,6 @@
+# w2 grupo 332 (sin matches)
+
+- nomatch gamemod 0x009696E0 AttackPlayer_Asl__12EnZombieTask: a -lang c++ y c queda 436-460 B vs 444. Diferencias: asignacion de a2/a3 al indexar D_009A2370[m][idx] (orig base en a2, idx en a3), switch sobre el estado 0x1DF4 (orig beq 1 / beqz 0 con b al epilogo) y el movz de !(flags&8) no reproducidos.
+- nomatch gamemod 0x00974F00 lnks_st6sc03b6_Job00__7NpcTask: no intentado a fondo; contiene vsqi/vlqd (VU macro) alrededor de dos llamadas y un new inlineado con ctor; sin borrador viable en el presupuesto.
+- nomatch hntmod 0x009CA510 CheckWordReturn__10HFMojiUchi: logica reconstruida (lazo sobre pares de bytes, GetMojiCode2), 452 B vs 444. Diferencias: asignacion de saved regs (orig s7=lim,s6=this,s5=str,s4=out,s3=&out[n]; mio s4=lim,s5=out,s6=str), orig usa beql en cnt==0 y salta a un tail comun (s5+=2) sin bnel; el caso -5/-4 sale con bnez directo, no con delay-slot trick.
+- nomatch main 0x001FCE60 entryBodyNo_STAT_04__15OneSkinMgrClass: con -sdatathreshold 0 (necesario, los globales son lui $at directo) las instrucciones coinciden hasta 0x54; difiere el relleno de delay slots (orig: addiu v0,1 en el delay del bnez del bucle y lui $at hoisteado en el delay del bne -2; mio nop) y asignacion de registros en la rama else (a3/t0 vs a1/a3). 448 B vs 444.

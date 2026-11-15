@@ -1,0 +1,13 @@
+# Manifiesto w2 grupo 36
+- gamemod 0x00952B00 PostDisp__13EnVampireTaskFv: match (c++)
+- gamemod 0x0096C290 Game__Fv: match (c++)
+- gamemod 0x009780F0 __ct__10CParticlesFv: nomatch - solo difiere el orden: orig sq ra / lui v0 / sq s0, mio lui v0 / sq ra / sq s0 (-lang c++, varios estilos probados)
+- gamemod 0x0097ADC0 pauseExit__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- gamemod 0x0097AFC0 pauseRetry__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- hntmod 0x009C4B60 anim__8HuntNoteFv: nomatch - queda solo el ultimo store: orig swc1 $f2,0xB40($a0), mio sw $v1,0xB40($a0) (mwcc reutiliza el registro entero de la constante 60.0); el add.s ya cuadra con 'float one=1.0f'
+- main 0x001D4B90 gradNear__11DofCtrlTaskFffi: match (c)
+- main 0x001D4BD0 gradFar__11DofCtrlTaskFffi: match (c)
+- main 0x001D8840 setanpo__9FcvEffectFP4ANPO: match (c)
+- main 0x001E3060 CCTB__13EventCtrlTaskFv: match (c; el parametro short de entryEvent hay que declararlo int para cuadrar el orden de carga)
+- main 0x001E47F0 LIGHTIMMEXE__13EventCtrlTaskFv: match (c)
+- main 0x001E4830 PUSHLIGHT__13EventCtrlTaskFv: match (c)

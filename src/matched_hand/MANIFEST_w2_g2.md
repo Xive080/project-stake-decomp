@@ -1,0 +1,13 @@
+# w2 g2
+- bs6mod 0x009CB3B0 @48@oskDispFunc__9Boss6TaskFii: match (bs6mod_f_009CB3B0.cpp)
+- bs6mod 0x009CB3C0 @48@colliFunc__9Boss6TaskFv: match (bs6mod_f_009CB3C0.cpp)
+- bs6mod 0x009CB3D0 @48@prtsDispFunc__9Boss6TaskFP7_BODYPT: match (bs6mod_f_009CB3D0.cpp)
+- bs6mod 0x009D2D10 @48@oskDispFunc__14Boss6XWingTaskFii: match (bs6mod_f_009D2D10.cpp)
+- bs6mod 0x009D2D20 @48@prtsDispFunc__14Boss6XWingTaskFP7_BODYPT: match (bs6mod_f_009D2D20.cpp)
+- gamemod 0x009329E0 setHeightHaba__14CBoss6WindHaneFf: match (gamemod_f_009329E0.cpp)
+- gamemod 0x00933DE0 @52@__dt__15ChapterDispTaskFv: match (gamemod_f_00933DE0.cpp)
+- gamemod 0x00952150 @48@prtsDispFunc__15PetitZombieTaskFP7_BODYPT: match (gamemod_f_00952150.cpp)
+- gamemod 0x00957250 @48@oskDispFunc__13EnVampireTaskFii: match (gamemod_f_00957250.cpp)
+- gamemod 0x00957260 @48@colliFunc__13EnVampireTaskFv: match (gamemod_f_00957260.cpp)
+- gamemod 0x00957270 @48@prtsDispFunc__13EnVampireTaskFP7_BODYPT: match (gamemod_f_00957270.cpp)
+- gamemod 0x0095FAE0 @48@oskAttachFunc__12EnZombieTaskFii: match (gamemod_f_0095FAE0.cpp)

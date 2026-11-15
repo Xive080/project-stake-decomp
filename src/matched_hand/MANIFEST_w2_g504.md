@@ -1,0 +1,3 @@
+# w2 g504
+- nomatch gamemod 0093AD40 __ct__10EnEtcPartsFP9EnemyTaskiiiUiScSc - orig guarda 'this' en 0x9C($sp) y lo recarga en cada uso (frame 0xA0, args en s0-s7, sin optimizar); -O4,p da 916 B vs 968 B; volatile da frame 0x80; -O1,p da 968 B pero 704 bytes distintos
+- nomatch shpmod 009C4C10 SetOrgRequestType__Fv - ~295 bytes distintos: (1) tras 'sb a0,0x500E11' el orig emite lui $at antes de lui/addiu de la tabla de flags (mio las deja en otro orden) y sll s0,a0,5 queda tras el join; (2) lui 0x5555 (divisor %3) hoisteado en mi bucle, en el orig dentro del else; (3) falta 'bnez a3; div; break 7' del rand%cnt (mi codigo omite la comprobacion)

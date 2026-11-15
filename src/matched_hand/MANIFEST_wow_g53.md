@@ -1,0 +1,3 @@
+# groups_wow[53]
+- nlPrimPutTriStrip @ 0x001C69F0 (main): nomatch. Mismo tamano (460 B, c++ con asm cvt.w.s/mfc1 inline; en C el cast float->int llama a helper). 323 B distintos: el wait de DMA 0x1000D000 sale con lui/ori hoisted en vez de `lui $at; lw -0x3000($at)` dentro del bucle, y la asignacion de registros del bucle principal difiere (orig usa a2/t0/t3-t5, f7=16.0f hoisted).
+- nlObjPutLoadTextureOnce @ 0x001A9A20 (main): nomatch. Mejor intento 472-476 B vs 488 B; asignacion de registros distinta (orig: s5=a1, s4=a2, s6=t0, s3 y s0=puntero de bucle, s1=a0/256; mio: s6=a1, s3=a2, s5=t0, s1=puntero); a0/256 correcto (sra con bgez), D_306A30[8] extern array, espera 0x1000A000.

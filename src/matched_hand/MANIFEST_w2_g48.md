@@ -1,0 +1,13 @@
+# Manifest w2 g48
+- main 0020EBA0 demoInit__10PlayerTaskFv: nomatch - orden de 'move s0,a0' vs 'li a1,4' en delay slot y lw a1 antes de lw a0 distintos (lui/addiu/lw ya coinciden con tbl.f)
+- main 002161D0 eSETSTR__16ScrBlurCtrlClassFPUi: match (c++)
+- optmod 0092BCF0 getPos__10CCsoptItem: nomatch - solo difiere el reparto del 'addiu sp,sp,0x10' (mwcc lo sube antes de los swc1; el original lo deja en el delay slot de jr)
+- shpmod 009CDD80 CountUnsolvedReq__Fv: nomatch - bucle y beql iguales; solo difiere el orden de 'addiu a1,v1,lo' (original tras las inicializaciones a 0)
+- shpmod 009CDDC0 CountRemainReq__Fv: nomatch - igual que CountUnsolvedReq (bnel, andi 1)
+- trnmod 009EDAA0 DecideBatNum__Fv: nomatch - switch con codigo muerto; mwcc genera orden de cuerpos distinto (default al final) y no coincide
+- trnmod 009EECB0 trn_05_start_loop__12TrainingTaskFv: match (c++; i<=0x69018C)
+- trnmod 009F2170 trn_10_start_loop__12TrainingTaskFv: match (c++; i<=0x6E001E)
+- aomod 009E1240 ctrlPost__15ItemGetDispTaskFv: match (c++)
+- aomod 009E7740 ctrlPre__22KomonoTumiageColliTaskFv: match (c++) - fichero src/matched_hand/aomod_f_009E7740_w2g48.cpp (el nombre estandar fue pisado por otro agente con una funcion distinta en la misma direccion)
+- aomod 009ED920 checkCloseTiming_clrBranchNo__11Komono3TaskFv: nomatch - el original carga a1/a2 desde $a0 antes del jal y hace 'move s0,a0' en el delay; mwcc hace move s0 primero
+- bs2mod 009D0E50 CtrlPost__13TSonicWaveEffFv: match (c++)

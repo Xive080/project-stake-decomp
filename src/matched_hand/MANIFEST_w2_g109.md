@@ -1,0 +1,13 @@
+# w2 g109
+- match trnmod 009ED600 SetFallParam__11TrainingBatFv (c): trnmod_f_009ED600.cpp
+- match shpmod 009CCAD0 disp__10DogKeyTaskFv (c++, vsqi/vlqd como .word): shpmod_f_009CCAD0.cpp
+- nomatch optmod 0092C610 __dt__18CCsoptCompositeScrFv: dtor con frame $fp 0x60 y EH (jal 1C7140 sobre fp+0x40). Con -lang c++ --flags="-O4,p -Cpp_exceptions on" y ~D() throw() sale 136 B y casi igual; difiere solo la cola: el original tras el delete hace `b .L678` (vuelve a `move v0,s1` tras el codigo muerto), el mio emite move v0,s1 + b al epilogo directamente.
+- nomatch trnmod 009EDEE0 __dt__12CTrn05KomonoFv: igual que 0092C610 (misma plantilla, cola distinta tras el delete).
+- nomatch trnmod 009EF2B0 __dt__12CTrn08KomonoFv: igual que 0092C610.
+- nomatch trnmod 009F0AB0 __dt__12CTrn10KomonoFv: igual que 0092C610.
+- nomatch optmod 00935180 putInst__5CMenuFf: con -lang c++ y vtable de 16 virtuales (llamadas idx 15 y 1) todo coincide salvo el relleno de delay slots: el original pone mov.s $f20,$f12 en el delay del primer beq y sll $v0,$a1,2 en el del segundo; mwcc deja mov.s antes del beq y nop en el segundo delay.
+- nomatch orgmod 00A10E70 __dt__11TDispSilverFv: cuerpo identico (struct con vt, sub-objeto en +0x18, stores a +0x48($s0)); solo difiere que en el orig el 1er beqz $a0 lleva lui hi(D_2C7D90) en el delay slot y el mio nop (+4 B, 140 vs 136). Misma plantilla nomatch de dtor con vbase inline.
+- nomatch trnmod 009EC4F0 trn_12__12TrainingTaskFv: casi; orig hoista `lui v0,0x1D` (constante 0x1D0012) al delay del bgtz y calcula a1 antes que lui hi(D_515F30); mio deja nop (+4 B). D_500E32 requiere array extern (lui $at). Probadas variantes con k/one locales.
+- nomatch acmod 00A0F8C0 Adver_Init__Fv: g_gp_72A4 como char[4] da addiu a0,gp; difiere el scheduling: orig pone addiu a0 entre el 1er y 2o sb y addiu a0,0x40 en el delay del jal (sh antes); mio sh en el delay del jal, y nop en el beqz s0 (orig lleva lui en el delay). Probado permutar stores, volatile, c/c++.
+- nomatch bs2mod 009CB6D0 AngChk__9Boss2TaskFiii: orig usa `ori v0,0xFFFF; and` (no andi) para a2&0xFFFF y un bucle con 3 nops tras sltu; no reproducido (mio andi y bucle sin nops, 128 vs 136 B).
+- nomatch bs3mod 009C7D60 Damage__9Boss3TaskFUi: con `switch(t->f1DAC){case 0: break; case 1: ...; break; default: break;}` y -lang c la estructura y el tamano (140 B) coinciden; difiere asignacion de registros (orig valor en v0 y const 1 en a2, mio v1/v0) y el addiu t0,0x40 en el delay del jal (orig) vs antes (mio).

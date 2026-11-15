@@ -1,0 +1,13 @@
+# w2 g143 (hand byte-match)
+- match gamemod 0x00948840 put_rcv__14TAdverMahoujinFP7CFcvTRSP7_BODYPT -> gamemod_f_00948840.cpp (c++, vsqi/vlqd via asm .word)
+- nomatch gamemod 0x0094BC60 opmp_strip_update__13TSt4KieruKabe - estructura OK (while(n--), t0/t1 punteros, *t0&=0xFFFFFF y reload), pero el objeto sale 196B vs 188B y la asignacion de registros difiere (orig v1=n, a1=copia, t0/t1 resultados)
+- nomatch gamemod 0x0094C520 opmp_strip_init__15TSt4KieruKaidan - el float->int es cvt.w.s inline (.word 0x46000024 + mfc1 a2,f0) y mwcc emite helper fptosi con (int)f; sin forma de forzar cvt inline con mfc1 generado por el compilador
+- match gamemod 0x0095E9B0 BnSetSub__FP9EnemyTaskP7_BODYPTi -> gamemod_f_0095E9B0.cpp (c)
+- nomatch gamemod 0x0096D2F0 GameOverInit__Fv - el bucle de 2 elementos (cadena beq 8/4/5 con v1=6 en delay, a2++ duplicado) sale 184B vs 192B con if/switch
+- match hntmod 0x009C4BD0 put_rcv__8HuntNoteFP7CFcvTRSP7_BODYPT -> hntmod_f_009C4BD0.cpp (c++)
+- match hntmod 0x009C4C90 put__8HuntNoteFP7CFcvTRSP7_BODYPT -> hntmod_f_009C4C90.cpp (c++)
+- match main 0x001CC350 entryStage__15CamPathMgrClassFv -> main_f_001CC350.cpp (c++)
+- nomatch main 0x001D2CB0 init__13ClVtxMgrClassFv - mwcc no desenrolla el for (15 x V3 a cero); hecho a mano con 8x+resto queda 196B vs 188B (difiere el orden de a1=0/addiu, scheduling del addiu a1,8 y el slot de retardo del beqz del resto)
+- nomatch main 0x001D4210 disp__11CreditClassFv - 63 bytes distintos; faltan los delay slots rellenos (lui $at en bnez, addiu v1,5 en beq) en la cadena if (k==4||k==5); 200B vs 192B
+- nomatch main 0x001DF620 putMurahensin__9FcvEffectFv - 8 bytes distintos: orden de lwc1 f12 / lui 0x3F80 (+mtc1) en la llamada put(f24, 1.0f) dentro del bucle (todo lo demas coincide, con this copiado a local t)
+- nomatch main 0x001E9D10 fogCtrl__11FogCtrlTaskFv - mwcc duplica el addiu a0 del siguiente valChgCtrl tras cada bloque then (200B vs 192B); el original lo deja solo en el delay slot del beqz

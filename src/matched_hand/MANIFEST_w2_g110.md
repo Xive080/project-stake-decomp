@@ -1,0 +1,13 @@
+# Manifest w2 g110
+- match | bs4mod 0x009CA3C0 BodyInit__6TBoss4Fv | c++; switch con casos 0x19,0x1C,0x1D en ese orden y return en cada uno
+- nomatch | bs4mod 0x009CD7B0 AngChk__6TBoss4Fiii | solo difiere el orden: orig emite `lui $v1,1` entre subu y addu (c-r, lui, c+r); mi codigo da subu, addu, lui (probadas ~80 variantes)
+- nomatch | bs5mod 0x009CAE00 AngChk__6TBoss5Fiii | identica a la de TBoss4, misma diferencia
+- nomatch | bs6mod 0x009D1F10 CtrlPre__9TBS6XMoonFv | cuerpo igual (func(&t,&t,ang/185.0f) etc.); solo el scheduling del prologo: orig `sq ra; lui; sq s0; addiu a1`, mio `lui; sq ra; addiu a1; sq s0` (11 bytes)
+- match | gamemod 0x0092CB90 Vector_Hit_Colli__Fv | c; locales cargadas todas antes de los stores
+- nomatch | gamemod 0x00949820 PrePut__11THeatScreenFv | 1 palabra: orig `addu $a0,$v1,$a1` (idx*208 + base), mio `addu $a0,$a1,$v1`
+- nomatch | gamemod 0x00949B20 __dt__8CTexRendFv | c++ con `throw()` en el dtor da el marco y casi todo; difiere la colocacion de la cola `move $v0,$s1` (orig: tras el bloque terminate; mio: antes) (24 bytes)
+- match | gamemod 0x0094C0D0 Put__13TSt4KieruKabeFv | c++; vsqi/vlqd de VU0 con asm { .word 0x... }
+- nomatch | gamemod 0x0095E920 AngChk__12EnZombieTaskFiii | identica a TBoss4::AngChk, misma diferencia
+- match | gamemod 0x00966BB0 Wait_Dvt_Chk__12EnZombieTaskFv | c; switch con case 1 antes que case 2
+- nomatch | gamemod 0x0096F5A0 NameEntryLoop__Fv | solo orden: orig pone `addiu $t0,0x40` en el delay slot del jal, mio lo sube antes de `ori $a1` (12 bytes)
+- nomatch | gamemod 0x009732E0 vnetrcOtherDisp__7NpcTaskFv | la conversion this->base(+0x30) con null-check: orig testea $s0 y copia a $a1 en el delay slot; mio copia a $a1 y testea $a1; asm{.word} de VU0 ok

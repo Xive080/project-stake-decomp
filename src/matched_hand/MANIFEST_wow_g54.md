@@ -1,0 +1,2 @@
+- nlObjPut_i @ 0x001A8350 (main): nomatch - usa vmove vf16..vf31 (COP2/VU0) y paddub/sq/lq; no expresable en C mwcc sin asm inline; no se intento mas.
+- nlSetBackColor0 @ 0x001AEF80 (main): nomatch - construccion de paquete GIF con sd de 64 bits, floats en $gp, cvt.w.s emitidos como .word; primer intento difiere desde el prologo (sq de 10 regs, frame 0xA0).

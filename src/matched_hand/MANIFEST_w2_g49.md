@@ -1,0 +1,13 @@
+# w2 g49
+- bs3mod 009C56F0 CtrlPost_battle1__9Boss3TaskFv: match (c)
+- bs3mod 009C9800 GetPathEndFrame__9Boss3TaskFv: nomatch - solo difiere lw $a1 vs $v0 (reg del valor 0x1E34 cargado; bltz)
+- bs4mod 009C6B90 BnStartStandby__6TBoss4Fv: nomatch - switch 2/3: orden de delay slots (beq; addiu v1,3) vs bne/nop, 13 bytes
+- bs6mod 009C9CB0 GetPathEndFrame__9Boss6TaskFv: nomatch - igual que Boss3 (lw $a1 vs $v0), sin probar por separado
+- bs6mod 009CDB60 CtrlPost__10TBoss6XBatFv: nomatch - delay slots de beqz/beq no rellenos y lh en a0 en vez de a1
+- gamemod 0092E580 MorphDiffuse__FPii: nomatch - bucle de lista: orig usa $a3 con copia a $a2; mio $a0 y orden distinto
+- gamemod 009356F0 EnmIDInit__Fv: nomatch - solo orden: orig move $a0,0 antes de addiu $a1 (lo); mio al reves
+- gamemod 009357A0 EnmIDClear__FP9EnemyTask: nomatch - orig rellena delay slot con slti y usa movz para (fl&1)
+- gamemod 009357F0 H_AppEnAdrBufInit__Fv: nomatch - mismo patron que EnmIDInit, sin probar aparte
+- gamemod 0093BEF0 EnVtxEffReqBufInit__Fv: nomatch - mismo patron que EnmIDInit (sb), sin probar aparte
+- gamemod 0094E030 GetMojiCode__FPCc: nomatch - solo difiere la posicion de lq $ra (antes del sll en el mio)
+- gamemod 0097F0F0 __ct__13CWaterSurfaceFP19WATER_SURFACE_PARAM: match (c++)

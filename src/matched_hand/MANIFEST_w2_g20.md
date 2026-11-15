@@ -1,0 +1,13 @@
+# w2 grupo 20
+- shpmod 009D05F0 @7580@64@__dt__15OriginalMotTaskFv: match (thunk dtor, P1{int a[1893]} + virtual V, c++)
+- shpmod 009D0600 @16@64@__dt__18TOrgRequestDispReqFv: match (thunk dtor, a[2], c++)
+- trnmod 009EDC70 @12@64@__dt__15TrainingObjTaskFv: match (thunk dtor, a[1], c++)
+- trnmod 009EDC80 @492@64@__dt__11TrainingBatFv: match (thunk dtor, a[121], c++)
+- trnmod 009F1080 setVel__12CTrn10KomonoFfff: match (c)
+- bs6mod 009CCEA0 AddBatSpiralCount__Fv: match (c)
+- gamemod 00945500 step__6CPrismFv: match (c; `float b=t->b; t->a+=b;`)
+- gamemod 0094FDA0 PatnFrame__FP8PATNSTAT: match (c++, asm .word + optimization_level 0; mwcc emite helper para (int)float en C)
+- main 001E7920 setAlphaRate__7CFcvTRSFf: match (c)
+- main 001E7A00 setTransRate__7CFcvTRSFf: match (c)
+- optmod 0092C060 setColli__11CCsoptPanelFffff: match (c)
+- bs6mod 009CD480 SetApproach__10TBoss6XBatFf: match (c)

@@ -1,0 +1,5 @@
+# wow2 grupo 0
+- nomatch main 001ABAA0 nlPrintSetOpaqueMode: el orig deja el addiu $v1,1 en el delay slot del beqz y salta directo al `sw $v1` (sin copia en el bloque else); mwcc conserva una copia del addiu en el else (+1 instr, 28 vs 24 B). Probados if/else, ternario, !m, goto, local t=1, tipos int/unsigned/long, c y c++.
+- nomatch main 001A5A40 nlDofSetScale: orig = const en $f0, a*16 -> $f1, b*16 -> $f0, y luego dos swc1; mio intercala mul/swc1 con const en $f1 y resultado en $f0. Probados orden de stores, locales, const local, 16 vs 16.0f, array/struct, c y c++.
+- nomatch main 001AD670 nlsndGetPackInfo: solo orden: orig lui,sll,addiu,addu; mwcc con simbolo extern emite lui,addiu,sll. Con direccion constante emite lui,sll,ori (orden bueno pero ori en vez de addiu -0x7b90). Probados ~60 formas (casts, char*, structs, locales, static, addend).
+- nomatch main 001AB020 nlObjPutLoadModule: mismo problema lui/sll/addiu que 001AD670, ademas de que el orig reutiliza $v0 para el puntero p y carga p[2] al final (mio v1 y p[2] segundo).

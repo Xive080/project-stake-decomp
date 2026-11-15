@@ -1,0 +1,5 @@
+# w2 g353
+- nomatch main 0x001FCC80 entryBodyNo_STAT_03__15OneSkinMgrClassFP11DATAENT_REQ: cabecera (ADXF, gp) coincide con g_ptr volatile; el bucle while rotado recarga g_c (0x51BEF0) en cada vuelta y mi version la cachea en a1 (volatile en g_c rompe el delay slot de la cabecera).
+- nomatch aomod 0x009FE2D0 st3dDoor00__11Komono2TaskFv: casi; unica diferencia: en `v==0x218 || v==0x220` el original rellena el delay slot del beq con addiu 0x220 y yo emito nop (488 B vs 484 B). Estructuras G{int,idx,E tbl[]} + asm .word VU0 funcionan.
+- nomatch bs2mod 0x009CB3E0 AttackPosSet__9Boss2TaskFP11tagNLpoint3: casi (484 B = 484 B); difiere solo la planificacion de `lui $v0,0xBFC00000` (original antes de `sll $a0,$a0,1`/subu v1; mio despues de cvt.s.w) y el reuso de registros en 1-2*c20BD.
+- nomatch bs6mod 0x009D1D20 __ct__9TBS6XMoonFP4ANPO: ctor con base virtual (struct X: virtual VB funciona para vptr/vbptr) pero el original spilla `this` en 0x3C($sp) y lo recarga antes de cada acceso; no logre reproducir ese spill con -O4,p (mi obj 332 B vs 484 B).

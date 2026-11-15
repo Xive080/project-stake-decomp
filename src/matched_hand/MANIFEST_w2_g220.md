@@ -1,0 +1,5 @@
+# Manifest w2 grupo 220
+- match   main 0x001FE4A0 p_mat_set__15OneSkinMgrClassFP7_BODYPT - hand_check OK con -lang c++ (vsqi/vlqd como asm { .word }) -> main_f_001FE4A0.cpp
+- nomatch main 0x0020A250 damagePlayer__10PeopleTaskFv - 10 bytes distintos: solo el orden de armado de args de DecPlayerLife(who,1,9); orig hace `move a0,v1` en el delay slot del blez, luego a1=1, y a2=9 en el delay del jal; mi version pone a1, a2 y deja a0 en el delay del jal (resto identico, con switch(1,4,5) sin default y pl[idx].c)
+- nomatch main 0x00213CC0 entryBankObj_STAT_00__12PolyMgrClassFv - asignacion de registros distinta desde el inicio: orig carga &D_501430 en v1 antes del lh de this->s->h8 y suma en el mismo registro (addu v1,v1,a2); mio usa a0/t0 y reordena lui/lw; no cae con if/else, switch ni variable r
+- nomatch aomod 0x00A035D0 attackStartPut__11Komono2TaskFv - solo difiere el bucle: orig hace mtc1 f13(1.0f), lwc1 f12, lw 0xD0, jal con addu en el delay y el lui 0x3F80 en el delay del bnez; mio pone lw 0xD0 primero y deja nop en el delay del bnez (+4 bytes)

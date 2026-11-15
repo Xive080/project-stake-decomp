@@ -1,0 +1,13 @@
+# Manifest w2 g132
+- match main 001A3F80 deleteExec__11SystemTask2Fv: byte-match (c++, vtable virtual en 0x30 via clase base con pad)
+- match gamemod 00940620 Ctrl6_Put__13EnEtcThrowObjFv: byte-match (c++, asm .word para vsqi/vlqd)
+- nomatch bs6mod 009C6740 InitLife__9Boss6TaskFi: 172 vs 176 B; regalloc ya igual (c++ con new X(a,b)), difiere planificacion: orig pone `addiu a0,0x28` en el delay del primer jal alloc y en la 2a ctor `move a0,s1` en el delay del beqz (mio deja nop)
+- nomatch bs6mod 009D1210 MulShadowMatrix__13TBoss6XShadowFv: 18 B distintos; con asm .word VU0 casi igual; orig guarda sw 0x48($sp) antes de addiu a0/a1 de func_1AFCAC y mueve `move a0,s0` antes de a1,a2 en la llamada a MulShadowMatrix_sub (delay=a2); el mio lo planifica al reves
+- nomatch bs6mod 009D2B30 __dt__13TBoss6XB4MaskFv: no intentado a fondo (dtor multi-base con vtables y func_1C7000 array dtor)
+- nomatch gamemod 0092F730 TyakudanLauncherMgrBorn__F4ANPOf: 176 vs 172 B; en el orig `bltz v1` lleva `slti at,v1,6` en el delay slot, el mio deja nop (c>=0&&c<6 en varias formas, switch peor)
+- nomatch gamemod 00932930 __dt__14CBoss6WindHaneFv: dtor con EH (frame $fp 0x80, dos stubs jal 1C7140 sobre fp+0x40/0x60, bucles b .); no reproducido (otros grupos igual)
+- nomatch gamemod 0094A1C0 __dt__9CBlurLineFv: igual que WindHane, dtor con EH frame $fp
+- nomatch gamemod 0097F140 __dt__13CWaterSurfaceFv: igual, dtor con EH frame $fp (delete[] con cookie -0x10 + delete this)
+- libreria main 00140008 func_00140008: crt0 / start del SDK (syscalls 0x3C/0x3D, ei, _InitSys, main, Exit), escrito a mano en asm
+- nomatch main 001CAB90 setCamSplCnt__22CameraMgrInternalClassFi: 176 vs 172 B; orig calcula 208*i primero y pospone `addiu sp`/carga de gCam, c en $a2, usa `bne` con v1=1 hoisted; el mio usa bnel y otro orden
+- nomatch main 001D2EF0 entryExec_STAT_01__13ClVtxMgrClassFv: casi (3 lw distintos): orig carga a2 (D_30A788) primero, luego a0, luego a1 en ADXF_ReadNw32; el mio a0,a1,a2

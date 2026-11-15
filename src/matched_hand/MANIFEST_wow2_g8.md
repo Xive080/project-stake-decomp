@@ -1,0 +1,5 @@
+# wow2 grupo 8
+- main 001A90D0 nlObjPutSetAlphaForce_i: nomatch - 7 bytes. Firma (int o, float f, int a, int b, int c, int d) con f2i inline (asm cvt.w.s/mfc1) casi igual (104 B); falta que lui(mat) vaya ANTES del cvt.w.s (el nuestro lo pone despues) y que addiu a2 (strip) preceda a addiu a1 (mat).
+- main 001AD040 nlsndSetMasterVolume: nomatch - 104 B, 16 bytes: original ordena lui/addiu a3=&D_308500, ori a1, lui/addiu a0=&D_3084B0, move a2, li t0; el nuestro ori a1, a0, a3, t0, move a2. Probados locales, prototipos, casts, c/c++: no cambia.
+- main 001A8270 nlObjPutCategory: nomatch - con int *p = o + (o[11]*4+0xC); p[0x47] el direccionamiento (sll2/addiu/sll2/addu/lw 0x11c) es exacto, pero mwcc no rellena el delay slot del beqz con lui 0x3f80 (emite nop): 112 B vs 108 B.
+- main 001AB240 nlSetPalette: nomatch - 112 B, 6 bytes: todo igual salvo que el original pone move a2,v1 antes de jal y addiu a0 en el delay slot; el nuestro al reves (addiu a0, jal, move a2 en slot). Forma base: return tras el if + printf(D_00260F70, idx, gPalN) con struct {int a,b; short c,d}.

@@ -1,0 +1,2 @@
+# w2 g641
+- nomatch gamemod 0x00936DC0 Ctrl__11BnCtrlTask4Fv (0x9F0): borrador C++ completo (estructura E de 0xA8 B, 3 partes: limpieza inicial, bucle con rama i==0 / i!=0, VU0 vsqi/vlqd via asm .word) compila, pero 2444-2560 B vs 2544 B y frame 0x140 vs 0x160 (el orig tiene mas locales en pila: arrays in/out de 16 B a 0x80..0x150). Idioma de flags del orig (addiu 1 + movz zero + bnez, con delay slots que cargan) no se reproduce con (v&m)?0:1 ni con bool (esos dan beqz/b o sltu+xori); layout de saltos del prologo distinto. No se llego a iguales las primeras 20 instrucciones.

@@ -1,0 +1,13 @@
+# MANIFEST w2 g150
+- nomatch | main 0x001E35D0 WAIT_FRM__13EventCtrlTaskFv | orig carga 'li 1' dos veces (una para el beq del compare, otra para el sb) y usa a1 para el lb; mio CSE-a la constante (4 bytes menos) y reparte registros distinto
+- nomatch | main 0x001E60F0 entryFaMotData_02__16FaceAnimMgrClassFP11DATAENT_REQ | estructura y registros base ok (47 B distintos); difiere el orden de los lw de globales antes de ReadNw32 (orig cntg, idx, sz con lui entre medias; mio cntg, sz, idx) y la colocacion de addiu -0x40
+- match | main 0x00201520 AfterPut__19OverLapAfterPutTaskFv | c++; vlqd de VU0 con asm { .word } en un solo bloque
+- nomatch | main 0x00214390 entryBankObj__12PolyMgrClassFP11DATAENT_REQ | switch 0..8 con jump table; orig rellena el delay slot del beqz (sltiu/beqz) con 'lui v1' de la tabla, mio deja nop (4 B de mas)
+- nomatch | main 0x00216030 exec__16ScrBlurCtrlClassFv | cvt.w.s no lo emite mwcc (llama a helper); orig usa f2/f1 para swc1 de 0.0/127.0 en vez de sw $zero/$v0; add.s con operandos intercambiados
+- nomatch | optmod 0x00933190 __dt__5CMenuFv | marco de 0x80 con $fp y bloque de excepcion (jal func_1C7140 con fp+0x60, bucle b .) que mwcc no genera con -O4,p (-Cpp_exceptions on no cambia); cuerpo del bucle y delete this coinciden en estructura
+- nomatch | orgmod 0x00A10F20 disp_pre__11TDispSilverFv | 2 palabras distintas: orig hace 'lui $at' en el delay slot del beqz (hoist del acceso a global no-sdata) y mio lo deja dentro del else con nop; con global gp-relative cambia a lw gp
+- nomatch | shpmod 0x009C98D0 equipment_init_init__12OriginalTask | orig calcula lui+addiu del array y luego lw 8(v0) (direccion en registro); mio emite lui $at + lw lo($at) directo; no hallo la construccion que fuerce la direccion
+- nomatch | trnmod 0x009EB150 trn_03_init__12TrainingTaskFv | mismas instrucciones pero orden/registros de calculo de direcciones (a1/v1/t0 para tablas) distintos; 28 palabras
+- match | trnmod 0x009EF380 init__12CTrn08KomonoFifffffff | c++
+- match | trnmod 0x009F0FB0 putHitMark__12CTrn10KomonoFv | c++; vsqi/vlqd con asm { .word }; bucle do-while con punteros p/m, int i = 0 declarado primero
+- nomatch | aomod 0x009FA240 st2SoraMove__11Komono2TaskFv | orig compara con 'lui/ori $at' dentro del bucle sin hoist de la cota; mio la hoistea a $s1 (marco 0x30 vs 0x20, +4 B)

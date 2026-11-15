@@ -1,0 +1,13 @@
+# w2 grupo 77
+- match optmod 0093B9D0 zoomPanels__5CMenuFi -> optmod_f_0093B9D0.cpp (c++, llamadas virtuales slot 4 y 9)
+- match trnmod 009DF080 new_TrainingTask__Fv -> trnmod_f_009DF080.cpp (c++; declarar N* b antes que M* a para fijar s0/s1)
+- match trnmod 009EAE60 trn_02_start_loop__12TrainingTaskFv -> trnmod_f_009EAE60.cpp (c++, vsqi/vlqd como .word, floats -24.1289005f/-69.3797989f)
+- nomatch optmod 0092B4D0 JvsConnectTaskConst__Fv: c++ da 100 B; unica diferencia: el original pone `li a1,1` en el delay slot del beqz (jal con nop); mio lo deja en el slot del jal y nop en el beqz. Probado ctor(r,1), placement new, base virtual.
+- nomatch optmod 0093B600 CsOptFadeOutStart__Fv: con c++ da el marco y jal; el lw $a0 (gp) se hoistea al inicio, el original lo coloca tras el 3er store y antes de `li 0x1E`. Mismo problema que otras *FadeOutStart.
+- nomatch trnmod 009E6EA0 TrnFadeOutStart__Fv: idem (posicion del lw $a0,gp respecto a los stores).
+- nomatch trnmod 009EC590 trn_boss__12TrainingTaskFv: con extern arrays (lui $at) el cuerpo coincide salvo que el original rellena el delay slot de cada beqz con la primera instruccion del bloque siguiente (lui $at / li $v1,1) y yo dejo nop (104 B vs 96 B). Probado &&, returns tempranos, locales, puntero.
+- nomatch acmod 00A14000 RankFadeOutStart__Fv: igual que CsOptFadeOutStart (posicion del lw $a0 gp).
+- nomatch acmod 00A16230 TitleFadeOutStart__Fv: idem.
+- nomatch bs2mod 009C9230 SetDamageMotion__9Boss2TaskFv: switch con `default: break; case 0; case 1; case 2` (orden invertido) da la cabeza identica (beql 2,1,0); falla la cola: el original hace move a1,a0 en cada ruta y luego `beqz a0; addiu a1,a1,0x30`, mwcc me duplica la cola (128 B) o usa movz (100 B).
+- nomatch bs2mod 009CB370 DamageToPlayer__9Boss2TaskFv: casi (6 bytes): el original pone `move a0,s0` en el delay slot del bne y nop en el del jal DownDifficulty; yo al reves.
+- nomatch bs3mod 009CA020 LoopSoundOff__9Boss3TaskFv: casi (17 B): `(fl&1)?1:0` correcto (movz); falla el orden de args: el original carga primero a1=0x17000C y luego a0=&tbl; yo a0 primero.

@@ -1,0 +1,3 @@
+# w2 g475
+- nomatch acmod 0x00A188D0 loop__18TutorialSampleTask (868 B): estructura completa y VU0 via asm{.word}; el compilador no rellena los delay slots de bne/bgtz (nop) cuando la funcion lleva asm{.word} (el original los rellena con lui), 884 B vs 868 B; ademas this cae en s1 y el contador en s0 (al reves).
+- nomatch bs5mod 0x009CDE80 loop__15TBoss5XIceShape (868 B): dos bucles desenrollados x8 (out=b0*A+b1*B y b0*A+b1*B+b2*C), cabecera y cola OK; con puntero local float* o=OUT se logra el realiasing (recarga de buf por sentencia) pero faltan el 'move a3,a1' (cursor copia de la base OUT) y el orden de registros A1=a2,B1=a0,OUT=a1 (tuyo A1=a1, OUT=a2); 860 B vs 868 B.

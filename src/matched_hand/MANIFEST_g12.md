@@ -1,0 +1,6 @@
+# Grupo 12 - byte-match a mano (mwcps2-2.4-001213, -O4,p, relocaciones enmascaradas)
+- nomatch main 001EDA30 start__11GunMgrClassFv: 23/24 insn igual; el original emite `sb $zero,0x10` ANTES de `addiu $v1,$zero,1`; mwcc hoistea el li un slot antes (tras c15). Probados orden de sentencias, struct anidada con inline, punteros short/char, local `one`, asignacion encadenada, c y c++. Misma causa que bs4mod 009C9290.
+- match   main 001F29A0 UrawazaInit__Fv -> main_f_001F29A0.cpp (los 8 bytes 8E90..8E97 como un array char[8]; con globales sueltas el scheduler sube los sw $zero)
+- match   main 001F3DA0 Mcchk_Loop__Fv -> main_f_001F3DA0.cpp (t3=llamada; if(t3<5){...; t3=llamada2;} return t3; vale en c y c++)
+- nomatch main 001F72B0 McGetInfo__FiiPiPiPi: en C mwcc hace tail call (j); en c++ con llamada sin args todo igual salvo que `addiu $v0,1` va antes de `sq $ra` (el original lo pone despues). Mismo problema que 0096CC60/0097B0C0. Probadas ~15 variantes (temporal, const, register, return, void).
+- nomatch main 001F8500 McchkFadeBlack__Fv: en C tail call; en c++ (llamada con 2 args) todo coincide salvo que `lw $a0,gp` se hoistea al inicio; el original lo deja tras los 5 stores, tras `lui $v0,0x50`. Misma causa que acmod 00A14000/00A16160. Probado puntero base, variable de retorno.

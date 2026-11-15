@@ -1,0 +1,5 @@
+# Manifest w2 grupo 436
+- nomatch main 0x001E71B0 calcXYZ__7CFcurveFP11tagNLpoint3: el original usa cvt.w.s inline (+mfc1) para (int)float; mwcc -O4,p emite llamada a helper fptosi; estructura (3 ejes, struct KEYDATA de 20 B, calc(this,key,idx,float)) deducida pero no se pudo verificar.
+- nomatch aomod 0x009FCEE0 st2Sc11Door__11Komono2TaskFv: casi todo coincide (acceso g->arr[g->idx] con struct de 208 B, vsqi/vlqd via asm .word, constantes); unica diferencia: mwcc no rellena el delay slot de los bc1t/bc1f (nop en vez de lui/addiu/ori hoisted), 752 B vs 736 B; probadas ~12 formas de escribir el &&.
+- nomatch gamemod 0x00979660 CtrlPre__14TSnowParticlesFv: estructura casi igual (732 B vs 736 B); el original guarda las constantes 0.0f/1.0f con swc1 desde el registro FP ($f2/$f3) y mwcc emite sw $zero / sw $v0 (int); con locals float, inline, ternario, C y C++ no se logra.
+- nomatch bs4mod 0x009CF050 ControlMaskModel_rockhole__6TBoss4Fv: no intentado a fondo; mismo patron de constantes float guardadas con swc1 desde registro FP (clamp 190.0f/1.2f) + vsqi/vlqd + bool via movz; se espera la misma diferencia que CtrlPre.

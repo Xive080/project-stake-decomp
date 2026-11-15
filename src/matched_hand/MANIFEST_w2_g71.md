@@ -1,0 +1,13 @@
+# w2 grupo 71
+- acmod 0x00A0FBD0 __ct__10Adver2TaskFv: libreria (gcc -O0: sw a0,0x1C(sp), reloads, delay slots con lw)
+- acmod 0x00A0FCB0 __ct__13Adver2MviTaskFv: libreria (igual que Adver2Task ctor)
+- acmod 0x00A157B0 entryWait__8LogoTaskFv: nomatch - solo difiere el delay slot: orig bnez delay=move a0,s0 y jal clear delay=nop; el mio al reves (6 bytes). Tabla D_00A1B040 via ((int*)D)[2] ya cuadra
+- acmod 0x00A16C80 decideSound__10Title2TaskFi: nomatch - mwcc hoistea li t0,0x40 antes del ori a1; orig lo deja en delay slot del jal (24 bytes)
+- acmod 0x00A1A770 checkConnectGuncon__Fv: nomatch - orig: beql r==3 (delay v0=1), beq r==2, nop, b i++; mio genera bne/b distinto (43 bytes)
+- bs2mod 0x009CA260 EnableCollision__9Boss2TaskFv: nomatch - 8 bytes: i y temporal objs[i] con registros a2/a3 intercambiados (todo lo demas igual con Is() inline + while)
+- bs3mod 0x009C9330 EnableCollision__9Boss3TaskFv: nomatch - igual que Boss2 (a2/a3 intercambiados, mascara 0x100)
+- bs4mod 0x009CCFA0 EnableCollision__6TBoss4Fv: nomatch - igual (mascara 0x200, off 0x1E14)
+- bs5mod 0x009CA7E0 EnableCollision__6TBoss5Fv: nomatch - igual (mascara 0x20, off 0x1E40)
+- bs3mod 0x009C5C70 AddPathFrame__9Boss3TaskFv: match (c++)
+- bs4mod 0x009D1C60 PostPut__9TBoss4IwaFv: nomatch - 12 bytes: orig beq a0,2 / beql a0,1 (a1=0 en delay); mio bne/b
+- bs6mod 0x009C56A0 SetApproach__9Boss6TaskFi: match (c++)

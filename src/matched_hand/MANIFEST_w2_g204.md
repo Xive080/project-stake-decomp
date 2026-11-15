@@ -1,0 +1,4 @@
+- match bs4mod 0x009CD120 FallCheck__6TBoss4Fv: match (c) - switch con int c=(flags&0x40)?1:0; if(!c) return; y return explicito en cada rama/default; g=func_951300 (float en f0); a1C float escrito via *(int*)&
+- nomatch bs5mod 0x009C6560 ControlPos__6TBoss5Fv: casi (solo 8 B): orig `move $a0,$s0` va antes de `addiu $a2,0x400` en la llamada a TurnPos; mio al reves. Probado ~15 variantes (locales, orden aritmetico, c++ metodo, struct array)
+- match bs5mod 0x009CA960 FallCheck__6TBoss5Fv: match (c) - igual que bs4 con offset de estado 0x1F76
+- nomatch bs6mod 0x009C4DD0 new_Boss6__FP11ENEMY_TABLE: casi (c++ con operator new colocacion + ctor, 272 B, 26 B distintos): orig pone `move $t0` antes de `li $a0,0x20E0`, `move $a2,$s0` en delay del beqz y `li $a1,1` en delay del jal ct; en la rama else orig usa s2=1a llamada, s1=2a->a10 (mio los invierte)

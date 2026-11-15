@@ -1,0 +1,4 @@
+- nomatch bs5mod 0x009C6B80 ControlPath__6TBoss5Fv - no intentada: usa vsqi/vlqd (VU, salva vf28-31) sin forma de emitirlos desde mwcc
+- nomatch bs6mod 0x009CDD40 __ct__13TBoss6XBulletFP11ENEMY_TABLE - orig sin optimizar (this spill en 0x3C($sp), recarga por sentencia); con this volatile (T->campo) sigue difiriendo desde 0x10 (orig: dsll32/dsra32 del short + sw a0,0x3C antes del beqz; mio 792 B vs 732 B, recargas dobles de this)
+- nomatch gamemod 0x0092ED70 put__16TyakudanCtrlTaskFP19_TYAKUDAN_PTCL_DATA - no intentada: usa vsqi/vlqd (VU, salva vf28-31)
+- nomatch trnmod 0x009EEFD0 trn_06__12TrainingTaskFv - no intentada: usa vsqi/vlqd (VU, salva vf28-31)

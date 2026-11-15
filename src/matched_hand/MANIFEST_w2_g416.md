@@ -1,0 +1,5 @@
+# MANIFEST w2 g416
+- gamemod 0x009530D0 charInit__13EnVampireTaskFv: nomatch - C++ con herencia multiple (base Colli en +0x1CE0) ya iguala prologo y null-check; difieren el relleno de delay slots (el original mete `addiu $v0,0x321` y el `lui %hi(D_009A1630)` en los delay de los beq; el mio deja nop) en la cadena 0x322..0x31E y el orden del bloque s5c==8
+- gamemod 0x00979C20 __ct__14TSnowParticlesFP11tagNLpoint3ii: nomatch - ctor con this derramado en 0x5C($sp) (base virtual, flag short en a1); no se logra reproducir el spill (mismo problema que otros ctor virtuales del proyecto); no intentado a fondo
+- acmod 0x00A0FD10 loop__13Adver2MviTaskFv: nomatch - switch con tabla y estructura S en pila casi igual (57 instrucciones distintas); difiere el bucle for 0..3: el original solo tiene `addiu $s1,1` en el delay del bnel y salta a slti, el mio deja ademas un addiu antes del slti (+8 B); tambien orden de a1/a2 antes del primer jal
+- aomod 0x00A00C10 st3obShatter__11Komono2TaskFv: nomatch - contiene guardado de registros VU (vsqi/vlqd $vf28-31, macros asm) alrededor de llamadas; no intentado

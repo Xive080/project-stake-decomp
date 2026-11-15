@@ -1,0 +1,13 @@
+# Grupo 169 (byte-match a mano, mwcps2-2.4-001213 -O4,p, relocaciones enmascaradas)
+- bs2mod 009C5A00 CtrlPost__9Boss2TaskFv: nomatch. Todo igual salvo que el original pone `move $a0,$s0` en el delay slot del `bne` de `if (cmd==-1) ExecCmd()` (jal con nop); mwcc lo deja en el delay del jal. Probados if/else/goto/switch/int ret, c y c++.
+- bs2mod 009C8FD0 HitMarkEff__9Boss2TaskFUi: nomatch. 239/240 palabras iguales (layout de pila con struct local P4 r,i,o,i2,o2 y copia con temporales t2,t1,t0, vsqi/vlqd como .word); solo difiere el orden final `move $a0,$s0` / `addiu $a1,$sp,0x30` (original: move antes, addiu en el delay del jal; mwcc lo invierte).
+- bs2mod 009CEFC0 CtrlPut__10TSwordFireFv: match (bs2mod_f_009CEFC0.cpp; -lang c++; llamada virtual con clase Obj : Base virtual v0() para que salga `lw t9,8(vtbl)`, bucle do/while).
+- bs2mod 009D2AA0 new_Boss2Transform__FP11ENEMY_TABLE: nomatch. Estructura if/else con 2 llamadas a func_1A40F0 + func_1A4100 y ctor igual; difieren solo: `move $t0,$s2` va antes de `addiu $a0,0xB14` en el original, y el original pone `move $a0,$v0` antes del beqz con `move $a2,$s0` en su delay slot (mwcc: beqz $v0 y a2 en el delay del jal). ~15 variantes (new con operator new colocacion, return/void, locales, switch).
+- bs2mod 009D4350 new_FlyingPillarBlock__FP11ENEMY_TABLE: nomatch. Misma plantilla y mismas diferencias que new_Boss2Transform (tamano 0x1C0).
+- bs3mod 009CBF80 SetTargetLocal__10TBoss3BombFv: nomatch. La rama 1 coincide con `float s=r-0.5f; f=4.0f*(2.0f*s)`; la rama 2 usa mula.s/msub.s (4s - 2*(float)(1-2*c150)) que mwcc no genera con ninguna forma probada (k*d-k*u, temporales, constantes en variables), y hoistea la constante 2.0f.
+- bs4mod 009CB510 HitMarkEff__6TBoss4FUi: nomatch. Igual que bs2mod 009C8FD0 (solo el orden final move a0 / addiu a1).
+- bs4mod 009CD410 MotSupSet3__6TBoss4Fiii: nomatch. Con clase base en 0x30 (conversion this->base con null check) sale casi todo; el original rellena el delay slot del bne de `if(s5C==0x1C)` con `move a0,s2` y pone `move a2,t0` antes de `lui` de D_4A13E0; mwcc deja nop (+4 B).
+- bs4mod 009D1F30 new_Boss4Egure__FP4ANPO: nomatch. Misma plantilla/diferencias que new_Boss2Transform (tamano 0x68).
+- bs4mod 009D2610 Put__15TBoss4HensinEffFv: match (bs4mod_f_009D2610.cpp; -lang c++; bucles do/while con contadores y punteros en variables distintas, orden de declaracion fijado, y la constante 1.0f en variable local `one` para que mtc1 f13 salga antes del addiu a0).
+- bs5mod 009C4F20 new_Boss5__FP11ENEMY_TABLE: nomatch. Misma plantilla/diferencias que new_Boss2Transform (tamano 0x49A0).
+- bs5mod 009C9250 HitMarkEff__6TBoss5FUi: nomatch. Igual que bs2mod 009C8FD0.

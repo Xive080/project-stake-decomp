@@ -1,0 +1,6 @@
+# Grupo 234 (w2) - resultados
+
+- nomatch bs2mod 0x009C8940 CheckDamage__9Boss2TaskFv: 300 B iguales de tamano; queda ~20 palabras distintas: orden de `addiu $s2,$gp` vs `move $s0,$zero` al entrar al bucle, `sll $v1,$s1,2` en el delay de blez (mio lleva nop y sll tras el addiu), y el scheduling posterior del acceso a la tabla de bytes en gp.
+- nomatch bs5mod 0x009C57C0 EntryCameraTarget__6TBoss5Fv: no logro el patron `li $v1,1; andi; movz $v1,$zero,$a0; beqz $v1` en linea (mwcc genera ramas o sltu) ni que el flag `c` quede en $a2 (queda en $a1). Con `int b=(x&m)?1:0` declarado arriba si sale movz pero hoistea.
+- nomatch bs6mod 0x009CBF40 SetAlpha__14Boss6XWingTaskFf: casi (11 palabras). Queda: `lui/sll/addiu` de la tabla D_26E880 (orig tiene nop en el delay del bne y lui tras la b; mio mete el lui en el delay) y que el addiu $a0,$s2,0xA0 se comparte entre ramas.
+- nomatch bs6mod 0x009D0360 SetShotParam__13TBoss6B5WaterFv: con asm cvt.w.s/mfc1 casi todo igual; difieren el orden de lui $at / lwc1 del bloque de floats (orig: lui $at, lwc1 d, lwc1 const, sll...), la posicion de lui 0x8888/ori respecto a mul.s, y el final `if(s24E)` (orig pone ori $v0,0x8000 en el delay del bnez; mio lo duplica en ambas ramas).

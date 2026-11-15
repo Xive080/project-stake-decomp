@@ -1,0 +1,6 @@
+- nlSprPutForce 0x001AE7E0: match
+- nlObjPutWaitLoadTextureEnd 0x001A9C10: match
+- nlPaletteLoadReq 0x001AB530: match
+- nlPrtclGetMatrix 0x001C5D70: match (asm inline con sqc2)
+- nlPrtclLoadMatrix 0x001C5DA0: match (asm inline con lqc2)
+- nlLightType 0x001A6B60: match

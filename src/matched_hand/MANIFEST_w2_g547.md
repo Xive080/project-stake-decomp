@@ -1,0 +1,3 @@
+# w2 g547
+- nomatch bs2mod 0x009C64B0 ControlWarp__9Boss2TaskFv: casi (1208 B, mismo tamano en variante sin null-check); quedan delay slots (nop en vez de mover `move a0,s1`/`addiu a0,1` al slot de beq/bltz/bc1f en 0x4C, 0xEC, 0x1E0, 0x370, 0x3DC), el orden de carga de tablas D_009D4E00/D_9D7800 (andi/sll) y los stores de 1.0f/0.0f que mwcc emite como `sw` entero en vez de `swc1 $f1/$f0` (0x39C, 0x404)
+- nomatch bs2mod 0x009CD640 __ct__12TZanzoEffectFP11tagNLpoint3P11tagNLpoint3i: ctor C++ con base virtual + 2 miembros con ctor (this guardado en 0x9C(sp), vbptr en this[0]=this+0x14DC, vptr en 0x14D8); no se logro reproducir la jerarquia de clases ni el prologo (mi version plana da 1008 B vs 1208 B)

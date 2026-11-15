@@ -1,0 +1,13 @@
+# w2 g42
+- main 001CEBB0 setTbl2__6CClothFPci: nomatch - schedule: orig lui,sll,addiu,sw p8,addu; mio lui,addiu,sll,addu,sw
+- main 001E2FA0 CHGSM__13EventCtrlTaskFv: match
+- main 001E4CE0 BRANCHNOSET__13EventCtrlTaskFv: match
+- main 001E6DE0 calcFrm__7CFcurveFfP11tagNLpoint3: match
+- main 001E7550 init0__11CFcvTRSBaseFPfPf: match
+- main 001E97D0 closeAll__12FileMgrClassFii: match
+- main 001F32F0 synch2__16MainModeMgrClassFv: match
+- main 001F37D0 reqPauseUntilOvlModEntry__13PauseMgrClassFi: match (break 0 como asm .word 13)
+- main 00200150 checkLink__6CChainFP6CChain: nomatch - mejor variante (puntero p=this avanzando 4, p->l0 offset 0x48) difiere en 7 palabras: orig tiene addiu a0 en delay de bnel y nop tras addiu v1; mio duplica addiu a0
+- main 002039A0 getLMBlock__11PalMgrClassFv: match (bucle infinito como asm .word 0x1000FFFF + nop para forzar relectura)
+- main 0020F020 changePlayerMode__10PlayerTaskFii: nomatch - solo difiere el orden de dos lw: orig lw a1 (fnTbl[2]) antes de lw a0 (this->1CB4); mio al reves
+- main 00215FF0 init__16ScrBlurCtrlClassFv: match (float 114.29999542236328f = 0x42E49999)

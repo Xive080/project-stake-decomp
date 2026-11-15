@@ -1,0 +1,2 @@
+# w2 grupo 639
+- main 0x00206AC0 PreDispChange__10PeopleTaskFv (0x9E0): nomatch - switch de 7 casos sobre 0x1DB8 con jump table, bucle de 17 slots (Free/nlObjSize/Malloc2/nlObjCopy), inlines VU (vsqi/vlqd de vf28-31 alrededor de func_001B00E0), mula/madd.s, accesos $gp y prologo con sq de s0-s6. Solo se probo un borrador parcial (casos 0 y 1): el caso 0 sale casi igual salvo el orden de operandos del add.s (el original q[0]+q[3] con lwc1 $f1,0xC primero), y no se llego a cubrir el resto; no se obtuvo ningun OK.

@@ -1,0 +1,3 @@
+# w2 g541
+- nomatch gamemod 0x0093B280 Ctrl_Prtc__12EnVtxEffCtrlFP11ENETCVTXEFF | c++ con asm .word vsqi/vlqd; mismo tamano salvo +4 B: en 'c.eq 26.0f; bc1f' el original rellena el delay slot con lui 0x3F80 y el mio deja nop; ademas el primer compare cnt<=25.0f tiene f0/f1 intercambiados (cnt en f0, constante en f1)
+- nomatch shpmod 0x009C9AA0 equipment_put_icon_na__12OriginalTask | c++; tamano igual (1160 B), 81 B distintos: prologo (sl*4 en a2 y k en a1 en el original) y, tras cada sw 0x3c(struct)=0x200A, el original deja 'addiu a0,sp,X' en el delay slot del jal y el mio lo pone antes del sw

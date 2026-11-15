@@ -1,0 +1,3 @@
+# Manifest w2 g533
+- optmod 0x00939360 balance__12CsOptionTaskFv: nomatch. -lang c++ con CMenu virtual (vptr en 0x98, slots 0x10/0x18/0x24/0x28/0x38), switch(state) 0/1/2 y switch 0..10 con tablas; 1104 B vs 1100 B. Ultima diferencia: antes del jump table el original llena el delay slot de `beqz $at` con `lui $v1,%hi(jtbl)`; mi codigo emite nop (4 B de mas); no cae con default/case 1-3/unsigned.
+- shpmod 0x009CF380 putTarget__8ShopBookFUiUi: nomatch. C++ con asm{.word} para vsqi/vlqd, 1120 B vs 1108 B. Diferencias: el original llena delay slots con lui $at (g 0x502905) tras `beqz $s0`, y con `addiu $v0,0x30` tras `bne`; orden prologo (lui v0 / swc1 f20 / addiu); mi codigo deja nop.

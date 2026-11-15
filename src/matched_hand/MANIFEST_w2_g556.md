@@ -1,0 +1,4 @@
+# w2 g556
+
+- nomatch gamemod 0x00935C70 WPN_Sort__Fv (0x500): tamano igual (1280 B) con `#pragma opt_unroll_count 8` + `opt_unroll_instr_count 64`, radix sort 2 pasadas x 8 bits, bucles int/unsigned n, copia campo a campo. Quedan 27 instrucciones distintas: bucle de puesta a cero (orig contador $v1 + puntero $a1 con slti $at; mio $a1/$a2 con slti $v1), delay slot del `beqz` previo al bucle de resto del prefijo (orig `sll $a1,$v1,2`, mio nop), orden `sw cnt` vs `addu` en el bucle inverso (0x314) y orden de `lw gp` en la cola (0x490).
+- nomatch main 0x001DFD40 putBoss6Henshin__9FcvEffectFv (0x4FC): C++ con asm .word para vsqi/vlqd; mio 1360 B vs 1276 B. Registros: `this` cae en $s2 en vez de $s0 y faltan rellenos de delay slot (bnel/lui en delay); estructura de bucles (offset 0xF0 + contador) correcta.

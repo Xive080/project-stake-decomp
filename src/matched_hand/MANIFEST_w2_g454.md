@@ -1,0 +1,3 @@
+# w2 g454
+- nomatch main 0x002241D0 PutFontEng__8MojiUchiFPci (792 B): C++ con asm{.word} para vsqi/vlqd compila a 808 B vs 792; asignacion de registros s0-s7/fp distinta (orig: s0 idx, s1 code, s2 q, s3 str, s4 this, s5 cnt, s6 row, s7 mode, fp flag) y el control de flujo del continue/-3/-4/-5 no reproduce los bnel/delay slots.
+- nomatch shpmod 0x009CFC70 put_rcv_with__8ShopBookFP7CFcvTRSP7_BODYPT11tagNLpoint3ififUi (792 B): estructura casi igual, tamano 800 vs 792; difieren asignacion de s-regs (orig s2=t0, s3=a2, s4=a1, s5=a0, s6=t2, s7=t1) y los delay slots tras el bucle (orig rellena addiu $v1,1 y move $a0,0 en los bnez/bne; mio deja nop).

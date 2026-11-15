@@ -1,0 +1,2 @@
+# w2 grupo 615
+- shpmod 0x009C88F0 shop_melt_open_book2__12OriginalTask (0x82C): nomatch - estructura y frame (0x140) coinciden, pero difieren: (1) el if inicial de state (orig beq 1 / beqz 0 / b fin con addiu en delay; mwcc deja un addiu muerto extra o lo pliega a bnez); (2) en los bloques del switch de mode_select_colli el orden es [a0=s0][a1=imm] en orig y [a1][a0] en mio, asi que el delay slot de los beq difiere; (3) el slti de t->num usa $at/$v0 distinto y lw a0 item/lb D_5026CE se programan antes en mio.

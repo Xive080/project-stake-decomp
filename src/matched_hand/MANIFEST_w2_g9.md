@@ -1,0 +1,13 @@
+# w2 g9
+- bs2mod 0x009D49D0 __dt__15TBoss2TransformFv: match (thunk c++, adj -2768)
+- bs2mod 0x009D49E0 __dt__13TKangeiPillarFv: match (thunk c++, adj -368)
+- bs2mod 0x009D49F0 __dt__22TFlyingPillarBlockPartFv: match (thunk c++, adj -404)
+- bs2mod 0x009D4A00 __dt__18TFlyingPillarBlockFv: match (thunk c++, adj -368)
+- bs3mod 0x009CA3B0 __dt__9Boss3TaskFv: match (thunk c++, adj -8524)
+- bs3mod 0x009D0710 __dt__14Boss3XWingTaskFv: match (thunk c++, adj -7676)
+- bs3mod 0x009D0720 __dt__14TBS3XWingLightFv: match (thunk c++, adj -64)
+- bs3mod 0x009D0730 __dt__15Boss3SubchrTaskFv: match (thunk c++, adj -7888)
+- bs3mod 0x009D0740 __dt__10TBoss3BombFv: match (thunk c++, adj -568)
+- bs3mod 0x009D0750 __dt__13TBoss3BombEyeFv: match (thunk c++, adj -200)
+- bs3mod 0x009D0760 __dt__11TBoss3LaserFv: match (thunk c++, adj -676)
+- bs3mod 0x009D0770 __dt__16TBoss3LaserLocusFv: match (thunk c++, adj -124)

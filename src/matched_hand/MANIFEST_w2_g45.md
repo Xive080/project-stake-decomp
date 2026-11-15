@@ -1,0 +1,13 @@
+# w2 g45
+- gamemod 0x978660 setAlpha__15CColorParticlesFf: nomatch - mwcc emite jal a helper para float->int (y frame de 0x20); el original lleva cvt.w.s inline (.word 0x46000024)
+- gamemod 0x97F300 InitKnotZero__13CWaterSurfaceFv: match (c++)
+- gamemod 0x97F760 __ct__18CWaterSurfaceModelFv: match (c++)
+- main 0x1A4380 __dt__11SystemTask2Fv: match (c)
+- main 0x1C8750 PutForEntry__11BGCtrlClassFv: match (c++, switch(flag){case 0:...; default:...})
+- main 0x1CAC40 setCafsIdx__22CameraMgrInternalClassFi: nomatch - solo difiere el orden: original `sq ra` antes de `addu $v1,$v0,$a0`; mio `addu $v1,$a0,$v0` antes del sq
+- main 0x1D8890 init0__9FcvEffectFifffiiif: match (c++)
+- main 0x1E30F0 ENTRYCPBK__13EventCtrlTaskFv: match (c++)
+- main 0x1E3180 FREESNDPK__13EventCtrlTaskFv: match (c++)
+- main 0x1E3280 BGMPAUSE__13EventCtrlTaskFv: match (c++)
+- main 0x1E32C0 BGMFADE__13EventCtrlTaskFv: match (c++)
+- main 0x1E39F0 LOAD_OVLMOD__13EventCtrlTaskFv: match (c++)

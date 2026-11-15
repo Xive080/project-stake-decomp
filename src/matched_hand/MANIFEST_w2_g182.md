@@ -1,0 +1,4 @@
+- nomatch optmod 0x0093BC40 __dt__18CGconConfigurationFv - dtor con frame $fp 0x80 y EH (jal 1C7140 sobre fp+0x60 inalcanzable, bucle b .); con -lang c++ -Cpp_exceptions on sale 168 B sin frame $fp/EH; misma plantilla que 0093B720 (CDefault), no reproducida
+- nomatch optmod 0x0093BD40 __dt__7CGcon45Fv - igual que 0093BC40 (solo cambia vtable D_2C8050)
+- nomatch optmod 0x0093BE40 __dt__11CBrightnessFv - igual que 0093BC40 (vtable D_2C80A0)
+- nomatch optmod 0x0093BF40 __dt__11CAdjustmentFv - igual que 0093BC40 (vtable D_2C80F0)

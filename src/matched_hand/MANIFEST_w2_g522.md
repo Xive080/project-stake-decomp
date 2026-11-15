@@ -1,0 +1,3 @@
+# Grupo 522 (w2)
+- hntmod 0x009C4D90 HuntFile_Init__Fv: nomatch. Estructura correcta (44 B distintos de 1068): memset-like (move a1,zero tras addiu a2,4 intercambiados), orden lui v1/sll/addiu del jump table, lb a1 vs a0 + li a0,0x40 en la lectura de tabla final, y el lui del call a func_1A42C0 va antes del beqz (en el original en el delay slot). Globals de 0x502905 y D_009CBCA0/5F0 como extern array (lui $at directo) y f=HuntFileTaskConst__Fv local ayudaron.
+- main 0x00212230 PutForEntry__10PlayerTask: nomatch. 6 SPR_ARG locales (0x50 B), floats gp en float[2]; mismo tamano (1068 B) pero asignacion de registros/planificacion distinta (orig: char->a0, gA addr t1, idx t2 tardios; mio: gA addr hoisted en a0, char en v1).

@@ -1,0 +1,3 @@
+# w2 grupo 582
+- nomatch gamemod 0x009377B0 __ct__11BnCtrlTask4FP7BN4CPRM (0x5E0): no intentado en profundidad (ctor de 1504 B con tablas, bucle con u32->float y 4 vsqi/vlqd VU0); sin borrador.
+- nomatch aomod 0x009FF310 st3Rou__11Komono2TaskFv (0x5E8): borrador completo compilaba pero no coincide. Diferencias: los tres rangos `lo<=x && x<hi` se emiten en el original como valor-flag v1 (bc1f con v1=0 en delay, bc1t con v1=1, luego b/nop y beqz v1), no logro reproducir ese patron con &&/if/else; tamano de pila 0x140 vs 0x130 (originales 0xA0 = i, temporales de 0x40 B en 0xB0 y 0xF0). VU0 vsqi/vlqd se resuelven con asm { .word 0x4bede37d ... } en -lang c++.

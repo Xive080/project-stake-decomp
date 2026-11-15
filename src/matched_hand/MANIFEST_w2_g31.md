@@ -1,0 +1,13 @@
+# w2 g31
+- bs2mod 009C8030 oskAttachFunc__9Boss2TaskFii: match
+- bs2mod 009CB310 DecNowEnemyAlvNumChk__9Boss2TaskFv: nomatch - mejor intento difiere solo en asignacion de registros (orig b=$v1/and=$a1, mio b=$a1/and=$v1)
+- bs2mod 009CB340 DecNowEnemyNumChk__9Boss2TaskFv: nomatch - igual que AlvNumChk (mascara 4, gp -0x7374)
+- bs2mod 009CEB40 put__21CSwordTakionParticlesFv: nomatch - orig: move s0,a0 antes del jal y addiu a1 en delay slot; mio al reves
+- bs3mod 009C9190 SeqCmdNextTable__9Boss3TaskFv: match
+- bs3mod 009C97A0 DecNowEnemyAlvNumChk__9Boss3TaskFv: nomatch - igual que bs2 AlvNumChk
+- bs3mod 009C97D0 DecNowEnemyNumChk__9Boss3TaskFv: nomatch - igual que bs2 NumChk
+- bs3mod 009CFD10 CtrlPost__16TBoss3LaserLocusFv: match
+- bs4mod 009CCC30 SeqCmdNextTable__6TBoss4Fv: match
+- bs4mod 009CD5E0 DecNowEnemyAlvNumChk__6TBoss4Fv: nomatch - igual que bs2 AlvNumChk
+- bs4mod 009CD610 DecNowEnemyNumChk__6TBoss4Fv: nomatch - igual que bs2 NumChk
+- bs5mod 009CA430 SeqCmdNextTable__6TBoss5Fv: match

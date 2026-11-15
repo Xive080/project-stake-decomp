@@ -1,0 +1,5 @@
+# w2 grupo 346
+- gamemod 0092BBD0 Parts_Ball_Check__13ColliCtrlTaskFP7_BODYPTUif: nomatch - float->int inline (cvt.w.s .word 0x46000024 + mfc1) no generable: mwcc llama a helper; con asm{.word} 564 B vs 468 B; ademas bc1t vs bc1fl en `if (h<=0)`
+- gamemod 00944610 init__15TSmokeParticlesFP11tagNLpoint3i: nomatch - 468 B igual, 101 B distintos: con #pragma opt_unroll_count 8 + opt_unroll_instr_count 64 el bucle sale igual; faltan scheduling de mtc1 f12/paddub s0 y orden de lw a1,8(v0)/lw a0,0xA0(s1) en las 3 llamadas a func_1A3DC0
+- main 0020F590 reloadExe__10PlayerTaskFv: nomatch - 468 B igual, 29 B distintos: lui $v0/addiu $v1 (D_A12300) sale lui $v1/addiu $v1; addiu t0,0x40 se hoistea antes de ori a1 en los dos seqRequest (orig lo deja en delay slot del jal); lui v1/sll del jtbl permutados
+- main 00217E30 entryGrpSE__13SoundMgrClassFPSc: nomatch - 468 B igual, ~254 B distintos solo por asignacion de registros (orig p=s7 fp=fp pc=s6 ph=s5 q=s4 entry=s3 s2=s2 s1=s1 i=s0; mio p=s6 s2=s0 entry=s2 pc=s7 i=s3)

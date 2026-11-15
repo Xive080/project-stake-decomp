@@ -1,0 +1,13 @@
+# Manifest w2 g136
+- main 0x00201B70 entryExec_STAT_01__15OverlayMgrClassFP11DATAENT_REQ: nomatch - casi igual; difiere en el orden inicial (lw 8($a1) antes del move s2,a0) y en el delay slot del beq v0,v1 (orig mete addiu v1,3 en el hueco, mwcc lo deja nop, +4 B)
+- optmod 0x0092B420 __ct__18JvsConnectMainTaskFv: nomatch - ctor con base virtual (arg short __in_chrg, this guardado en 0x2C($sp)); no he logrado que mwcc derrame this a la pila
+- shpmod 0x009CDBA0 OrgFadeInStart__Fv: nomatch - mwcc hoista el lw a0,-0x7240($gp) al inicio; el original lo carga justo antes del jal (tras los sw); probadas variantes (struct, array, volatile, cast absoluto)
+- acmod 0x00A13C60 sprPutTask__14RankSprPutTaskFv: nomatch - todo igual salvo add.s f0,f1,f0 (mio f0,f0,f1) y el else guarda swc1 f0 (mio sw v1, entero)
+- bs3mod 0x009C9220 FinishTask0__9Boss3TaskFv: nomatch - no intentado a fondo: marco con $fp, bucle muerto b ., sin llegar
+- bs3mod 0x009CA2C0 __dt__9Boss3TaskFv: nomatch - dtor con base virtual, patron ya conocido como no-match (delay slot)
+- bs3mod 0x009CE1B0 new_TBoss3BombEye__FP10TBoss3Bombi: nomatch - el original conserva ori 0xFFFF/and sobre el primer resultado de func_1A7EE0 antes del sh; mwcc elide la mascara en todas mis variantes
+- bs4mod 0x009CD060 SetHeight__6TBoss4Fv: nomatch - casi (bool via movz ok con inline ?true:false); solo falta que ori v1,a1,0x40 vaya en el delay slot del bnez (mio nop + ori)
+- bs5mod 0x009CA8A0 SetHeight__6TBoss5Fv: nomatch - mismo caso que Boss4 (delay slot del bnez)
+- bs6mod 0x009CB2F0 __dt__9Boss6TaskFv: nomatch - dtor con base virtual, mismo patron que Boss3Task
+- gamemod 0x009387A0 St4_02TimerBunki__9EnEtcTaskFv: match (c; switch con case 0 cayendo a case 1)
+- gamemod 0x00944550 __ct__15TSmokeParticlesFv: nomatch - ctor con base virtual (this derramado en pila), no intentado mas

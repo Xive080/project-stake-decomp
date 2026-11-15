@@ -1,0 +1,5 @@
+# Grupo 328 (w2) - ninguna funcion cae a byte-match
+- nomatch gamemod 0x00961FA0 DamageToPlayer2__12EnZombieTask (436 B): estructura casi igual; difiere en la normalizacion de v tras ScLRChk (-1->0, 1->1): el objetivo carga `li v1,1` una sola vez en el delay slot del primer bne y la reutiliza; mwcc genera una segunda `addiu v1,1` y sltiu en vez de beqz/bne para `v==0||v==1`. Obj 448 B vs 436 B.
+- nomatch gamemod 0x00982010 new_ReflectingWater__FP11ENEMY_TABLE (436 B): mismo tamano (436 B), 64 bytes distintos: orden lh/li antes de `sw $gp`, orden de `addiu a0,0x310` vs `move t0`, orden de `li a1,1`/`move a2,s0` en el delay slot de la llamada al ctor, y asignacion s1/s2 intercambiada en la rama else.
+- nomatch shpmod 0x009CAB90 checkItemNum__12OriginalTask (436 B): no intentada a fondo (bucles anidados con tablas, 440 B); fuera de presupuesto.
+- nomatch acmod 0x00A15810 loop__8LogoTask (440 B): obj 448 B vs 440 B; el objetivo llena el delay slot del bnez tras func_218990 con `li v0,1` (y analogo con a4C) y guarda a44-30 en $a0; mwcc genera nop y reordena los lw de +0x44/+0x50.

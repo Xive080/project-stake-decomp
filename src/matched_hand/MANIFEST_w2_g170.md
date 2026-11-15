@@ -1,0 +1,13 @@
+# w2 g170 - sin matches
+- nomatch bs6mod 0x009CB010 SetSpeedBaseRate__9Boss6TaskFv: tamano igual (236B) con switch anidado + goto e; difiere asignacion de registros (v0 vs v1/a3/a2) y el caso default (orig: b fin con swc1 f0 en el delay, mio nop)
+- nomatch gamemod 0x00937E60 new_BnCtrl4__FP7BN4CPRM: clase con base virtual (ctor this,1,prm) + operator new 5 args; difiere orden t0/a0 en la rama 1 y el delay del beqz (orig a2=s0 en delay del beqz, a1=1 en el del jal)
+- nomatch gamemod 0x009380E0 new_BnCtrl4Pre__FP7BN4CPRM: misma forma que new_BnCtrl4 (0xA8), sin probar aparte
+- nomatch gamemod 0x00939190 new_EnEtc__FP11ENEMY_TABLE: no intentado, misma familia new_* con el bloqueo de new_BnCtrl4
+- nomatch gamemod 0x00939C80 new_WeakTask__FP7WEAKPRM: no intentado, misma familia
+- nomatch gamemod 0x00943780 loop__11BgmFadeTask Fv: casi; difiere mtc1/lwc1 inicial, orden flag/store y 'sw $zero' en vez de 'swc1 $f2' (mwcc pliega 0.0f), c.olt vs c.ole en rama else
+- nomatch gamemod 0x00946D00 new_FireDustControl__FP15FIRE_DUST_PARAM: no intentado, familia new_*
+- nomatch gamemod 0x0094CD50 new_St4BgKemuri__FP23ST4BGKEMURI_ENEMY_TABLE: no intentado, familia new_*
+- nomatch gamemod 0x0094D4E0 new_BsickleShutsugen__FP11ENEMY_TABLE: no intentado, familia new_*
+- nomatch gamemod 0x00951FE0 new_PetitZombie__FP11ENEMY_TABLE: no intentado (misma forma que new_BnCtrl4, 0x1E40)
+- nomatch gamemod 0x009525E0 new_EnVampire__FP11ENEMY_TABLE: no intentado, familia new_*
+- nomatch gamemod 0x0095D540 FallCheck__12EnZombieTaskFv: no intentado

@@ -1,0 +1,6 @@
+# Manifest w2 grupo 426
+
+- nomatch | main 0x001E57F0 ctrl__16FaceAnimMgrClassFiifPii (700 B) | no intentado a fondo: usa cvt.w.s (.word), div/mfhi con break, bucle con mascara de bits, 5 llamadas; presupuesto agotado en las otras tres.
+- nomatch | aomod 0x00A01BB0 st3BossxHashira__11Komono2TaskFv (704 B) | mismo tamano (704 B) con asm{.word} vsqi/vlqd y frame 0x470 (struct local de 0x410 B); difiere en el relleno de delay slots (orig: lui a0 antes del jal y addiu a1 en el delay; nop,nop tras jal 1B0808) y en la asignacion de registros de gg->e[gg->idx] (orig a1/a0, mio a2/a1).
+- nomatch | bs4mod 0x009D19A0 Put__9TBoss4IwaFv (704 B) | casi: 13 bytes distintos con -lang c++. Quedan (1) condicion del bucle: orig "lw $a3,0x1A0($s2); slt $v1,$s0,$a3", mio usa $v1 para ambos; (2) rama else: orig "addiu a0; addiu a1; neg.s; jal 1AFA7C; mul.s $f12 (delay)", mio coloca addiu a0/a1 en el delay.
+- nomatch | gamemod 0x00962F20 CamWait__12EnZombieTaskFv (704 B) | mismo tamano con switch(st)+fallthrough 0..3, pero 3 diferencias: cabecera del switch (orig rellena delay del beq con addiu v1,1), if/else-if de tgt (-2 antes que -1) y orden de carga en la expresion D_009A22C0[h5C][b1df1][flag?1:0]; ademas cond 0x5F/0x60 sin hoist del li al delay slot.

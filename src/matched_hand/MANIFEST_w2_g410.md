@@ -1,0 +1,5 @@
+# w2 g410
+- nomatch aomod 0x00A03130 doorOCPut__11Komono2TaskFv: estructura, tablas D7E0/D720 y control de flujo reproducidos (632 B = 632 B salvo 1 nop); queda 'addu $v1,$v1,$a1' (orden de operandos en idx*0xD0+base, mwcc siempre pone base primero) y el delay slot de bc1t/bc1f que el original rellena con 'lui $v0,0x3F99' (mio deja nop; mismo bloqueo que dym_loop/dym_loop2). vsqi/vlqd como asm .word.
+- nomatch bs2mod 0x009D0930 __ct__13TSonicWaveEffFP4ANPOUs: no intentado a fondo; ctor con base virtual (flag short, vbase en this+0x104, subobjeto this+0x40 con ctor 9780F0), this guardado en 0x5C($sp); mismo patron que __ct__10TSonicWave que ya es nomatch.
+- nomatch gamemod 0x0097BF40 printConfigGun1Menu__13PauseMenuTaskFv: 632 B = 632 B, bucle y structs de 0x50 B en pila reproducidos (registros s0..s3 correctos); difiere el scheduling del prologo (lb de 0x502905 en $a3/$a2 y orden de los lui/lw) y el reparto de registros temporales; ~230 B distintos por desplazamiento.
+- nomatch main 0x001D8200 st6_bossroom_loop__12DynamicsTaskFv: no intentado; mismo bloqueo ya documentado en dym_loop/dym_loop2/dym_loop3 (lui en el delay slot del bnez del bucle) y asm VU.

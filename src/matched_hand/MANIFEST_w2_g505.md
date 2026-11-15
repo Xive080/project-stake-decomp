@@ -1,0 +1,3 @@
+# w2 grupo 505
+- trnmod 0x009E87A0 score_disp__FUiUi (972 B): nomatch. Estructura correcta (switch 0/1/default, 4 digitos /1000,/100,/10, 4 PS en pila, SprPut), pero difiere: asignacion de s-regs (x,y caen en s5/s4 en vez de s1/s0) y el 'lui $at' del case 0 se duplica en vez de hoistearse al delay slot del beqz (+20 B).
+- trnmod 0x009F1630 __ct__18Trn10KomonoMgrTaskFv (972 B): nomatch (-lang c++). Estructura casi igual (base ctor, vptr, array ctor 18xCTrn10Komono, switch tabla, sel[18], 2 rand, bucles, init/setEnClName); difiere: delay slot de 'beq' del switch sin rellenar (addiu v0,1) y el bucle de poner a cero sel[] se desenrolla x2 en vez de x8 (obj 956 B vs 972 B).

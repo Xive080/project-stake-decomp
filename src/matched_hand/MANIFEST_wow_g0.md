@@ -1,0 +1,6 @@
+- nlDofSetNearLimit 0x001A59A0: match (swc1 a gp)
+- nlDofSetFarLimit 0x001A59B0: match
+- nlPutLocalMem 0x001A7280: match (thunk, a1=0)
+- nlLoadRechangeMatrix 0x001AC940: match (thunk)
+- nlSpriteSetTexInfoGI 0x001ADD00: match (thunk, 6o arg=1)
+- nlSysEndScene 0x001AF590: match (return 0)

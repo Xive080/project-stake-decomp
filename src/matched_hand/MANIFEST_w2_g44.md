@@ -1,0 +1,12 @@
+# Grupo 44 (w2)
+- match bs5mod 009C5970 UpdateMotionFrame__6TBoss5Fv - flags test como `int c=(x&m)?1:0; if(!c)`
+- match bs6mod 009C5460 AddMotionFrame__9Boss6TaskFv - igual
+- match bs5mod 009C8CA0 ClearWeakHit__6TBoss5Fv - bucle for i<4 con puntero array en 0x1D58
+- match bs6mod 009C6F70 ClearWeakHit__9Boss6TaskFv - igual
+- match gamemod 0095AF90 WeakHitClear__12EnZombieTaskFv - i unsigned (sltiu)
+- match gamemod 0092F260 TyakudanMgrBorn__FP13_TYAKUDAN_PRM
+- match gamemod 009353E0 entryEventSub__13EnemyMgrClassFPUi - fn(e) con arg
+- match gamemod 00944A10 CtrlPut__15TSmokeParticlesFv - solo c++ (llamada virtual, slot 1, t9)
+- match gamemod 00955A00 colliFuncSub__13EnVampireTaskFv
+- nomatch bs6mod 009C7B60 batKillAdd__9Boss6TaskFi - mejor intento (struct campo fl, c1/c2 con ?1:0): orig rellena delay slot del primer beqz con `lui $v1,0x20`, el mio deja nop (todo desplazado 4 B, 64 vs 60 B)
+- nomatch bs6mod 009CB280 initBlur__9Boss6TaskFv - orig pone `addiu $a1,$v1,lo` en el delay slot de `b`; el mio pone el sq $ra ahi (2 instrucciones permutadas, mismo tamano)

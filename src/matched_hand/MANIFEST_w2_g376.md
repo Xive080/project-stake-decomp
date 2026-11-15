@@ -1,0 +1,5 @@
+# Manifest w2 g376 (todos nomatch; no se creo ningun .cpp)
+- nomatch aomod 0x00A03E40 advBos6Haikei__11Komono2TaskFv: casi (7 bytes). Quedan 4 diferencias: 0x30 addu $v1,$v1,$a1 (orig) vs addu $v1,$a1,$v1 (idx*208+base) y los tres add.s $f12,$f1,$f0 (orig) vs $f0,$f1 en (float)x+cte; mwcc conmuta el orden de operandos y no se consigue forzarlo. VU0 vsqi/vlqd via asm .word OK.
+- nomatch bs2mod 0x009D0FB0 __ct__18TSonicWaveEffHahenFiP4PVAAf: no intentado a fondo (ctor C++ con this derramado en 0x7C($sp), probable region de excepciones / inline).
+- nomatch bs2mod 0x009D32C0 new_PillarTask__Fv: no intentado a fondo (bucle doble 4x5 con TKangeiPillar ctor y ENEMY_TABLE en pila; requiere mas tiempo).
+- nomatch bs3mod 0x009C98E0 GetPathParam__9Boss3TaskFP4ANPO: estructura reconstruida (cvt.w.s via asm, switch -1..-4, VU0 .word) pero el obj da 536-556 B vs 528 B: faltan los delay slots rellenos (bgez y beq(-2) con addiu del siguiente compare en vez de nop) y el patron movz de (flags&0x400)?1:0 no se reproduce (genera ramas).

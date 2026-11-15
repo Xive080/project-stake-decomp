@@ -1,0 +1,13 @@
+# w2 g121
+- main 0x001D40F0 start__11CreditClassFv: match (c)
+- main 0x001D4C10 enable__11DofCtrlTaskFi: nomatch - C casi igual; el objetivo emite lui a1(0x50000), addiu a2(0x2000), ori (flag) y el mio addiu a2, ori, lui a1 (orden de scheduling de los args de alloc__14TexBufMgrClassFii)
+- main 0x001DCFF0 initBoss5Asimoto__9FcvEffectFv: nomatch - solo 2 pares de instrucciones permutados: objetivo `move s0,a0` antes de `li a1,1` (delay del jal newFcvDat) y `lui v0`(a3) antes de `lw a0,0x54(s0)`
+- main 0x001DD130 initWaterPillarEmit__9FcvEffectFv: nomatch - misma plantilla que initBoss5Asimoto (no probada por separado; mismos 2 intercambios de scheduling)
+- main 0x001DD1D0 initSt6WaterPillarEmit__9FcvEffectFv: nomatch - idem
+- gamemod 0x00979FD0 __dt__14TSnowParticlesFv: nomatch - dtor con base virtual; en C el objetivo usa a2 para D_2C99D4 y a1=0 antes del sw; en c++ (herencia virtual real: CP{a[0x94];virtual ~CP();c[8]}, TS:CP,virtual Task) el prologo casi coincide pero el final añade el test de flags/delete
+- gamemod 0x0097A070 __dt__12TSparkPrtclsFv: nomatch - misma plantilla, no resuelta
+- gamemod 0x00982260 __dt__13TStage5Water3Fv: nomatch - misma plantilla
+- gamemod 0x00982300 __dt__13TStage5Water2Fv: nomatch - misma plantilla
+- gamemod 0x009823A0 __dt__12TStage5WaterFv: nomatch - misma plantilla
+- gamemod 0x00982440 __dt__13TStage4DarkBGFv: nomatch - misma plantilla
+- hntmod 0x009C5330 __dt__12HuntFileTaskFv: nomatch - dtor vbase + __destroy_arr; en c++ el layout coincide pero el objetivo usa a3/t0 para el puntero vbase y no emite flags de delete

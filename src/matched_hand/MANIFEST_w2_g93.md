@@ -1,0 +1,13 @@
+# Grupo 93 (workflow w2)
+- acmod 0x00A14C40 Title_Init__Fv: nomatch - prologo/orden: lui $v0 sube antes de los sq, falta lui $v0 en delay de beqz, a1/a2 invertidos; TitleTaskConst es dato (lui+addiu)
+- acmod 0x00A17E80 TutdispBulletMoveOn__Fv: nomatch - orig llena el delay de bgez con li $v0,8; mio deja nop (+4 bytes)
+- acmod 0x00A18850 __ct__18TutorialSampleTaskFv: nomatch - casi (-lang c++ con vtable virtual); orig carga tabla con lui+addiu+lw 8(v0), yo lui+lw directo
+- aomod 0x009DF0F0 checkEndCP__11CKomonoBaseFv: nomatch - solo difiere el relleno de delay slots (bc1t/bnez: li v0,1 y v0=0)
+- aomod 0x009E3F10 newPtcl__20KomonoDishKowareTaskFi: nomatch - new[] con ctor/dtor=0 y flag en s2; no reproducido
+- aomod 0x009E47A0 newPtcl__19KomonoBoxKowareTaskFi: nomatch - igual que Dish (offset 0x78)
+- bs2mod 0x009C9410 actDelete__9Boss2TaskFv: match (-lang c++)
+- bs2mod 0x009CBD70 Step__13CBoss2WarpEffFf: nomatch - solo falta li -3 en delay del beqz
+- bs2mod 0x009D0280 CtrlPost__10TSonicWaveFv: nomatch - solo swap a1=0 / addiu a2,sp,0x20
+- bs2mod 0x009D1AE0 CtrlPost__15TBoss2DamageEffFv: nomatch - solo swap lwc1 f0 / lui $v1 (tabla B)
+- bs3mod 0x009C66D0 StartAttack__9Boss3TaskFSc: nomatch - solo swap a2=0 / a3=10 (delay del jal)
+- bs3mod 0x009C7E30 IncBS3Difficulty__9Boss3TaskFiii: nomatch - delay slot de clamp (bnez; li v1,16) no se rellena

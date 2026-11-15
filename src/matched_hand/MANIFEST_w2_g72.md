@@ -1,0 +1,13 @@
+# w2 g72
+- match gamemod 0x0097C8C0 __dt__13PauseMenuTaskFv (lang c)
+- libreria gamemod 0x0092B0F0 __ct__13ColliCtrlTaskFv: gcc -O0 (sw a0,0x1C(sp), recargas, delay slots rellenos), igual que otros ctor Task
+- nomatch bs6mod 0x009C67F0 DispLife__9Boss6TaskFv: con (x&m)?1:0 dos condiciones sale 100 B vs 96; solo difiere asignacion de registros (el original materializa el 1.o bool en a0 y el 2.o en v1)
+- nomatch bs6mod 0x009C9880 EnableCollision__9Boss6TaskFv: casi (solo 8 bytes): el original usa a2 como contador i y a3 como puntero temporal, el mio los intercambia
+- nomatch bs6mod 0x009CF250 SetB6B2BDead__13TBoss6XBulletFv: todo igual salvo que el original pone `addiu a0,0x3B` en el delay slot del jal y el sw del ultimo campo antes; mwcc pone el sw en el delay
+- nomatch bs6mod 0x009CF2B0 SetB6B3BDead__13TBoss6XBulletFv: igual que B2 (0x3C)
+- nomatch gamemod 0x00932DA0 __dt__17Boss6WindHaneTaskFv: el original pone `sw vtable,0x30(s0)` antes de la llamada al dtor del miembro y `li a1,-1` en el delay; mwcc pone el sw en el delay (100 B vs 96, nop sobrante en el 2.o beqz)
+- nomatch gamemod 0x00935420 entryEvent2__13EnemyMgrClassFPUi: estructura switch/if (1->RAND, 0->MENM, default b al epilogo) no reproducida; mwcc emite otro orden/tamano
+- nomatch gamemod 0x00935740 EnmIDSet__FP9EnemyTask: casi; solo difiere el orden de `lui/addiu a1` frente a `move a3,zero` y el de sll/addiu en el bloque then
+- nomatch gamemod 0x0094A3A0 ShiftPosArray__9CBlurLineFv: 92 B igual pero el original calcula i*12 dentro del preheader (sll en el delay del blez) y yo antes del test
+- nomatch gamemod 0x0095F810 H_AppEnAdrBufSet__12EnZombieTaskFv: igual que EnmIDSet (orden move a3,zero vs addiu a1)
+- nomatch main 0x001C9D30 calcLookAt__22CameraMgrInternalClassFP4ANPOP4ANPOi: casi (2 palabras): en el original `move s0,a3` va antes de `addiu a0,s1,0xC`; en el mio al reves

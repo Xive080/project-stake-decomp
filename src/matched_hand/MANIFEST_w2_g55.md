@@ -1,0 +1,13 @@
+# w2 grupo 55
+- bs4mod 0x009C9290 InitFcv__6TBoss4Fv: nomatch - unica diferencia: addiu $v1,-1 (para el sb 0x1E10) sale antes de sw $zero,0x1E08; el original lo coloca despues. Probadas permutaciones de las ultimas 5 asignaciones, float/int/ptr para 0x1E08
+- bs4mod 0x009C9CB0 InitLife__6TBoss4Fs: match (c++)
+- bs5mod 0x009C7860 InitLife__6TBoss5Fs: match (c++)
+- bs5mod 0x009CA510 SeqCmdCall__6TBoss5Fs: match (c++; tabla extern int tbl[2] para acceso por $gp)
+- gamemod 0x00937F50 Ctrl__14BnCtrlTask4PreFv: nomatch - el original es un switch(st) de 2 casos con la suma st+1 en el delay slot de beqz; mis variantes dan 84 B o layout distinto (delay slots/orden de ramas)
+- gamemod 0x00944FF0 GetTargetDist__13TAttackObjectFv: match (c++)
+- gamemod 0x0096E040 GetCount__10MapPutTaskFv: match (c++)
+- gamemod 0x00978770 __ct__11CFcvTRSBaseFv: match (c++)
+- gamemod 0x009787C0 destroy__16CFcvTRSParticlesFv: nomatch - frame con $fp y codigo EH (func_1C7140 sobre fp+0x20 inalcanzable); no reproducido con delete[]/objeto local con dtor
+- gamemod 0x0097F860 Init__18CWaterSurfaceModelF...: match (c++)
+- main 0x001CCF40 __ct__9CClothMgrFv: match (c++)
+- main 0x001D2EA0 entryExec_STAT_005__13ClVtxMgrClassFv: nomatch - bytes casi iguales (direcciones absolutas *(int*)0x5036C8/0x30A790/0x30A788) pero el original carga a2 (0x30A788) antes del move s0,a0; el mio lo hace despues

@@ -1,0 +1,5 @@
+# w2 g226 (gamemod)
+- nomatch 0x00936710 Ctrl_Put_Sub3__11BnCtrlTask4FP3BN4 (292 B): con inline `(v&m)?1:0` en c++ el cuerpo casi cae (bloque f60&8 coincide); difiere el prologo: orig usa v1=t->i, a1=fl, a0 para el primer test y v1 para el segundo; el mio asigna v1 al primero y a0 al segundo (+1 nop de slot, 296 vs 292 B).
+- nomatch 0x00944240 CtrlPre__12TDistBodyEffFv (292 B): switch(st){0,1,2} con `s->cur += s->vel` coincide casi todo; difiere solo que tras el primer `beq $v1,$v0` el orig rellena el delay slot con `addiu $v0,$zero,1` y el mio deja nop (296 vs 292 B).
+- nomatch 0x0096B0D0 Appear_Emi__12EnZombieTaskFv (292 B): switch con fallthrough case0->case1 da 292 B; difieren registros: el orig usa $t0 para el puntero short* (yo $a3), orden de li a1/a3/lui en NewD, y en el bloque final flags: orig a3=flags,a2=-0x101,a0=addr; el mio a2/a0/a1.
+- nomatch 0x0097FB60 __ct__13TStage4DarkBGFv (292 B): ctor con base virtual (T : W, virtual V) reproduce el preambulo (flag a1, vbptr 0x3C, V@0x48), pero falta el spill de `this` en 0x2C($sp) y el store de vbase-offset en 0x40(V); 248 B vs 292 B.

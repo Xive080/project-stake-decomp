@@ -1,0 +1,13 @@
+# Grupo 62 - manifest
+- shpmod 0x009D03B0 __dt__15OrgIntroMviTaskFv: match (lang c)
+- shpmod 0x009D0580 __dt__18TOrgNowLoadingDispFv: match (lang c)
+- trnmod 0x009F0BF0 init__12CTrn10KomonoFifff: match (lang c)
+- bs2mod 0x009C7630 ControlEffect__9Boss2TaskFv: nomatch - solo difiere el relleno de delay slot del ultimo bne (orig: addiu -0x1001 en el slot; mio: nop y addiu despues, +4 B)
+- bs2mod 0x009C9E00 SeqCmdNextTable__9Boss2TaskFv: match (lang c)
+- bs3mod 0x009CA0E0 setBlurStart__9Boss3TaskFv: nomatch - orig mantiene p en $a1 (move a1,v0 + nop en el cuerpo del bucle), mio reutiliza $v0 (80 B vs 84 B)
+- bs4mod 0x009C97E0 ControlBunshin_battle2__6TBoss4Fv: nomatch - funcion escrita a mano (addi trapping + tabla de saltos), mwcc no la emite
+- bs5mod 0x009C5500 CtrlPost__6TBoss5Fv: match (lang c)
+- bs5mod 0x009C7160 GetCamRot__6TBoss5Fv: nomatch - difiere el flujo de control (orig: bnel con addiu en slot, 'b fin; nop' y v0=0 en slot del primer bnez); 9 palabras distintas
+- bs6mod 0x009CCEC0 SetSpiralParam__10TBoss6XBatFv: match (lang c)
+- gamemod 0x00935380 entryEvent__13EnemyMgrClassFPUi: nomatch - solo se intercambian 2 instrucciones: orig 'move s1,a0' antes de 'addiu s0,s0,4'
+- gamemod 0x0094ED40 DispE__10JimakuTaskFv: match (lang c++)

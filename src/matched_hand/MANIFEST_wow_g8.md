@@ -1,0 +1,6 @@
+- nlCalcSetLayerFogNF @ 001A6540: match
+- nlObjPutSetFadeColorOffset @ 001AAA70: match (globals como array extern g[] para forzar lui $at)
+- nlGraphEntryLabelID @ 001B14B0: match
+- nlDofSetMatrix @ 001A59C0: match
+- nlSetEnvMapOffset @ 001A9830: nomatch - solo orden de scheduling: orig lui;mov.s f12,f20;jal;swc1(delay), mio swc1 antes del jal y mov.s en delay
+- nlInitPalette @ 001AB200: nomatch - solo scheduling: orig sw a0,gp antes del beqz y addiu a1 en delay; mio al reves

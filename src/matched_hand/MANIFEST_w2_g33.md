@@ -1,0 +1,13 @@
+# w2 g33
+- gamemod 0097DCA0 GetNumTotalPeople__10ResultTaskFv: match (c++)
+- hntmod 009C4BA0 animback__8HuntNoteFv: nomatch - solo difiere 0x24: orig swc1 $f2,0xB40($a0) (reusa el 0.0f en registro), mio sw $zero
+- hntmod 009C5AD0 calcLinePos__Fffif: match (c)
+- main 001D2FA0 entryExec_STAT_02__13ClVtxMgrClassFv: nomatch - orig pone addiu $v0,-1 antes de lw $a1,8($a0); mio lo pone despues (orden 0x10/0x14)
+- main 001D4B30 changeNear__11DofCtrlTaskFff: match (c++)
+- main 001D4B60 changeFar__11DofCtrlTaskFff: match (c++)
+- main 001E2D10 ENTB__13EventCtrlTaskFv: match (c++)
+- main 001E2D40 ENTB2__13EventCtrlTaskFv: match (c++)
+- main 001E2F00 FOGCTRL__13EventCtrlTaskFv: match (c++)
+- main 001E2F30 LIGHTCTRL__13EventCtrlTaskFv: match (c++)
+- main 001E2FE0 BGTB__13EventCtrlTaskFv: match (c++)
+- main 001E30A0 CAMDR__13EventCtrlTaskFv: match (c++)

@@ -1,0 +1,13 @@
+# w2 g27
+- main 002198B0 skipExec__20SystemTaskLevelCheckFv: nomatch. C++ casi: solo difiere el orden (orig lui v0 / sq ra / addiu v0; mio lui / addiu / sq).
+- main 0021AE70 initPos__12CTrnBoxPointFfff: match (C).
+- optmod 0092C0B0 getPos__11CCsoptPanelFv: match (c++).
+- optmod 0093B820 use__5CMenuFv: match (c++, 2 virtuales antes de use).
+- trnmod 009EE1B0 addVel__12CTrn05KomonoFfff: match (C).
+- trnmod 009EE1E0 addPos__12CTrn05KomonoFfff: match (C).
+- trnmod 009F0CF0 addPos__12CTrn10KomonoFfff: match (C).
+- bs2mod 009C76A0 StartDamageEffect__9Boss2TaskFv: nomatch. El original pone `li a1,0` en el delay slot del bne; mwcc deja nop + li despues.
+- bs2mod 009C7DF0 InitDifficulty__9Boss2TaskFv: match (c++).
+- bs2mod 009C7E50 UpDifficulty__9Boss2TaskFv: nomatch. El original pone `addiu v1,zero,16` en el delay slot del bnez; mio deja nop (y a veces slti con $at). Probadas ~7 variantes.
+- bs2mod 009C8C40 NoWeakHit__9Boss2TaskFii: nomatch. Mismo delay slot (li a3,0 en el bne) que StartDamageEffect.
+- bs3mod 009C7C50 NoWeakHit__9Boss3TaskFii: nomatch. Mismo patron de delay slot (li a3,0).

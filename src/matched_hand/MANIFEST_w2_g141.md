@@ -1,0 +1,13 @@
+# MANIFEST w2 g141
+- match | main 0x0021AEA0 setLink__12CTrnBoxPointFP12CTrnBoxPoint | c++ | main_f_0021AEA0.cpp
+- match | main 0x00200230 preMove__6CChainFv | c++ | main_f_00200230.cpp
+- match | main 0x00200740 init__6COsageFv | c++ | main_f_00200740.cpp
+- nomatch | hntmod 0x009C7650 PutPhoto__12HuntFileTaskFiff | c++; con vsqi/vlqd como .word queda a 10 bytes distintos: el double 0x400B998201CD5F9A se construye con lui/ori/dsll32/lui/ori/or en el original y mwcc genera cadena ori/dsll (46 sombras en registros s0/s1)
+- nomatch | main 0x001A42C0 __ct__9TASK_LOOPFPFv_v | c++; solo difiere el orden de las dos primeras instrucciones tras el prologo (original: sq ra antes de lui NodeDestructer; mio: lui antes)
+- nomatch | main 0x001C6E10 __dt__26__partial_array_destructorFv | c++; mismo codigo salvo asignacion de registros (orig: this=s2, flags=s1, ptr=s0; mio: this=s1, flags=s0, ptr=s2)
+- nomatch | main 0x001DB120 initKareha__9FcvEffectFv | c++; bucle con 4 regs s ok pero tamano 200 vs 188 (nop extra y copia de 3 floats con lui $at por acceso en vez de lui/addiu + 3 lwc1)
+- nomatch | main 0x001DE290 initHolyLight__9FcvEffectFv | c++ (V3 con float v[3]); 188 B pero 4 palabras difieren: orden de paddub s0,a0 vs addiu a1,3 en delay de jal newFcvDat y lw a0,0x54(s0) vs lui antes de la primera init
+- nomatch | main 0x001E4F10 ENTRYSUBGIRL__13EventCtrlTaskFv | c++; 196 vs 188: no se rellena el delay slot del segundo bne con lui v1 (D_502690) y sobra un nop de alineado del bucle interno; slti at/v1 invertidos
+- nomatch | main 0x00203A30 alloc__11PalMgrClassFi | c++; 192 vs 188: registros ok, falta rellenar el delay slot de bnez v1 con lui v0 (cadena printf) antes del bucle infinito
+- nomatch | main 0x00213E30 entryBankObj_STAT_01__12PolyMgrClassFv | c++; 192 vs 188: orden de carga de args (B,gCnt,H,A) y lui $at reutilizado en el delay del beq antes de ADXF_Close
+- nomatch | main 0x00213EF0 entryBankObj_STAT_015__12PolyMgrClassFv | c++; 188 B, 3 palabras: lw v1 (gp) debe ir antes de lui $at del sh 0x9143E8

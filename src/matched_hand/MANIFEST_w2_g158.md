@@ -1,0 +1,13 @@
+# w2 grupo 158
+- match main 002245F0 PutCountMoji__8MojiUchiFi (c++; vsqi/vlqd como asm .word; lang absoluto via extern char[]): main_f_002245F0.cpp
+- match trnmod 009EAD80 trn_01__12TrainingTaskFv (c++; usar `w9C > 0x19` en vez de `>= 0x1A` para que slti use $at): trnmod_f_009EAD80.cpp
+- nomatch main 002182B0 synch__13SoundMgrClassFv: logica OK (200 B vs 216 B); el orig no enhebra el salto: `beq 5 -> F0; beqz 0 -> F0; b fin; F0: b cond (lw a0 en delay)`, mwcc fusiona F0 con cond. Probadas ~15 variantes (ok en if, return temprano, goto, for, switch+puntero).
+- nomatch main 00224510 MojiCount__8MojiUchiFv: logica OK (212 B vs 212 B recortado, 224 con nops); el orig rellena delay slots con `li $v1,1` (tras bnez init y tras slti final) y mwcc no. Mismo bloqueo de delay slots que otros nomatch.
+- nomatch main 002247B0 PutMojiNormal__8MojiUchiFi: 216 B igual, solo 4 palabras: orig `move a0,s1` antes del addu y `li a2,2` tras el lw/jal; mio al reves (li a2 antes). Probado tipo del 2o parametro, punteros intermedios, this->, orden if/else.
+- nomatch main 00224DF0 putPageOnly2__8IraiNoteFf: 216 B, 54 B distintos; el orig copia la struct global (ld/sd+lwc1/swc1) via $t0 temporal y recalcula `addiu a3,sp,0x30` antes de put; mwcc reutiliza a3 (CSE) y adelanta el mov.s f20. Probadas variantes de copia (asignacion, campos, helper inline, puntero).
+- nomatch main 00228520 MojiCount__11TrnMojiUchiFv: mismo asm y mismo bloqueo que MojiUchi::MojiCount (delay slots).
+- nomatch shpmod 009CF2A0 putPageOnly2__8ShopBookFf: mismo asm que IraiNote::putPageOnly2 (otros offsets), mismo bloqueo.
+- nomatch trnmod 009ECCF0 __ct__15TrainingObjTaskFi: ctor con base virtual (flag short en a1) y `this` derramado en 0x3C($sp); frame 0x40. No se reproduce el spill (mio 124 B vs 216 B) ni el cuerpo con vbptr/vptr.
+- nomatch trnmod 009ED2D0 RotInit__11TrainingBatFv: switch (orden default,1,2) y cola cvt.w.s con asm .word clavados (cola y layout identicos); falta que la 1a `rand()&0xFFFF` es `ori v1,0xFFFF; and v0,v0,v1` en el orig (las otras andi) y los resultados de cada rama en $v1 (mio $v0). 208 B vs 216 B.
+- nomatch acmod 00A11F20 getSightPos__14RankSampleTaskFiPiPi: logica OK (228 B vs 220 B); el orig rellena delay slots de los beq con la siguiente constante (`li 2`, `li 1`) y el prologo coloca `sll` antes de `addiu sp`; mwcc deja nops.
+- nomatch acmod 00A18140 __ct__14TutHitmarkTaskFi: base con dtor virtual reproduce el spill de `this` en 0x2C($sp) (prologo y 7 primeras palabras iguales); difiere el orden/registros del cuerpo (224 B vs 220 B): el orig accede a D_A1B3x8.c via `addiu v,lo; lw 8(v)` y mio `lui at; lw`.

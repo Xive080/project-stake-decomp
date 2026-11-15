@@ -1,0 +1,5 @@
+# w2 grupo 419 (4 funciones, ninguna byte-match)
+- nomatch shpmod 0x009CBE20 put_icon__12OriginalTaskFP17ORG_SEL_COLLI_TBLii (668 B): cuerpo y frame (0x110) reproducidos; quedan 39 B distintos con -O4,p -sdatathreshold 64: s4/s5 (a2/a3) intercambiados en el prologo, orden srl/addu de s2, cadena beq 3/2/1 (mwcc la fusiona en rango o deja nop en el delay slot), orden addiu a0/sw en la llamada func_216AB0.
+- nomatch bs3mod 0x009CA3C0 __ct__14Boss3XWingTaskFP9Boss3Task (672 B): ctor con base virtual (func_2197F0 en +0x1DFC) y subobjetos en +0x1CE0; no se reprodujo el layout ni el spill de this a 0x3C(sp).
+- nomatch gamemod 0x00945E00 __ct__9TFireDustFP11tagNLpoint3... (672 B): forma de base virtual (vbase en +0x144, vptr en +0x140) y bucle de 10 particulas reproducidos, pero faltan 64 B y el spill de this a 0xA4(sp); 474 B distintos.
+- nomatch main 0x001FF9D0 changeShadowModel__15OneSkinMgrClassFP10MotObjTask (672 B): los tres casos (0x25/0x26, 0x27/0x28, 0x29) y bucles (stride 0xF0, flag 0x124, campo 0x70) identificados; mwcc con -O4,p no desenrolla los bucles x8 + resto que hay en el original (obj 344 B vs 672 B).

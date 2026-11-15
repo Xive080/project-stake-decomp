@@ -1,0 +1,5 @@
+# w2 g392
+- nomatch bs2mod 0x009C5C70 CtrlPre_battle3__9Boss2TaskFv: patron PTMF (__ptmf_scall func_1C6C80 con puntero en $t9 y copias de 12 B ld/sd+lwc1 y lwc1/swc1 por puntero) ya nomatch en otros jefes (CtrlPre_battle1/2); no reintentado.
+- nomatch bs4mod 0x009D12C0 __ct__9TBoss4IwaFP11ENEMY_TABLE: ctor con base virtual (vbptr 0x160, vbase en 0x1C4, this spilleado a 0x3C($sp), in-charge short); requiere reconstruir la jerarquia virtual completa (TAttackObject + vbase + vtables); no intentado a fondo.
+- nomatch bs5mod 0x009CD3B0 StartAttack__9TBoss5IceFv: logica reproducida, mismo tamano (580 B), 18 B distintos: (1) 0x18/0x1C orig 'or s0,a0' antes de 'addiu a1,-1' (mio al reves); (2) 0x0C8 orig 'lui v0,0x3fd0; dsll32 s1,v0' (mio usa s1 directo); (3) 0x180 orig 'addiu s1,sp,0x48' antes de 'mov.s f12,f22' (mio despues).
+- nomatch bs6mod 0x009C58C0 AttackDamageFrame__9Boss6TaskFv: switch 9 casos reproducido (584 B vs 580 B); difiere que el orig no copia a0 antes de la 1a llamada SelectAttackTarget (delay slot nop, 'li' en el delay del beqz), y el orden lui/sll/addiu de la tabla de saltos (0x3C/0x40).

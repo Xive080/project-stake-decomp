@@ -1,0 +1,5 @@
+# w2 grupo 329
+- nomatch bs4mod 0x009CA6F0 DispParts__6TBoss4FP7_BODYPT - switch(t) con orden default,2,6,7 da el layout correcto (default/case2/case6), flag como (x&m)!=0?1:0 da el movz; globales como extern T*[3] para lui $at. Difiere: el orig deja nop en delay slots (beq a2,6 / bnez v1) donde mwcc rellena; 428 B vs 440 B.
+- nomatch bs5mod 0x009C8E20 WeakHit__6TBoss5Fii - cuerpo reproducido (cvt.w.s via asm{cvt.w.s t,t}/mfc1, gsv extern int gp, switch 1/2/3) -lang c++, 440 B igual; difiere el prologo de la prueba (x&0x10): orig lw a0; li v1,1; andi a0; movz v1; beqz v1;nop;b exit(lq en delay), mio lw v1;andi v1;beqz y r=0 izado al delay slot.
+- nomatch bs6mod 0x009C5700 ApproachANPO__9Boss6TaskFP4ANPO - con -lang c++ y asignacion de structs (pos/rot) y t0<t1 sin locals todo coincide salvo la 1a prueba de flags (orig a0=1,v1=and,movz a0; andi a0,a1,0x80 en el delay del beqz; mio v1=1,a0=and) -> 448 B vs 440 B.
+- nomatch gamemod 0x0092F7E0 __ct__14ItemGetEffTaskFi11tagNLpoint3 - ctor con this en pila 0x4C($sp) y bucle manual de 6 llamadas a func_1E6C10 (s1/s2); mwcc usa vec_new para Elem e[6], 364 B vs 440 B; no reconstruido.

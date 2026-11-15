@@ -1,0 +1,13 @@
+# w2 g47
+- main 001E4200 FREEOSK__13EventCtrlTaskFv: match
+- main 001E4340 ENTRYOSKBK__13EventCtrlTaskFv: match
+- main 001E4380 FREEOSKBK__13EventCtrlTaskFv: match
+- main 001E43C0 ENTRYCLVTX__13EventCtrlTaskFv: match
+- main 001E4400 FREECLVTX__13EventCtrlTaskFv: match
+- main 001E4640 ENTRYCOLLI__13EventCtrlTaskFv: match
+- main 001E4680 FREECOLLI__13EventCtrlTaskFv: match
+- main 0020CCA0 colliFuncSub__10PeopleTaskFv: match
+- main 001EA000 entryEvent__11FogCtrlTaskFPUi: nomatch - target has dead `li $v0,0x20` before jal eSETFOG; best if/else gives 60B vs 64B
+- main 001F0D40 entryEvent__13LightCtrlTaskFPUi: nomatch - same dead `li $v0,0x22` quirk as Fog
+- main 001F0D00 ImmediateExeBackup__13LightCtrlTaskFv: nomatch - mwcc re-emits `move $a0,$v1` after the branch (68B vs 64B)
+- main 0020DE40 stageGameInit__10PlayerTaskFv: nomatch - target does lui+addiu of the global then lw 8(); mine always lui $at + lw (60B vs 64B)

@@ -1,0 +1,13 @@
+# w2 grupo 168 - resultados (1 match, 11 nomatch)
+- match main 0x001FEBF0 weight100_cut__15OneSkinMgrClassFPA0_ii - main_f_001FEBF0.cpp (-lang c++; declaraciones de locales permutadas para el reparto de registros, `p = a; idx = -1; p++;`, `q = g + 4` antes del `if (m != 0)`, `do { q += 2; } while (q[0] != -1)`)
+- nomatch gamemod 0x00975560 lnks_st6sc04p1_Job_Gun__7NpcTaskFv - vsqi/vlqd con asm .word; 236 vs 240 B: el orig rellena el delay slot del `bnez` inicial con `addiu $a0,$gp,..` (mwcc deja nop); resto igual
+- nomatch gamemod 0x00975800 lnks_st6sc04p2_Job__7NpcTaskFv - misma estructura que 0x975560 (constantes 0x62F/0x14F); mismo delay slot sin rellenar
+- nomatch main 0x001D2630 setPol__6CClothFPi - bucles anidados con puntero; estructura casi igual (232 B) pero reparto de registros distinto (orig t2=n, t0=copia, t5=k) y mwcc iza `-4` fuera del bucle; permutacion de declaraciones llego a 140 B distintos
+- nomatch main 0x001E46C0 ENTRYSTGDATA__13EventCtrlTaskFv - switch(gv) 1/2/default; mwcc emite comparacion 1 antes que 2 y duplica el bloque por defecto (228 B vs 236 B); no conseguido el orden 2 y luego 1
+- nomatch main 0x001E7590 initTrsRotScl__11CFcvTRSBaseFPf - el original usa cvt.w.s inline (float->short) y mwcc -O4,p llama a helper fptosi; resto de la estructura reproducida (240 B vs 236 B)
+- nomatch main 0x00202630 __ct__14GameScreenTaskFv - ctor con base virtual (flag en a1) reproducido casi entero (228 vs 236 B); el orig carga la direccion de la tabla de ptmf (lui+addiu, luego lw 8(reg)) y mwcc emite lui $at + lw directo (2 instr. menos)
+- nomatch main 0x00215360 __ct__11OverLapTaskFPi - mismo patron de ctor con base virtual y carga de punteros por direccion de tabla que GameScreenTask; no reproducido
+- nomatch main 0x00216D90 init__11SprMgrClassFv - con #pragma opt_unroll_count 8 y for sobre tbl[i].v coincide tamano 236 B y estructura; solo difiere el reparto de registros (orig i=$a1 puntero=$a0 base=$v1; mio i=$a0 puntero=$v1)
+- nomatch trnmod 0x009E6AD0 retry__12TrainingTaskFv - 236 B iguales, 6 B distintos: en la llamada a func_216AB0 el orig deja `addiu $a0,$sp,0x20` en el delay slot y `sw 5,0x5c($sp)` antes; mio al reves (switch(s){default:return;case 0:...;case 1:} con case 0 con fallthrough)
+- nomatch aomod 0x009F3FD0 new_Komono3Task__FP11ENEMY_TABLE - placement new + ctor con base virtual, 240 B; el orig mueve `move a0,v0` y rellena el delay slot del beqz con `move a2,s0`; mio deja a1 antes; 28 B distintos
+- nomatch aomod 0x00A06030 new_Komono2Task__FP11ENEMY_TABLE - misma plantilla que Komono3 (no verificada por separado salvo con la de Komono3: 30 B distintos)

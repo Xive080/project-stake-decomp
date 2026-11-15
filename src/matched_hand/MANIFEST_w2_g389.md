@@ -1,0 +1,6 @@
+# Grupo 389 (w2) - sin matches
+
+- nomatch bs4mod 0x009CF840 PutKiriKabe__6TBoss4Fv (568 B): el booleano `(flags & 0x200000)` se compila aqui como `sltu`/saltos, pero el original usa `addiu v1,zero,1; and; movz v1,zero,a0`; ningun idioma probado (`!=0`, `?1:0`, bool, inline, local) da movz. Con `float lim` local los registros de coma flotante coinciden; resto del cuerpo equivalente (obj 584 B vs 568 B).
+- nomatch gamemod 0x0092FE80 ctrl__16LifeUpPikaanTaskFv (568 B): obj 572 B vs 568 B. Diferencia final: el delay slot del `bc1f` en `if (f74 < 100.0f)` del final (orig rellena con `lui $v1,0x4080`, el mio deja `nop`) y el orden `sll $a0` / `addiu $a1,zero,1` antes de `jal func_214B50`. Todo lo demas coincide (asm .word para vsqi/vlqd en C++).
+- nomatch gamemod 0x0094C1E0 __ct__15TSt4KieruKaidanFv (568 B): el original guarda `this` en 0x6C($sp) y tiene bucles desenrollados de 8 (limite 0x11 y cola hasta 0x19) que no se reproducen; obj 384 B vs 568 B.
+- nomatch gamemod 0x00955140 adjChest__13EnVampireTaskFii (568 B): obj 568 B, 16 bytes distintos. Unica diferencia: en las dos llamadas a func_1AFC00 el `sw $v0,0x68($sp)` / `0x88($sp)` (1.0f) va en el delay slot de la jal en mi version y antes de `addiu $a0,$sp,..` en el original (el resto, incluido el reparto de $f20/$f21, coincide).

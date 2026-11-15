@@ -1,0 +1,5 @@
+# MANIFEST w2 g270
+- nomatch gamemod 0x972510 p2OtherDisp__7NpcTask: cuerpo logico correcto (-lang c++, vsqi/vlqd como .word, base en +0x30 con null-check). Diferencia: mwcc sube el lui hi(D_514C90) al delay slot del beqz $s0 en la 2a llamada func_1FE890 y no lo hace con mi C (queda nop + 1 instr mas, 356 vs 340 B).
+- nomatch gamemod 0x9726F0 b2OtherDisp__7NpcTask: todo igual salvo el ultimo bloque: el original pone addiu $a0,1 en el delay del bnez y lui hi(D_514C90) antes del beqz $s0; el mio deja nop (344 vs 340 B).
+- nomatch main 0x1DB660 initBoss3xLaserPrep__9FcvEffect: bucle y cadena if correctos (sdatathreshold 8, getMotAnmAdrFcv via gp). Difieren: orden move $s2,$a0 / addiu $a1,0x40 antes de newFcvDat, el addiu $a1,$s0,0x8E6 hoisteado al delay del bnez del bucle, y mwcc duplica addiu $s1,0xF0 en delay de cada 'b' (el original solo en el 1er caso).
+- nomatch main 0x226120 Select_Colli__8IraiNote: logica y asignacion de registros (s0=x,s1=y,s2=r,s3=e) bien con switch case1 / case2,3; difiere solo la planificacion del prologo (addiu $sp y lui/addiu D_500580 intercalados, addiu $s2,-1 en delay del jal GetGunDevice).

@@ -1,0 +1,5 @@
+# w2 grupo 207
+- match: acmod 0x00A198B0 dispLifePtclPut__18TutorialSampleTaskFv (c++, asm .word para vsqi/vlqd) -> acmod_f_00A198B0.cpp
+- nomatch: acmod 0x00A13D90 __ct__14RankSprPutTaskFiffi - con `R* volatile t=this` (this reutilizado de 0x4C($sp)) y orden de stores correcto, quedan: orden de materializacion de constantes/regs (t1 vs t0 para 0x3C656042 y 1.0f; &D_A1AF88 se hace lui+addiu temprano en v1 y lw 8(v1) al final, mi build lo pliega a lui $at/lw) y 4 bytes menos (272 vs 276)
+- nomatch: aomod 0x009ED7A0 checkGameMode__11Komono3TaskFv - estructura de bools casi igual (lh con lui $at desde extern short[]), pero falta el lui $at en el delay slot del bnez br, los flags a/b/c usan a3/a2/a0 y z (v1) es unsigned char con `beql a2,andi v1,0xff` + `sltu;xori` en tbl&0x20; mi build da 268 B vs 276 B
+- nomatch: bs3mod 0x009C6FF0 BodyInit__9Boss3TaskFv - con switch (case 0x14 antes de 0x15) el orden de compare y layout coincide, pero mi build duplica `li $v1,0x10` en cada case (orig reutiliza el del delay slot) y desplaza el resto 4-8 bytes (284 vs 276)

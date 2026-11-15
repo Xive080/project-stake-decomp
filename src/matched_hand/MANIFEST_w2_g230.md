@@ -1,0 +1,5 @@
+# Manifest w2 g230
+- trnmod 0x009F1450 ctrl2__12CTrn10KomonoFv: match (c++, asm .word para vsqi/vlqd; truco: copiar r a un float local t antes de x+t, z+t) -> trnmod_f_009F1450.cpp
+- bs2mod 0x009C92A0 Dead__9Boss2TaskFUi: nomatch. Misma longitud logica pero mwcc emite li a1 antes de 'or a0,s1' (orig: or a0; jal; li a1 en delay) en func_212FA0 y func_217C30 (li t0 antes de ori a1), y no comparte 'addiu a0,2' del delay del bne en la cadena func_1D38B0.
+- bs2mod 0x009CCB70 CtrlPut__9TBoss2EffFv: nomatch. Casi: switch(mode){case 2: case 1: ...; break; case 4: bucle}, i=0 antes, obj->m(float) como metodo y llamada virtual (slot 1). Falta que el delay de 'beq a0,1' lleve 'li v1,2' (mwcc deja nop y desplaza 4 B).
+- bs3mod 0x009C94A0 MotSupSet2__9Boss3TaskFiii: nomatch. Clase con base en +0x30 (upcast con beqz), global receptor G.m(Base*,..) con G grande (no sdata). Falta en la primera rama (s5c==0x14): orig lleva 'lui v0' en el delay del beqz y 'addiu a0' en el delay del jal; mwcc deja nop. Mismo tamano -4 B.

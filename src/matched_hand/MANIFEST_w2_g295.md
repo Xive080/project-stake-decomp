@@ -1,0 +1,4 @@
+- nomatch shpmod 0x009CC370 putnum__12OriginalTaskFiPiiifii - frame, registros y SPR_ARG (0x50 B) ok; en el bucle el orig emite div antes de mtc1 x/mtc1 y (mfhi tras cvt) y el mio programa mtc1 antes del div (25 B distintos)
+- nomatch bs2mod 0x009D1960 CtrlPut__15TBoss2DamageEffFv - cvt.w.s inline solo via asm{.word} (bloqueo conocido), ademas orden sw v.z/addiu a0 y addu v0,v0,a0 en los dos ultimos accesos al global
+- nomatch bs3mod 0x009C5570 CtrlPre_battle3__9Boss3TaskFv - estructura correcta (static PF tbl[4] + guard gp, llamada ptmf __ptmf_scall, int c=(f&m)?1:0 para movz); queda el orden/registros de las 4 copias de ptmf en el init (src1 en a0 vs v1, lui antes del sd)
+- nomatch bs4mod 0x009CCDE0 FinishTask0__6TBoss4Fv - codigo muerto tras b (jal func_1C7140; b .) y frame con $fp/0xB0 B no reproducibles; mwcc elimina el codigo muerto con goto (296 B vs 380 B)

@@ -1,0 +1,13 @@
+# w2 grupo 78
+- bs6mod 0x009CB930 ChkFrmSnd__14Boss6XWingTaskFii: nomatch - todo igual salvo orden de args del call: el orig pone `addiu $t0,0x40` en el delay slot del jal (tras a2=0,a3=0); el mio lo coloca antes de a2/a3 (3 instr distintas, 9 bytes). D_515F30 debe ser array/struct grande para no usar $gp
+- gamemod 0x0092ED00 loop__16TyakudanCtrlTask::loop: nomatch - bucle de 6 items con llamada a puntero a miembro (__ptmf_scall, t9=this+0x1DCC); con -lang c++ y PMF queda a 18 bytes: orig guarda s0 antes de mover a0->s2 y pone `addiu $t9` en el delay slot del jal (el mio lo adelanta)
+- gamemod 0x00949380 Init__11CHeatScreenFv: nomatch - mwcc con new+ctor(1) da 15 bytes distintos: el orig hace `move $s0,$v0; beqz $s0` (a0=s0 en delay del beqz, li a1,1 en el delay del jal ctor); el mio hace beqz $v0
+- gamemod 0x0095D630 AttachSet__12EnZombieTaskFv: match (c++)
+- gamemod 0x0095F8D0 PutForEntry__12EnZombieTaskFv: nomatch - null-checks de this (a1=this?this+0x30:0, a2=this?m30:this, beql/beqz con delay likely) no reproducidos; mejores intentos a ~36-40 bytes
+- gamemod 0x0096EB40 new_MapPutTask__Fv: match (c++)
+- gamemod 0x00973E10 personalLightOn__7NpcTaskFv: nomatch - solo difiere el orden de los dos lw antes del jal: orig carga a1=*(D_009A3348+8) antes que a0=this->h; el mio al reves (8 bytes)
+- hntmod 0x009C4880 __dt__8HuntNoteFv: nomatch - frame con $fp (0x50) y codigo EH (func_1C7140 sobre fp+0x30 inalcanzable); no reproducido
+- main 0x001E3A30 WAIT_LOAD_OVLMOD__13EventCtrlTaskFv: nomatch - bytes casi iguales pero el orig asigna this->$s0 e id->$s1; el mio al reves (11 bytes). Globales deben ser clases grandes (sin $gp)
+- main 0x001E7890 init__7CFcvTRSFiPfPf: match (c++)
+- main 0x002018F0 init__15OverlayMgrClassFv: nomatch - con `#pragma opt_unroll_count 8` el tamano (100 B) y la estructura coinciden; solo difiere la posicion de `addiu $a1,$a1,8`/`addiu $a1,$a1,1` respecto al ultimo sb (12 bytes)
+- main 0x00213FB0 entryBankObj_STAT_017__12PolyMgrClassFv: match (c++; globales absolutos con `*(int*)A = *(int*)A + 8`)

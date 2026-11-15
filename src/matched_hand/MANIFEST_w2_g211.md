@@ -1,0 +1,5 @@
+# Manifest w2 g211
+- main 0x00201960 loadModule__15OverlayMgrClassFi: nomatch - mismo tamano (276 B); difiere el orden de scheduling del prologo (addu $v1 antes que ext) y el valor guardado en D_5036A0[k] va en $a2 en el original (lw $a2,0x18($s2)) mientras que mwcc lo asigna a $a0 y adelanta addiu $a2,1; tambien lui/sll/addiu en orden distinto (64 B distintos).
+- main 0x00227230 __ct__11TRankSprPutFiffi: nomatch - ctor con this volatile en 0x4C($sp) casi igual; difiere la asignacion de registros de las direcciones (vtable en $a2, tabla D_002AB568 en $v1 hoisteada, reload de this en $t2 para 0x88) y el orden de las constantes (~100 B distintos).
+- optmod 0x00936C90 sightspeedPutSub__12CsOptionTaskFv: nomatch - a 24 B (6 instr): el original materializa addiu $v0,0x2005 ANTES de swc1 $f0,0x2c($sp) y lwc1 0x114($s0); mwcc lo pone despues (ambos bloques). Probados reordenes de sentencias, C y C++.
+- acmod 0x00A18370 __ct__10TutSprTaskFifffi: nomatch - ctor igual patron que TRankSprPut; los accesos a las tablas D_00A1B8B0/B8C0/B8D0 (lui+addiu+lw 8($v0)) mwcc los emite como lui $at + lw sin addiu al usar arrays globales (268 B vs 280 B).

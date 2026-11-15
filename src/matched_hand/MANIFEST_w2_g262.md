@@ -1,0 +1,4 @@
+- match aomod 0x00A044D0 advGunFirePut__11Komono2TaskFv - OK (-lang c; vsqi/vlqd VU0 via asm { .word } inline)
+- nomatch aomod 0x009E9B60 __ct__10KomonoTaskFP11ENEMY_TABLEiii - el original guarda `this` en 0x6C($sp) y lo recarga en cada acceso (frame 0x70); char *volatile t da frame 0x60 (this en 0x5C) y otro orden de lb/lw; no resuelto
+- nomatch bs2mod 0x009CE9F0 step__21CSwordTakionParticlesFv - cvt.w.s inline (mwcc C llama helper fptosi) entremezclado con andi/sll; no alcanzable sin asm .word
+- nomatch bs4mod 0x009CDF30 SetAlpha__6TBoss4Ff - casi: solo difieren el orden del swc1 g_alpha($gp) (orig antes de addiu s0,1; mio en delay slot del b) y el orden sll/addiu al indexar la tabla D_26E880 (orig lui,sll,addiu; mio lui,addiu,sll)

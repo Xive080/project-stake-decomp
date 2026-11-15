@@ -1,0 +1,13 @@
+# w2 g152 (grupo build/groups_all.json[152])
+- gamemod 0x00973140 b6OtherDisp__7NpcTaskFv: match (c++; VU sq/lq via asm .word) -> gamemod_f_00973140.cpp
+- gamemod 0x009786A0 init__16CFcvTRSParticlesFiffi: nomatch. Cuerpo equivalente (CParticles::init, new CFcvTRSBase[n], setMatMode/setDistMode, 1.0f en 0x28/0x2C, floats en 0xAC/0xB0) da solo asignacion de registros distinta: orig this=s0,n=s3,flag=s2,ptr=s1; mio this=s3,n=s2,flag=s1,ptr=s0 (~25 palabras distintas, mismo numero de instrucciones)
+- gamemod 0x0097CA80 DispSpriteList__Fiiffff: nomatch. Casi (3 palabras): orig coloca addiu v0,0x200 / sw 0x8c antes de addiu a0 y deja addiu a1,1 en el delay slot del jal; mio mete el sw en el delay slot. Necesita copia local cx = x para los registros de float (f20=x,f21=dx,f22=z,f23=y).
+- hntmod 0x009C9170 sss_strip__FP19tagNL_PF_StripParamiPv: nomatch. Mismo codigo pero orden de scheduling distinto: orig calcula la direccion (addiu/sll/addu) antes del primer sllv/mtc1 y hace mtc1 f1 (1<<us) antes que mtc1 f0; mio intercala mtc1 f0/cvt antes de la direccion.
+- main 0x001DDD00 initSt5Kouzui__9FcvEffectFv: nomatch. Orig this=s2,i=s0,off=s1 y a1=i+0x1638 solo en el delay slot de la condicion del bucle (jal getMotAnmAdrFcv sin addiu previo); mio this=s0,i=s1,off=s2 y a1 calculado tambien arriba del bucle.
+- main 0x001DE860 putTaruEki__9FcvEffectFv: nomatch. Orig evalua primero la constante 0.7f y f24 y carga trs al final (lw v0), con lui 0x3F33 en el delay slot del bnez; mio carga trs antes en v1 (14 palabras distintas).
+- main 0x001DF550 putBoss3BombX__9FcvEffectFv: match (c++) -> main_f_001DF550.cpp
+- main 0x001DFB10 putEneHit__9FcvEffectFv: match (c++) -> main_f_001DFB10.cpp
+- main 0x001E0CC0 putLauncher__9FcvEffectFv: match (c++) -> main_f_001E0CC0.cpp
+- main 0x001F4640 __ct__15McchkSelectTaskFi: nomatch. Ctor con base virtual (SystemTask2 en +0x1C); el orig guarda `this` en 0x3C($sp) y lo recarga en cada uso (s0=a2,s1=a1 salvados); mwcc -O4,p mantiene this en un registro (frame 0x30 vs 0x40). No se encontro como forzar el spill.
+- main 0x001FAC90 calcFrameNum__12BodyMgrClassFi: nomatch. Requiere cvt.w.s inline (float->int), mwcc emite llamada a helper; con asm .word el compilador elimina/reordena las dependencias.
+- main 0x00202550 __ct__11SkyDispTaskFv: nomatch. Mismo patron que McchkSelectTask ctor (this spilled en 0x2C($sp), base virtual SystemTask2 en +0x14); no probado mas tras el fallo del anterior.

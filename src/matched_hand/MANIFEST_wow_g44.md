@@ -1,0 +1,3 @@
+# groups_wow[44]
+- nlCharacterPre @ 0x001AB6E0 (main): nomatch - mismo tamano (336 B) y mismas stores, pero el reparto de registros/planificacion difiere: el original materializa las constantes (0x10000000 en $t8, 1 en $v1, 0x5000<<32 or 1) antes del primer store y usa $a1 como puntero inicial; mi C las genera intercaladas y usa $a0/$v1.
+- nlSetWindowSize @ 0x001AC560 (main): nomatch - el original mantiene copias de los floats de argumento en $f1-$f4 a traves del jal (convencion no estandar, sin guardar $f20+); mi C usa $f20-$f23 y prologo mas grande (364 B vs 344 B). Tambien usa lui $at+lh directo en lugar de $gp para los shorts.

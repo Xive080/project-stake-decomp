@@ -1,0 +1,13 @@
+# w2 grupo 84 (12 funciones)
+- nomatch gamemod 0x00957B00 new_EnZombie__FP11ENEMY_TABLE: - difiere solo la cola: el original pasa a1=1 (flag oculto de ctor) a __ct y mantiene p en $a0 (move a0,v0; beqz a0); con new(0,..)+ctor salen 11 bytes distintos
+- nomatch gamemod 0x0096FAE0 __ct__22NameEntryHaikeiPutTaskFv: original sin optimizar (this spilled en 0x1C($sp), direcciones calculadas al principio); no cae ni con -O4,p ni con pragma optimization_level 0/1
+- nomatch gamemod 0x00979BB0 setAlpha__14TSnowParticlesFf: mwcc 001213 emite llamada a helper para float->int; el original usa cvt.w.s inline
+- nomatch main 0x001CCCB0 getEndFrame__15CamPathMgrClassFi: igual, (int)(0.5f+x) genera j a helper en vez de cvt.w.s+mfc1; el resto del cuerpo coincide en estructura (tablas con direccion absoluta 0x1FC05E0)
+- nomatch main 0x001D3560 synch__14SysCfgMgrClassFv: 8 bytes distintos, solo orden de preparar args de sceMcSync (orig: move a1,zero antes y addiu a2,s0,8 en el delay slot; mio al reves)
+- match main 0x001D4DB0 eMTXDOF__11DofCtrlTaskFPUi: OK (-lang c++) src/matched_hand/main_f_001D4DB0.cpp
+- nomatch main 0x001D5950 setDynaParam__12DynamicsTaskFii: 8 bytes distintos, solo el orden: orig hace sw v0,0x58(a0) antes de addu $at; mio despues
+- nomatch main 0x001E3480 WAIT_CAMJOB__13EventCtrlTaskFv: orig rellena el delay slot del beqz tras chkRemainCamJob con addiu v1,zero,1; mio deja nop (116 B vs 112 B)
+- match main 0x001EE210 orgAddTrig0__11GunMgrClassFv: OK (-lang c++) src/matched_hand/main_f_001EE210.cpp
+- nomatch main 0x001F0130 LightCtrlTask_Init__13LightCtrlTaskFv: orig materializa direccion de tabla (lui+addiu v0, lw 8(v0)); mio la pliega en lui $at+lw (104 B vs 112 B)
+- match main 0x001F33E0 deleteWaitCauseElem__13PauseMgrClassFi: OK (-lang c++) src/matched_hand/main_f_001F33E0.cpp
+- nomatch main 0x001FC370 getMotAnmAdrFcv__11MotMgrClassFi: 19 bytes distintos, solo planificacion: orig pone sq s0 antes del lui, y lhu a v1 antes de armar a0, addu antes de lq ra

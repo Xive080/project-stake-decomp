@@ -1,0 +1,3 @@
+- nomatch main 0x001B18E0 nlGraphSetTEXFLUSH - mejor 128-132 B; mwcc pliega 0x10000000<<32|0x8001 a ori/lui (a uint o ulong) o, si se relee p[2], usa lwu; orig hace dsll32 a0,v1 antes de lui 0x5100 y ori v1,0,0x8001 + or sin plegar
+- nomatch main 0x001A7C10 nlFloor - c++ con __s_abs y cvt.w.s via asm{}: 144 B vs 132 B; orig usa bc1t a cuerpo y else (mov.s) primero, abs en f1 / cero en f2; mio invierte rama y usa f2/f1 al reves
+- nomatch main 0x001AD590 nlsndPackHeaderLoad - 136 B, 6 B distintos: switch(state){case0:...;p[18]=sceSifSetDma(dma,1);state++; case1: if(sceSifDmaStat(p[18])<0) state=0;} mwcc planta addiu s0,s0,1 antes de sw 0x48($s1); orig despues (probado volatile, struct, var id, orden, ++state)

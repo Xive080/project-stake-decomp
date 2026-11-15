@@ -1,0 +1,3 @@
+# w2 g564
+- nomatch gamemod 0x00941690 Ctrl9_Pre__13EnEtcThrowObjFv (1336 B): no intentado a fondo; usa guardado/restauracion de vf28-vf31 (vsqi/vlqd con vi13) alrededor de llamadas, movz para bool (&), flotantes y frame 0x490; no reproducible con mwcc C sin asm VU.
+- nomatch optmod 0x00938500 configuration__12CsOptionTaskFv (1340 B): estructura completa reproducida (switch st 2/1/0, bucle de 6 con chgConfigBitR, 4 globales ushort 0x50290C/E/10/12, vtable en obj+0x98) pero 1280 B vs 1340 B: el original mantiene el contador del bucle en $a1 a traves de jal chgConfigBitR (IPA, callee solo usa v0/v1/a0; frame 0x20 sin s1) y usa $t9 en las llamadas virtuales; mio usa s0/s1 y frame 0x30. Mismo bloqueo IPA que otros grupos.

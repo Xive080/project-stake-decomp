@@ -1,0 +1,13 @@
+# w2 grupo 156 (12 funciones de 216 B)
+- match   bs2mod 0x009D1390 CtrlPost__18TSonicWaveEffHahenFv - OK con -lang c++ (bucle while(n--) rotado, constante 0.0392f)
+- nomatch acmod  0x00A15630 __ct__8LogoTaskFv - `this` spilleado (B* volatile p) reproduce el prologo; cadena de 5 compares (3,2,0x13,0x12,0x11) mwcc rellena el delay slot del beq con el siguiente addiu, mis switch/if/goto dejan nop (228/220 B vs 216 B)
+- nomatch bs2mod 0x009D4860 __dt__10TSwordFireFv - 17 B distintos: el orig calcula addiu a0,s1,0x2480 antes de sw a1,0x30(v1) y arma a0=s1+0x10 antes de a1 (func ptr) en la llamada a func_1C7000; scheduling no reproducible
+- nomatch bs3mod 0x009C95D0 SelectAttackTarget__9Boss3TaskFv - 6 B: el orig hace sll $zero,$a0 (idx*4) antes de addiu $v1,$gp,-0x7420; mwcc emite addiu primero (layout y delay slots ya iguales con switch{default,case1,case2})
+- nomatch bs4mod 0x009CEBD0 DispBackEff__6TBoss4Fv - el orig convierte float->int con cvt.w.s inline (mwcc de este proyecto llama a helper para (int)f); bucle y resto coinciden
+- nomatch bs6mod 0x009C9A70 SelectAttackTarget__9Boss6TaskFv - identica a Boss3 (offset 0x1E65), misma diferencia sll/addiu gp de 6 B
+- nomatch gamemod 0x0092C450 Shoot_Hit__13ColliCtrlTaskFUi - 29 B: copia por campos de HIT_DATA_BUF con ctor de copia explicito coincide en tamano; el orig coloca move a0,s1/move a1,s0 antes del addiu a2,sp,0x30 y de la cadena sll/subu
+- nomatch gamemod 0x00945040 SelectAttackTarget__13TAttackObjectFv - mismo patron sll/addiu gp que Boss3 mas layout del default (lb a0,0x150 en delay slot de b)
+- nomatch gamemod 0x00947500 __ct__11TAdverTitleFv - no intentada (tiempo agotado en el grupo; this spilleado como LogoTask)
+- nomatch gamemod 0x00948E10 __ct__10CLifeMeterFScSc - el orig re-extiende (dsll32/dsra32) el signed char a en cada if y deja addiu v0,1 muertos; con signed char/ternarios no sale (192-212 B vs 216 B)
+- nomatch gamemod 0x0094BA50 __dt__13TSt4KieruKabeFv - no intentada: tiene frame con $fp y bloque de unwind de excepciones (jal func_1C7140 + b a si mismo)
+- nomatch gamemod 0x009555B0 prtsDispFunc__13EnVampireTaskFP7_BODYPT - 14 B: todo coincide (asm .word vsqi/vlqd) salvo `v0=1; movz v0,zero,v1` para (x&0x1000000)!=0; mwcc emite xor/sltiu o sltu

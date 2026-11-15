@@ -1,0 +1,4 @@
+# w2 grupo 538
+
+- nomatch bs3mod 0x009CC500 CtrlPre_Bound0__10TBoss3BombFv (0x470 B): borrador completo con estructura y llamadas correctas (obj 1164 B vs 1136 B). Falta: asignacion de registros (this debe ir en $s4 y los punteros &B.x/&B.y/&B.z/&A.y/&A.z en $s0-$s3,$s5; el borrador pone this en $s1), disposicion de locales en pila (orig A@0x80,B@0x8C,ev@0xA0,C@0xC0,D@0xD0,E@0xE0,F@0xF0; el mio los coloca distinto) y marco 0x100 vs 0xF0.
+- nomatch main 0x001CC830 getObjectPathS__15CamPathMgrClassFifP4ANPO (0x478 B): borrador con estructura correcta (obj 1156 B vs 1144 B), cvt.w.s por asm y VU por .word. Bloqueo: cualquier asm{} en la funcion hace que mwcc deje de usar la forma 'lui $at / lh lo($at)' para ((short*)0x1FC05E0)[idx] y emita lui+ori; el original usa $at y tiene vsqi/vlqd, asi que esas instrucciones no son asm inline. Ademas el orden de registros $s2/$s3 (idx/o) sale invertido y faltan 3 instrucciones.

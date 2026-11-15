@@ -1,0 +1,12 @@
+- shpmod 0x009C5B60 wait_movie__12OriginalTaskFv: nomatch - todo igual salvo que mwcc emite lui $at/lw lo($at) para D_009D0E18[2] y el orig materializa lui+addiu $v0 y lw 8($v0) (probadas struct, puntero local, inline, c/c++)
+- acmod 0x00A16CE0 __ct__13Title2MviTaskFv: nomatch - el orig guarda this en 0x1C($sp) y lo recarga (estilo sin optimizar, ra en 0($sp)); ni -O4,p ni -O0..-O2 reproducen el marco
+- acmod 0x00A19000 dispBulletInit__18TutorialSampleTaskFv: match (c++; acmod_f_00A19000.cpp)
+- aomod 0x009F6DB0 newFcvDat__11Komono2TaskFi: nomatch - el orig mantiene un flag s2 (0 y luego 1 en la rama de alloc ok) y marco 0x40 con sq s2; mwcc elimina el flag muerto y da marco 0x20
+- bs3mod 0x009C5BF0 UpdatePath__9Boss3TaskFv: nomatch - difiere solo el slot del ultimo jal: orig move a0,s0 antes y addiu a1,s0,0x1E44 en delay; mio al reves (8 bytes)
+- bs3mod 0x009CBDF0 SetTarget2DForce__10TBoss3BombFv: match (c++; bs3mod_f_009CBDF0.cpp)
+- bs4mod 0x009C6BE0 BnCheckCmd__6TBoss4Fv: nomatch - switch de 3 casos: orig rellena delay slots de los beq con el siguiente addiu $v1,N; mio deja nop (128 B vs 120 B)
+- bs4mod 0x009CE4E0 InitBodyAttachedParts__6TBoss4Fv: nomatch - cadena de beq 3/2/4/1/0: con gotos casi (16 bytes); orig rellena el delay slot del beq a 2 con addiu $v1,4; mio nop
+- bs5mod 0x009C71C0 GetCamPos__6TBoss5FP11tagNLpoint3P11tagNLpoint3: match (c++; vsqi/vlqd como .word; bs5mod_f_009C71C0.cpp)
+- bs5mod 0x009CD7E0 Attack_chaku__9TBoss5IceFv: match (c++; bs5mod_f_009CD7E0.cpp)
+- bs6mod 0x009C5570 AddPathFrame__9Boss6TaskFv: match (c++; usar !(a<b) con ramas intercambiadas; bs6mod_f_009C5570.cpp)
+- bs6mod 0x009CAAE0 InitBranchRate__9Boss6TaskFv: nomatch - bucle de 18 floats=1.0f: orig desenrolla x8 con resto (slti 0xA / 0x12); mwcc da desenrollado x2 (40 B vs 116 B)

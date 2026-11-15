@@ -1,0 +1,13 @@
+# Grupo 131 (w2) - manifiesto
+- match: flush__13EntryDatClassFv @ 0x002189C0 (main) -> main_f_002189C0.cpp (lang c++; truco: `int add = 0x100; if (a <= b) add = 0;` en vez de ternario, que genera movz)
+- nomatch: prtsDispFunc__10ErsPplTaskFP7_BODYPT @ 0x0020D260 (main) - solo difiere el relleno del delay slot del bnez tras `and v0,v1,v0` (original mete `lui v0,%hi(D_5161E0)` en el slot; el mio deja nop y emite el lui despues; +4 bytes y saltos desplazados)
+- nomatch: __ct__13PrePlayerTaskFv @ 0x00213200 (main) - ctor con base virtual (flag short en a1) reproducido, pero el original guarda `this` en 0x2C($sp) y lo recarga en cada uso (frame 0x30); no logre forzar ese spill
+- nomatch: __ct__14PostPlayerTaskFv @ 0x002133A0 (main) - igual que PrePlayerTask (mismas instrucciones con otros simbolos); mismo bloqueo del spill de this
+- nomatch: freeBankObj_STAT_00__12PolyMgrClassFv @ 0x00214460 (main) - orden de carga/asignacion distinto (original: lw this->p primero, s0=entrada, s1=this, lw v1,0(s0) duplicado por rama, v0=-1 muerto); mi version sale con regs y orden de lui distintos (152 B vs 168)
+- nomatch: CsOptionTaskConst__Fv @ 0x0093B4A0 (optmod) - no intentada (presupuesto agotado en las demas)
+- nomatch: CsOptFadeInStart__Fv @ 0x0093B550 (optmod) - mismo tamano (168 B) con globals extern struct y sdata; difiere solo la planificacion: mwcc sube `lw $a0,P($gp)` al inicio en mi version y el original lo deja justo antes del jal
+- nomatch: __ct__12CTrn10KomonoFv @ 0x009F0B40 (trnmod) - 8 bytes de diferencia: bucle desenrollado a mano 8x (a[i+k],b[i+k]); el original coloca `addiu v1,v1,8` entre a[7] y b[7], el mio una instruccion antes (0x78/0x7C intercambiados)
+- nomatch: CtrlPre_Prep__11TBoss3LaserFv @ 0x009CEC40 (bs3mod) - no intentada: usa vsqi/vlqd VU (salva vf28-31) sin forma de emitirlos
+- nomatch: Put__11TBoss4EgureFv @ 0x009D1E80 (bs4mod) - no intentada: usa vsqi/vlqd VU (salva vf28-31)
+- nomatch: ControlWaitPath__6TBoss5Fv @ 0x009C6EE0 (bs5mod) - cuerpo reproducido pero salida a 168 B vs 172: el original tiene el segundo return (n>=0xC4) como `bnez; nop; b L80` con lq en el delay; mwcc me lo funde en un beqz
+- nomatch: __dt__6TBoss5Fv @ 0x009CC230 (bs5mod) - no intentada

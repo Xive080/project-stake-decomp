@@ -1,0 +1,13 @@
+# w2 grupo 92
+- main 001E4240 ENTRYOSKNAME__13EventCtrlTask: nomatch - mwcc no emite bnel con lui en el delay slot (loop-top salta a jal); obj usa bne+nop y lui antes del jal (14 bytes distintos, mismo tamano)
+- main 001E4440 ENTRYFANI__13EventCtrlTask: nomatch - igual (bnel/delay slot lui)
+- main 001E44C0 FREEFANI__13EventCtrlTask: nomatch - igual (bnel/delay slot lui)
+- main 001E4540 ENTRYFAMOT__13EventCtrlTask: nomatch - igual (bnel/delay slot lui)
+- main 001E45C0 FREEFAMOT__13EventCtrlTask: nomatch - igual (bnel/delay slot lui)
+- main 001FBA50 init__11MotMgrClass: match - main_f_001FBA50.cpp (-lang c++; for con i++, a++ evita el unroll)
+- main 002162F0 eALLOC__16ScrBlurCtrlClass: nomatch - orden de s1=a0 / s0=a1+0xC, args lui a1/addiu a2 del alloc invertidos y el join v0=s0 no se comparte (el salto no se retargetea +4)
+- main 0021A250 unload__11TexMgrClass: nomatch - el original compara a1 y copia s1=a1 en el delay slot; el mio compara s1 y mueve a1 antes del call; prologo con otro orden
+- main 00220550 newFcvDat__14TrnKomono2Task: nomatch - new CFcvTRS[n] da el mismo tamano pero con otro orden de scheduling (a0=v0, lui ctor, t0, s2, a1...)
+- optmod 0092BBE0 addScr__10CCsoptItem: match - optmod_f_0092BBE0.cpp (-lang c++)
+- optmod 00934AF0 pressDecideFocusNo__12CsOptionTask: nomatch - el original deja a0=1 en el delay slot del beqz y salta a jal+0 sin repetirlo; el mio lo repite (124 vs 120 B)
+- shpmod 009C6880 OrgShopSubSilver__12OriginalTask: nomatch - igual: addiu v1,25 en el delay slot sin retargetear el salto del else (124 vs 116 B)

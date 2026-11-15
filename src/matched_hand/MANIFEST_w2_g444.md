@@ -1,0 +1,3 @@
+# w2 g444
+- aomod 0x009F2EF0 SetKomTumiHaichiTbl2_ItemRand_B: nomatch. Estructura y tamano (772 B) clavados, hace falta `#pragma divbyzerocheck on` para el break 7 del %. Solo difiere la asignacion de registros s0-s6 (orig: s0=a6 s1=src s2=dst s3=i s4=tmp s5=a5 s6=tmp2; mio: s0=i s1=tmp s2=a6 s3=a5 s4=src s5=dst) y el orden sw fp / lw k; ~96 bytes distintos.
+- bs4mod 0x009CF330 DispMaskModel_shoukan: nomatch. Lo previo al bucle coincide casi todo; el bucle de mezcla de 186 floats esta desenrollado x8 por mwcc (contador v1 += 8, cola hasta 0xBA) y no consigo que el compilador lo desenrolle (mensaje 'induction used in loop'); a mano sale 784 B vs 772 B y A/B/dst caen en a1/a2 en vez de a0/a2/a1.

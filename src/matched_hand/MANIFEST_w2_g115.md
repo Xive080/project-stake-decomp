@@ -1,0 +1,13 @@
+# w2 g115
+- acmod 0x00A14E50 check__9TitleTaskFv: nomatch - falta el lui $at en el delay slot del beqz (tras lb del flag); mi codigo deja nop y emite el lui despues (+1 instr)
+- aomod 0x009EC0B0 st3bs01KnightBunkiCtrlPre__11Komono3TaskFv: nomatch - copia extra de move s1,a0 en la cabecera del bucle (el original solo la tiene en el slot del primer beq)
+- aomod 0x009ED700 checkMissionEnd_setTrnsl__11Komono3TaskFv: nomatch - original usa beql con lui v0 en el slot; mi codigo beq + nop y lui antes del jal (resto igual)
+- bs3mod 0x009CAD90 DispParts__14Boss3XWingTaskFP7_BODYPT: nomatch - original rellena el slot del ultimo bnez con lui $at (sin nop, 148 B); el mio deja nop (152 B)
+- bs3mod 0x009CB840 DispParts__15Boss3SubchrTaskFP7_BODYPT: nomatch - idem DispParts Boss3XWing (mismo codigo)
+- bs4mod 0x009C9840 ControlAlpha__6TBoss4Fv: nomatch - solo 2 instr: original swc1 $f2/$f1 (valor 0.0/1.0 en registro float), el mio sw $zero / sw $v1
+- bs5mod 0x009CD2B0 StartTurn__9TBoss5IceFv: nomatch - solo orden: original move a0,s0 antes del jal y addiu a1,-1 en el slot; el mio al reves (/25 y shorts correctos)
+- bs6mod 0x009CBD60 DispParts__14Boss6XWingTaskFP7_BODYPT: nomatch - idem DispParts Boss3XWing
+- gamemod 0x0092FC70 __dt__16LifeUpPikaanTaskFv: nomatch - dtor con frame 0x50, fp y codigo de limpieza EH (objeto local en sp+0x30); no reproducido
+- gamemod 0x0095D320 Delete__12EnZombieTaskFv: match (src/matched_hand/gamemod_f_0095D320.cpp, lang c)
+- gamemod 0x009818D0 CtrlPre__16TReflectingWaterFv: match (src/matched_hand/gamemod_f_009818D0.cpp, lang c; aritmetica con int t0/t2 para el orden del addu)
+- main 0x001D4420 dispPlInsert__11CreditClassFi: nomatch - solo orden: original lui; sll; addiu (tabla), el mio lui; addiu; sll

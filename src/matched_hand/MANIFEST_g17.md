@@ -1,0 +1,7 @@
+# Grupo 17 (byte-match a mano, mwcps2-2.4 -O4,p, comparado contra el .json con relocaciones enmascaradas)
+
+- match main 00219AD0 returnBufBlock__14TexBufMgrClassFP10TexSurface: orden de operandos `((t0<<2)+a0)+788` (el casi-acierto tenia `a0+(t0<<2)`, que daba `addu a0,v1`). Fichero main_f_00219AD0.cpp
+- match main 00226280 IraiList__Fii: las tres globales gp deben ser `volatile`; sin ello mwcc iza el `li v0,1` por encima del primer sw. Fichero main_f_00226280.cpp
+- nomatch main 00224500 ResetCount__8MojiUchiFv: el original es `sb zero,0x101c; li v1,1; jr; sw v1,0xc`; mwcc -O4,p siempre iza el li al principio (li,sb,jr,sw). Con -O2/-O1 el orden sale igual que el original pero sin delay slot. Probados orden de sentencias, struct, c++, volatile en puntero/campo, punteros intermedios, constante via variable, pragmas opt_*.
+- nomatch main 00219970 init__14TexBufMgrClassFii: el original hace llamada normal (frame + jal con sw en delay) y reparte `and` antes del primer sw (li v0; and v1; ext ra; and v0; sw v1; jal; sw v0). En -lang c emite tail call `j`; en c++ sale el frame pero con el primer sw justo tras su and y la mascara en v1. No cae.
+- nomatch main 00217B50 voiceRequest__13SoundMgrClassFii: solo difiere la asignacion de registros del prefijo (target: sll a1,v1,1 / lui v1 / addu v1,v1,a1 / lw a1 ; mio: sll a3 / lui v1 + addiu a1 / addu a1,a1,a3 / lw v1). Probadas ~15 formas (indice local, puntero a elemento, struct/clase c++, orden de las cargas, parametro unsigned short). Resultado estable, no cambia.

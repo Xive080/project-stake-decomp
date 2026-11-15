@@ -1,0 +1,5 @@
+# w2 g321 (gamemod) - ningun match
+- gamemod 0x00943B00 __ct__12CDistBodyEffFP9EnemyTaskii: nomatch - mismo tamano (420 B) y estructura; difiere solo la asignacion de registros (orig: this=s0,n=s1,e=s2,i=s3,s=s5,off=s6; mio: n=s0,this=s6) y el orden ori/sw de p4,p8 en la entrada.
+- gamemod 0x0096A7F0 Return_Acl__12EnZombieTaskFv: nomatch - casi igual (420 B); difiere el planificador: mwcc deja la constante del ultimo arg (addiu a3,5 / addiu t0,0x40) en el delay slot del jal en el orig, el mio la sube al principio; y orden de carga g/p30 (lw gp-0x7338 antes que lw 0x30) y D_9A1D20 via lui+addiu en vez de lui $at por campo.
+- gamemod 0x0096CEE0 CalcDifficulty__Fv: nomatch - mismo tamano (420 B) con switch + externs en array; difiere que el orig rellena los delay slots de los beq/beqz del switch con 'lui $at' de los casos 0 y 1 y el mio deja nop.
+- gamemod 0x00970710 SetRank__Fi: nomatch - 420 B vs 420 B cercano; difiere la asignacion de registros (orig t=s1,off=s2,i=s0; mio t=s2,off=s1) y el lui del delay slot de la seleccion de tabla D_502AFC/D_502B74.

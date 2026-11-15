@@ -1,0 +1,4 @@
+- nlDmaSendToVu1Mem 0x001A5240: match (lang c)
+- nlCalcSetLayerFog 0x001A65A0: nomatch - solo orden de scheduling del prologo (orig: mov.s f21,f20 y move s0 antes del jal con addiu a1 en delay slot; mio hace el addiu a1 primero)
+- nlSetLayerFog 0x001A6620: nomatch - mismo problema de scheduling del prologo (14 bytes distintos, resto igual)
+- nlProjectScreenCurrentMatrix 0x001AC450: match (lang c)

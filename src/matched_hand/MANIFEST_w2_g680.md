@@ -1,0 +1,2 @@
+# w2 g680
+- main 0x001F1110 eCHGLIGHT__13LightCtrlTaskFPUi (0x15AC): nomatch. Estructura reconstruida (switch args[1] 0..8 con jump table, 12 canales {on,s,e,d} desde +0x394 paso 0x10, macro N(n)=(n==1?1:n*50/60), ABS(x)=((x)<0?-1.0f*(x):(x)), frames=0 => ABS(e-s)); casi todo coincide salvo que mwcc emite un `sll $v0,$a3,2` duplicado muerto tras el bne/bnel de cada N(n) (obj 5904 B vs 5544 B objetivo); con forma `!=1?...:1` desaparece el duplicado pero cambia el layout (else primero, beq+nop). Tambien difiere el orden lui/sll/addiu de la tabla de saltos.

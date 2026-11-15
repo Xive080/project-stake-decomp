@@ -1,0 +1,13 @@
+# Manifest w2 g122
+- main 001DF100 putSubGirlIki__9FcvEffectFv: nomatch - 1 byte: 0x30 orig `addu $a0,$v1,$a1` (offset+base) vs mio `addu $a0,$a1,$v1`; probado varias formas de base+idx*0xD0
+- main 001E0DB0 init__13FcvEffectTaskFif: nomatch - switch con orden de compare correcto (casos 16/17,14,18,24,3F en ese orden de fuente) pero el original rellena el delay slot de cada beq con el `lui` del bloque (152 B, mio 168 B)
+- main 001E4920 ZMAT__13EventCtrlTaskFv: nomatch - no intentado a fondo por presupuesto (bucle con break 0 / nlPrintf / array global gp)
+- main 001E5B90 entryFaniData_00__16FaceAnimMgrClassFP11DATAENT_REQ: nomatch - 15 bytes: orden de `lw a1,0(v0)` y `lw a0,lo($at)` (hdl) invertido y `li v0,1` programado antes de `sll` en el original
+- main 001E5F90 entryFaMotData_00__16FaceAnimMgrClassFP11DATAENT_REQ: nomatch - mismo patron que entryFaniData_00, no probado por separado
+- main 001F3610 synch__13PauseMgrClassFv: match - c++ (clave: indice via `int i = sA;` local; 3 virtuales antes de notify)
+- main 001FD650 entryOskBank_STAT_00__15OneSkinMgrClassFP11DATAENT_REQ: nomatch - 6 bytes: orden `sll v1` entre `lui v0` y `addiu v0` en el original (mio lui, addiu, sll)
+- main 00218B00 waitEntryBankObjImm__13EntryDatClassFi: nomatch - 39 bytes: asignacion de registros (orig a0/v1 para los lh, a1 el sumando; mio v1/v0 y a0) y orden prologo; `asm { .word 0x0000000D }` da el break 0
+- main 0021C630 __dt__23KomonoTrnDishKowareTaskFv: nomatch - dtor con EH ($fp, __unexpected); mismo muro que otros dtor (cola b tras delete), no resuelto
+- main 0021F6F0 ctrl__13TrnKomonoTaskFv: match - c++ (asm { .word } para vsqi/vlqd)
+- optmod 0093ADE0 gconCalibration__12CsOptionTaskFv: nomatch - switch 2/1/0 igual en orden, pero el original carga el estado en $a0 tras `move s0,a0` y compara con $a1=2 (beql); mio usa a1/v1
+- optmod 0093AE80 gcon2Calibration__12CsOptionTaskFv: nomatch - mismo patron que gconCalibration, no probado por separado

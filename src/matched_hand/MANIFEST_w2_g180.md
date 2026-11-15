@@ -1,0 +1,5 @@
+# Manifest w2 g180 (groups_all.json[180])
+- nomatch gamemod 0x00977860 oskDispFunc__7NpcTaskFii: misma longitud (256 B) pero el if de 3 comparaciones (0x12/0x22/0x25) mio deja nop en los delay slots del beq (orig los rellena con el addiu siguiente), y el indice D_501430/D_501434 + o[(o[0x2c]*4+0xc)+0x28] se compila con otro orden/registros (orig: s0=this, s1=arg, calculo (x*4+0xc)*4 antes de sumar 0xa0).
+- nomatch main 0x001E0670 putBoss5HensinSibuki__9FcvEffectFv: asm .word de vsqi/vlqd OK y estructura/tamano (256 B) iguales, pero registros del bucle: orig this=s0,i=s1,o=s2; mio i=s0,o=s1,this=s2 (probadas variantes for/while/punteros/array p54[i]).
+- nomatch main 0x001E0B70 putBoss5XHensinSibuki__9FcvEffectFv: mismo codigo que putBoss5HensinSibuki; misma diferencia de asignacion de registros s0/s1/s2.
+- nomatch main 0x001E0F40 __ct__13FcvEffectTaskFi4ANPOf: casi (55 B distintos) con this volatile y ANPO por puntero; difiere la ultima llamada newExec: orig carga &D_0026B1C0 en v1 (lui+addiu) y hace lw 8(v1), y el swc1 0x44 usa a0; mio usa lui $at + lw directo y v1.

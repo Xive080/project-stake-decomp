@@ -1,0 +1,6 @@
+- match nlBlurSetMag 0x001B1100: ok
+- match nlObjPutTrnsl 0x001A89E0: ok
+- match nlLoadProjectMatrix 0x001ABD90: ok
+- match nlSetScaleFactor 0x001AC860: ok (extern float g[64] para evitar sdata)
+- match nlSetBackColor 0x001AF180: ok
+- match nlBlurSetCenter 0x001B1120: ok

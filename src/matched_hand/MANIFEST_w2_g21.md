@@ -1,0 +1,13 @@
+# w2 g21
+- gamemod 0094A1A0 __ct__9CBlurLineFv: match (c++)
+- main 001CEBF0 setTunagimeTbl__6CClothFPiiPiiPi: match
+- main 001E79A0 setFadeOut__7CFcvTRSFff: match
+- main 0021AB00 start__14VibrationClassFii: nomatch - target usa paddub a3,zero; movn a3,v1,a1; mwcc da movz/branch/sltu, nunca movn
+- aomod 009E2ED0 getPos__9CBoxPointFv: match
+- bs2mod 009D1C70 opmp_mat_boss2_morph__FP19tagNL_PF_GloblParamiPv: match
+- gamemod 00948FB0 ControlLifeMeter__10CLifeMeterFf: match (c++)
+- gamemod 00961B60 FuncCTrace_PathBiasSet__12EnZombieTaskFv: match (c++)
+- main 001E7940 setFadeOut__7CFcvTRSFf: match
+- main 001E79C0 setObjScale__7CFcvTRSFf: match
+- main 001E79E0 setObjScaleXYZ__7CFcvTRSFfff: match
+- main 00200000 getPos__6CChainFv: match

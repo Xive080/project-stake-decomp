@@ -1,0 +1,2 @@
+# MANIFEST w2 g666
+- nomatch main 0x00220820 __ct__14TrnKomono2TaskFP11ENEMY_TABLE (0xC64 B): ctor C++ con base virtual (vbptr en 0, SystemTask2 en 0x17C, vptr en 0x178), `this` derramado a 0xAC($sp) y recargado antes de cada acceso con -O4,p, bucle inline de ctor de CFcurve[4] con 2 nops, switch (cadena de beq) sobre ENEMY_TABLE+0x14 con 16 casos y new CFcurve[n] (Malloc + __construct_new_array). Borrador en C++ con clase virtual compila (452 B a -O0) pero no reproduce el spill de `this` ni el prologo (frame 0xB0 vs 0x20); no coincide.

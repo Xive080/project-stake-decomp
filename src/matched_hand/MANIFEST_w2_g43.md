@@ -1,0 +1,13 @@
+# w2 grupo 43
+- main 0x0021A400 getTexAdrs__11TexMgrClassFi: match (c)
+- trnmod 0x009E8D20 closeset__14TrnGeneralTaskFv: nomatch - con c++ (puntero a global via cast, ptr a sub-objeto) quedan 12 insn iguales; falta el `move $a2,$a0` y el prologo/epilogo del orig lo usa para addiu $a0,$a2,0x1d70
+- bs2mod 0x009C6470 UpdateMotionFrame__9Boss2TaskFv: match (c)
+- bs2mod 0x009C8900 ClearWeakHit__9Boss2TaskFv: match (c)
+- bs2mod 0x009CD4E0 CtrlPost__14TBoss2xTameEffFv: match (c)
+- bs2mod 0x009CE700 put__19CSwordFireParticlesFv: nomatch - solo difiere el orden: orig `move $s0,$a0` antes de `addiu $a2,$zero,3`; mio lo pone al reves
+- bs3mod 0x009C5B00 UpdateMotionFrame__9Boss3TaskFv: match (c)
+- bs3mod 0x009C7500 ClearWeakHit__9Boss3TaskFv: match (c)
+- bs3mod 0x009C7DF0 SetDamageMotion__9Boss3TaskFv: nomatch - orig usa beql/delay slots (if k==1 a1=9; k==0 a1=0x145; resto a1 sin tocar), mis if/switch generan bne/b distinto
+- bs3mod 0x009CA0A0 initBlur__9Boss3TaskFv: nomatch - solo difiere el reparto de registros: orig `addiu $a1,$v1,lo` en delay slot del b y p en $a1; mio mantiene p en $v1
+- bs4mod 0x009C7330 UpdateMotionFrame__6TBoss4Fv: match (c)
+- bs4mod 0x009CAE20 ClearWeakHit__6TBoss4Fv: match (c)

@@ -1,0 +1,3 @@
+# w2 g514
+- optmod 0x00936DB0 sightspeed__12CsOptionTaskFv: nomatch. Mismatch only in scheduling of call arguments: the original puts `this` (a0) first and the last arg (a1=6 in setNextMenu, t0=0x40 in the sound call) in the jal delay slot; mwcc here hoists the last arg above and puts a0 in the delay slot (117 bytes differ, same size 0x400). Structure (switch 0/1/2 with default: return, virtual calls at vtable +0x10/+0x18, extern arrays for the pad halfwords) matches.
+- aomod 0x009F0C80 agroomCtrl__11Komono3TaskFv: nomatch. Same call argument scheduling issue (setColli, checkCamPath, sound call t0 in the delay slot). Frame 0x40 reproduced with a local struct {point3; int[4]; int}; the rest not iterated.

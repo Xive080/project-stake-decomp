@@ -1,0 +1,5 @@
+# w2 grupo 193
+- main 0x001DC660 initEMageBallLoop__9FcvEffectFv: nomatch - casi (c++; bucle con `for(;id=i+0xE9A,i<cnt;i++)` y puntero base `extern float gA[][3]; q=gA[0]`); quedan: or s2,a0 / addiu a1,8 en orden inverso en el prologo, y la copia final de 3 floats (orig carga [0]->f2,[4]->f1,[8]->f0 y luego guarda; el mio reordena los registros)
+- gamemod 0x0093BC60 Ctrl__12EnVtxEffCtrlFv: nomatch - casi (c++, bucles con switch(1:Prtc,2:Fire), c++,i++); queda solo el orden de `lui v1/addiu s2` vs `or s1,zero` antes del `b` (el original deja addiu s2 en el delay slot del b; el mio deja or s1)
+- gamemod 0x0097AEB0 pauseExitExit__13PauseMenuTaskFP13PauseMenuTask: nomatch - casi (c++, switch con casos 0..8 iguales, gSel como extern array); quedan: orden de ori a1/addiu a3/addiu t0 en la llamada de 5 args, orden `or s0`/`addiu s1` del bucle y sll/addiu en la tabla de saltos
+- gamemod 0x00981D40 opmp_strip_init__16TReflectingWaterFP19tagNL_PF_StripParam: nomatch - usa cvt.w.s inline (3 conversiones float->int); mwcc emite jal a helper en C, solo alcanzable con asm .word y ensamblar toda la funcion

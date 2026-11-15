@@ -1,0 +1,13 @@
+# w2 g46
+- main 0x001E3AA0 CHGADXPT__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.chgAdxStgPartition(this->p[1]); this->p += 2
+- main 0x001E3DC0 ENTRYBANK__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryBankObj(this->p[1]); this->p += 2
+- main 0x001E3E00 FREEBANK__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.freeBankObj(this->p[1]); this->p += 2
+- main 0x001E3E40 ENTRYTEX__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryBankTex(this->p[1]); this->p += 2
+- main 0x001E3E80 FREETEX__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.freeBankTex(this->p[1]); this->p += 2
+- main 0x001E3EC0 ENTRYSPR__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryBankSpr(this->p[1]); this->p += 2
+- main 0x001E3F00 FREESPR__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.freeBankSpr(this->p[1]); this->p += 2
+- main 0x001E40C0 ENTRYMOT__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryBankMot(this->p[1]); this->p += 2
+- main 0x001E4100 FREEMOT__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.freeBankMot(this->p[1]); this->p += 2
+- main 0x001E4140 ENTRYENVTX__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryEnVtx(this->p[1]); this->p += 2
+- main 0x001E4180 FREEENVTX__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.freeEnVtx(this->p[1]); this->p += 2
+- main 0x001E41C0 ENTRYOSK__13EventCtrlTaskFv: match (c++); thunk-like: D_5161E0.entryOneSkin(this->p[1]); this->p += 2

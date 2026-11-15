@@ -1,0 +1,6 @@
+# Grupo 7 (gamemod) - resultados a mano
+- gamemod 009449B0 CtrlPre__15TSmokeParticlesFv: match (src/matched_hand/gamemod_f_009449B0.cpp). Clave: precalcular `off = idx*208` en variable y sumar `off + base` (operando indice primero).
+- gamemod 00956F00 PreDisp__9ArmorTaskFv: match (src/matched_hand/gamemod_f_00956F00.cpp). Misma clave: `off = ((i<<4)-i)<<4` aparte, `off + base + 340`; llamada con (a0, idx, base) para fijar registros a1/a2.
+- gamemod 00956FC0 NotDisp__9ArmorTaskFv: nomatch. Mejor intento 11 palabras distintas. Puntero q=p+160 calculado antes del test y llamada (a0, idx*24, t3, q) clavan el inicio; difiere el scheduling del tramo final: el original emite lui/addiu de la tabla 9AE640 antes de idx*3 y el lw de la tabla antes del lh 0xC8(a3); mwcc los ordena al reves.
+- gamemod 0092D7A0 Weak_Set_WeakBuff__FP9EnemyTaskP8WeakTask: nomatch. Orden de memoria igual; difiere el regalloc/scheduling: el original materializa &9C0400 (a2) antes de las mascaras y carga el flag en t2; mwcc lo carga en a2 y materializa las tablas despues, ademas de addu v1 antes del sw a0.
+- gamemod 009381D0 DemoPauseOn__9EnEtcTaskFv: nomatch. Unica diferencia: el original coloca `sq ra` entre `lui v0` y `addiu a0,v0`; mwcc emite lui, addiu, sq. Probadas ~20 variantes de tipos/firmas/metodo C++ sin cambio.

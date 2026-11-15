@@ -1,0 +1,3 @@
+# w2 grupo 593
+- nomatch bs5mod 0x009C5A70 ControlByMotionX__6TBoss5Fv: estructura casi igual (switch con casos en orden 1D3,1D6,1D4,1DC,1DA,1D8,1DD; cuerpos y constantes verificados). Diferencia restante: mwcc deja un `lui $v1` muerto al inicio de cada cuerpo de case (el original lo elimina al copiarlo al delay slot del beq), y de ahi un desplazamiento de 4 bytes por case (1668 B vs 1616 B). No hay variante de fuente que lo evite.
+- nomatch main 0x0020C310 prtsDispFunc__10PeopleTask: no intentada a fondo; contiene secuencias VU inline (vsqi/vlqd push/pop de vf28-31) no expresables en C, gp-relative globals, switch de 7 casos y varias llamadas desconocidas.

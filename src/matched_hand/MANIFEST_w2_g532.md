@@ -1,0 +1,3 @@
+# Manifest w2 grupo 532
+- nomatch gamemod 0x00960BE0 Return__12EnZombieTask: maquina de estados (switch 2/1/0 con fallthrough y salto a case 2 desde case 1), sin match; primer intento con campos por macro de offsets da prologo -0xA0 vs -0x70 (mwcc mantiene todo en $s3 y no crea punteros hoisted &this->campo); haria falta struct real con campos exactos (0xC, 0x30, 0x1D84, 0x1DD0.., 0x1DF4) y ternario para flag (movz $a3).
+- nomatch gamemod 0x00969290 Wait_Asl__12EnZombieTask: no intentado a fondo; contiene sq/lq de registros VU0 ($vf28-31 via vsqi/vlqd) alrededor de llamadas a func_1B0834/1B0808 (matriz push/pop), un div por 3 con mfhi (switch sobre rand()%3) y 3 llamadas func_1AFC00; demasiado largo para el presupuesto.

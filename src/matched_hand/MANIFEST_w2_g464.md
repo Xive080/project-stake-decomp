@@ -1,0 +1,3 @@
+# Grupo 464 (w2)
+- acmod 0x00A12FD0 putTime__14RankSampleTaskFiiff: nomatch. Con -lang c++ (tabla u16 D_502A0E[a][b], 4 structs de 0x50 B, "%02d" en sdata, int v) llega a 828 B igual de tamano pero difieren: prologo (s0=0 en delay de bne), delay slot de `bnez` (orig `andi v0,a1,0xffff`, mio `addiu v1,100`) y `move a2,s1` (orig en cada rama antes del join, mio en delay del jal).
+- bs3mod 0x009CA980 CtrlPost__14Boss3XWingTask: nomatch. Orden de switch (0x165,0x163,0x15E,0x15A/159,0x160), cvt.w.s por asm y vsqi/vlqd por .word reproducidos, pero mwcc no rellena los delay slots de la cadena de beq (orig mete el li siguiente), 892 B vs 828 B y reparto de registros s0-s3 distinto (bucle de TBS3XWingLight).

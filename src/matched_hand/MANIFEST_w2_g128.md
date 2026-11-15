@@ -1,0 +1,13 @@
+# Manifest w2 g128
+- main 0x0020AEB0 checkVampDamageMotEnd__10PeopleTaskFv: nomatch - solo difiere el orden lh/add.s (0x5C/0x60: orig lh antes de add.s); resto igual con tabla en direccion constante 0x1FB73E4
+- main 0x0020D100 FirstCtrl__10ErsPplTaskFv: nomatch - mtc1 $zero,$f0 se planifica antes de los sq del prologo (orig: tras el lw de 0x1D7C)
+- main 0x0020F4C0 dispSight__10PlayerTaskFv: match (-lang c++) -> main_f_0020F4C0.cpp
+- main 0x0021A140 _init__11TexMgrClassFv: nomatch - mwcc hoistea las 9 constantes de la cadena de comparaciones a registros; orig las carga inline con $v1
+- main 0x00226CC0 putTask__16ClearRankingTaskFv: nomatch - orig llena el delay slot del bne con lui $at; mi version deja nop (+4 B)
+- main 0x00227440 __dt__22ClearRankingCameraTaskFv: nomatch - delay slots de beqz $a1 / beqz $a0 (orig: addiu $a0,0x354 y lui en el slot; mio nop, +4 B)
+- optmod 0x0092B810 __ct__10CCsoptItemFsfffi: nomatch - solo se invierte sw e0 (0xE0) con addiu $v0,-1 (0x34/0x38)
+- optmod 0x0093B670 __dt__18CsOptionCameraTaskFv: nomatch - misma forma que __dt__22ClearRankingCameraTask (delay slots)
+- shpmod 0x009CBD70 mode_select_colli__12OriginalTaskFP17ORG_SEL_COLLI_TBL: nomatch - asignacion de registros s0-s3 distinta y lw 0x1D00 muerto que mwcc elimina
+- trnmod 0x009F0A00 trn_08__12TrainingTaskFv: nomatch - orig llena el delay slot del bgtz con addiu $v0,1 (mio nop, +4 B)
+- acmod 0x00A103F0 __ct__12DemoCtrlTaskFv: nomatch - ctor con base virtual y this spilleado en 0x2C($sp); no replicado
+- acmod 0x00A14250 RankingTaskConst_AC__Fv: nomatch - orig hace move $a0,$v0 en delay slot del beqz; mio lo deja tras el salto (+8 B)

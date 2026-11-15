@@ -1,0 +1,13 @@
+# w2 grupo 54
+- match main 0x00223C30 GetMojiCodeNo2__8MojiUchiFPCc (lang c)
+- match main 0x002279B0 GetMojiCodeNo2__11TrnMojiUchiFPCc (lang c)
+- nomatch optmod 0x0092C4A0 add__19CCompositeCsoptItemFP10CCsoptItem: bucle rotado; mwcc deja un addiu a2 extra en 0x30 donde el original tiene nop tras el bucle, y bnel apunta +1 instr
+- match optmod 0x009344D0 use__5CMenuFf (c++, vtable idx 15 y 1)
+- match optmod 0x00934520 use2__5CMenuFf (c++)
+- nomatch shpmod 0x009D0300 EquipBook_Init__Fv: mwcc mete el li v1,1 en el delay slot del beqz; el original lo pone tras lui $at (nop en el delay)
+- nomatch trnmod 0x009EF860 moji2obj__18Trn08KomonoMgrTaskFc: asignacion de registros/orden; el original calcula lui 0x6C en delay del primer bnez y la constante duplicada en dos rutas
+- nomatch aomod 0x009ED510 setColli__11Komono3TaskF11tagNLpoint3: el addiu a1,s0,0x5C va antes del ultimo swc1 (delay slot de jal) en mi version; en el original va en el delay y el swc1 antes
+- match bs2mod 0x009C7770 DispLife__9Boss2TaskFv (c++, ternario para forzar movz)
+- match bs2mod 0x009C9EB0 SeqCmdCall__9Boss2TaskFs (c++, tabla gp: extern int tbl[2])
+- match bs2mod 0x009D42F0 CtrlPost__18TFlyingPillarBlockFv (c++)
+- match bs3mod 0x009C7440 prtsDispFunc__9Boss3TaskFP7_BODYPT (c++, switch con return en cada case)

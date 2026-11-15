@@ -1,0 +1,4 @@
+# wow2 grupo 16
+- nlObjPutBeginEntry @ 0x001A86B0 (main): nomatch - 14 bytes distintos, solo planificacion: orig hace move a0,0 entre lui y addiu a1 y coloca addiu a0,a0,8 entre sw 0x83c y sw 0x838; mwcc lo pone antes de sw 0x83c. Probados for/do-while/indices/puntero/orden de decls, sin cambio.
+- nlInitMatrix @ 0x001A4660 (main): nomatch - 28 bytes distintos; con extern V4 D_304B20/30/40/50[] y extern unsigned short D_304B2C[] el cuerpo y la copia lwc1/swc1 igualan; falla la planificacion: orig pone move s0,a1 antes del primer lui y usa addiu a2,2 como delay slot del 1er jal (y addiu a1,4 en el 3o); mwcc deja move a1,0 en el delay y move a2,s0.
+- nlDecMatrixPtr @ 0x001A4DA0 (main): nomatch - 23 bytes distintos; semantica correcta (n<=0?1, a=D20[0], r, t=n-(a-v), D28-=t<<6, D2E-=(t<<2)&0xFFFF) pero reparto de registros: orig a=$a1, t=$v1; mwcc pone a=$v1, t=$a1/$a2. Orden de declaracion, register y tipos no lo cambian.

@@ -1,0 +1,3 @@
+# w2 grupo 580
+- bs3mod 0x009CCF10 CtrlPre__10TBoss3BombFv (1472 B): nomatch. Borrador C estructuralmente cercano (switch 0x206 con tabla, ctrl de flags, 2o switch de 9 casos). Difiere en: bools de flags (orig addiu v1,1/andi v0/movz v1 con andi siguiente en delay slot de beqz; mio usa v0/v1 invertidos y nop), delay slots de bc1f/jal sin rellenar (orig mete lui/addiu t0 en el delay), orden de carga de punteros del jump table (sll/addiu), y constante 0.96f (usar 0x3F75C290).
+- aomod 0x00A05A60 orgDogKusari__11Komono2TaskFv (1476 B): nomatch. No intentado a fondo: ~370 instrucciones con inlines de vectores (beql, func_203170, new_KomonoKusariHahenTask), bucles anidados y bloque VU vsqi/vlqd; fuera de presupuesto.

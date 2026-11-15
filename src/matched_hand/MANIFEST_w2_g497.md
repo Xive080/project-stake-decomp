@@ -1,0 +1,3 @@
+# w2 g497
+- gamemod 0x0095D6A0 AttachOff__12EnZombieTask: nomatch - bucle 1..17 con dos copias del cuerpo (a==0 / a!=0) y VU0 vsqi/vlqd via asm .word; el original usa frame 0xE0 (dos locales de 0x20 en sp+0xA0 y sp+0xC0), condiciones booleanas con movz y strength-reduction (s2/s5/s3); mi version difiere en frame (0x90), condiciones (andi/bnez sin movz) y reduccion de indices.
+- aomod 0x00A052F0 st4EnsyutuDankon__11Komono2Task: nomatch - mejor intento 53 bytes distintos de 952; prologo y estructura OK. Diferencias: el rango (A<=f && f<B) valor-booleano original es bc1fl/c.lt/bc1t + 'b' encadenados (ninguna variante de ternario/&&/inline reproduce la polaridad), orden de t0=0x40 y ori/addiu en las llamadas a f217 y newDish, y constante 0.45f (0x3EE66667).

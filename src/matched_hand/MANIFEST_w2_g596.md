@@ -1,0 +1,3 @@
+# w2 g596
+- aomod 0x009ECA80 st1NuigurumiCtrl__11Komono3TaskFv (0x6A4 B): nomatch. Estructura reconstruida (flags bool unsigned char b/a/x, 2 asm-VU0, 3 bloques i1CC), pero el prologo difiere: con asm{} en la funcion mwcc no usa 'lui $at' con direccion literal (usa lui+ori) y con extern arrays rellena el delay slot del bnez (i1CC) con el lui $at, mientras el original deja nop; ademas $v0/$v1 y s0/s1 asignados distinto. Ultima diferencia: 0x30 orig nop / mio lui $at (todo el resto desplazado 4 B).
+- aomod 0x009E7D00 __ct__17KomonoTumiageTaskFP11ENEMY_TABLEiiiii (0x6A8 B): nomatch. Solo leido el asm (ctor grande con switch de ids, bucles anidados CBoxPoint, VU0 asm); no se llego a un borrador que compile por presupuesto de tiempo agotado en la primera funcion.

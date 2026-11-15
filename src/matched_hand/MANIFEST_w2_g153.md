@@ -1,0 +1,13 @@
+# w2 g153
+- match acmod 00A0F950 Adver_Loop__Fv (acmod_f_00A0F950.cpp, lang c): clave `if (++tmr > 300)` en vez de `>= 301` (da slti $at); flag en array grande para lui $at directo
+- match aomod 009FA310 st2Moon01__11Komono2TaskFv (aomod_f_009FA310.cpp, c++, asm .word vsqi/vlqd): clave `int t2 = *(int*)(t0+4)*208; *(short*)(t2+t0+0xD0)` en una sola expresion
+- nomatch main 0020DD70 contGameInit__10PlayerTaskFv - orig: lui/addiu $v0 de D_00274BA8 y lw 8($v0) antes de lw 0x1CB4($s0); startInit con move a0 antes del jal y li a1 en el delay; el mio usa lui $at directo y orden contrario (mismo patron changeExec que g76/g30)
+- nomatch main 00215AD0 __ct__12MviTransTaskFiP10TexSurfaceP7_MVI_HD - ctor con base virtual, this spilleado en 0x4C($sp) (frame 0x50); no reproducido
+- nomatch optmod 009346D0 setFocusPanel__12CsOptionTaskFP5CMenu - casi: llamada virtual (slot 0x34, vptr en 0x98) ok; difiere el orden mtc1 $f13/lui/mtc1 $f12 en la llamada (1,0,0) y el nop antes de mov.s $f14,$f13; reg $a1 vs $a0 en el reload de b
+- nomatch shpmod 009CC2A0 exit2MainMenu__12OriginalTaskFv - switch/ifs casi; orig deja a3,t0 tras sq ra y hoistea lui $v0 en delay del beq; el mio hoistea a3/t0 antes de sq
+- nomatch trnmod 009EEDD0 trn_06_init__12TrainingTaskFv - casi (cuerpo y constantes ok, 0.39999998f); difiere lui $at hoisted y que el orig no re-emite li $v1,1 en la rama else (4 instr de scheduling)
+- nomatch acmod 00A10BF0 __ct__14RankSampleTaskFv - ctor con base virtual, this spilleado en 0x2C($sp); no reproducido
+- nomatch acmod 00A14CC0 Title_Loop__Fv - estructura ok; orig mete `addiu $a0,1` en el delay del bnez y nop en el del jal; el mio al reves (30 B de scheduling) en la cadena b0(0)||b0(1)||b1(0)||b1(1)
+- nomatch acmod 00A18230 ctrl__14TutHitmarkTaskFv - con asm .word vsqi/vlqd casi (12 B): orig usa $a0 para i*4 (sll $a0,$v1,2) y mio sobreescribe $v1 tras cvt
+- nomatch acmod 00A1A610 ctrl_pos__16TutControlerTaskFv - 4 B: orig `swc1 $f1,0x48($a0)` para clamp a 1.0/0.0; mio `sw $v1`/`sw $zero` (mwcc propaga la constante)
+- nomatch bs4mod 009CD330 MotSupSet2__6TBoss4Fiii - base con null-check (herencia Pad,Base) ok; difiere el delay del bne final (orig move $a0,$s2 en delay) y orden de a2/lui de la llamada

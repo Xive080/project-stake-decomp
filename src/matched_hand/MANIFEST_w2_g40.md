@@ -1,0 +1,13 @@
+# w2 grupo 40
+- main 00200110 killLink__6CChainFv: match (c++)
+- main 0020DCC0 init__10PlayerTaskFv: match (c++, llamada por ptmf)
+- main 00216210 eCHGSTR__16ScrBlurCtrlClassFPUi: match (c++)
+- main 00216250 eSETCEN__16ScrBlurCtrlClassFPUi: match (c++)
+- main 00219AF0 getFreeBlock__14TexBufMgrClassFv: match (c++)
+- main 00219B30 getAllocBlock__14TexBufMgrClassFv: match (c++)
+- optmod 0092C020 setColli__11CCsoptPanelFff: nomatch - orden de los div.s/swc1 (mwcc intercala; el orig difiere en los dos ultimos div antes de los stores)
+- optmod 00934400 setInst__5CMenuFii: nomatch - solo cambia asignacion de registros ($at vs $v1/$a2 en slt) y delay slot de bltz
+- orgmod 00A12270 setDispScoreJoinIn__Fi: nomatch - mwcc no rellena el delay slot de beq/bne (orig pone lui/addiu ahi, nosotros nop)
+- trnmod 009ED690 FallDown__11TrainingBatFv: match (c++, llamada a metodo de subobjeto)
+- trnmod 009F1580 closeColli__12CTrn10KomonoFv: match (c++)
+- bs2mod 009CD3F0 CtrlPre__14TBoss2xTameEffFv: match (c++)

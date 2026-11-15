@@ -1,0 +1,3 @@
+# Grupo 449 (w2)
+- nomatch gamemod 0x009392A0 Ctrl_Pre__8WeakTaskFv (780 B): con -lang c++ y helper inline Fl(v,m)=(v&m)?1:0 sale el patron movz, pero mwcc invierte el primer if (bnez en vez de beqz+b a bloque a==0 colocado antes que el a!=0) y reordena/reparte registros (a1/a3 vs v1/t0); obj 792 B vs 780 B. Probablemente funciones inline miembro de la clase Sys duplicadas (liberar slot + jal func_1A2630).
+- nomatch gamemod 0x00950B10 ZomCheckHitParts__FP9EnemyTask (780 B): borrador C con bucles anidados; mwcc hoistea constantes (lui 0xBFFFFFFF, -9) al prologo y asigna s-registros distinto (s1=e en vez de s2); el original usa patron movz de bool inline y ~bit en s1. obj 716 B vs 780 B, sin converger.

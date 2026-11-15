@@ -1,0 +1,5 @@
+# w2 g337
+- aomod 0x009EFBC0 urokoCtrlA__11Komono3TaskFv: nomatch - estructura casi igual (switch 0/1 sobre +0x598, vsqi/vlqd como .word) pero difiere el scheduling: addiu a1,s0,0x2C va en el delay slot de setColli en el original; el lui D_500F20 va en el delay del beq; tamano obj 468 B vs 456 B
+- bs3mod 0x009CFA40 MallocBeamLocus__16TBoss3LaserLocusFv: nomatch - no intentado a fondo (bucle de recorrido de bloques con inlines anidados); sin C verificado
+- bs4mod 0x009CE120 ControlGareki__6TBoss4Fv: nomatch - logica correcta (switch 0..3 sobre char +0x213C, stride 0x1C) pero mwcc hoistea las constantes float (0x420C0000, 0x3C888889, 0x3F666666, 0x41F00000) fuera del bucle; el original las carga dentro; obj 404 B vs 452 B
+- gamemod 0x0092C0A0 Parts_MoveBox_Check__13ColliCtrlTaskFP7_BODYPTUi: nomatch - mejor intento 460 B vs 456 B; difiere el orden de operandos de addu en gsel (original addu v0,v0,a2 = idx*240 + arr; mio arr + idx*240) y el reparto de registros en el bloque final (gcnt en a3, punteros D_9BC804/808/80C)

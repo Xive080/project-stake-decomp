@@ -1,0 +1,13 @@
+# w2 g7
+- match acmod 00A14BD0 @36@64@__dt__14RankSampleTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match acmod 00A14BE0 @852@64@__dt__14RankCameraTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match acmod 00A14BF0 @28@64@__dt__17RankSampleTask_ACFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match acmod 00A16500 @852@64@__dt__15TitleCameraTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match acmod 00A16510 @852@64@__dt__14LogoCameraTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match acmod 00A17E40 @852@64@__dt__16Title2CameraTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009E7720 setPos__22KomonoTumiageColliTaskFfff 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009F6C70 @40@64@__dt__15ItemGetDispTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009F6C80 @524@64@__dt__8ItemTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009F6C90 @5232@64@__dt__15KomonoRigidTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009F6CA0 @336@64@__dt__22KomonoTumiageColliTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)
+- match aomod 009F6CB0 @14644@64@__dt__17KomonoTumiageTaskFv 0x  (c++; thunk de dtor con base virtual: C:P1,virtual V)

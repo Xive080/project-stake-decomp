@@ -1,0 +1,13 @@
+# w2 grupo 30
+- main 0020EB00 waitInit__10PlayerTask: nomatch - global D_00274C38 sale como lui $at directo; el original usa lui/addiu $v0 antes de sq $ra y lw 8($v0)
+- main 002141D0 entryBankObj_STAT_04__12PolyMgrClass: nomatch - no probado a fondo; globales con lui $at + sh/sw, mi salida usa $gp
+- main 002151D0 loop0__16PostRendMgrClass: match
+- main 00216290 eSETMAG__16ScrBlurCtrlClass: match
+- main 002162C0 eSETROT__16ScrBlurCtrlClass: match
+- main 002171C0 init1st15__13SoundMgrClass: match
+- main 00219970 init__14TexBufMgrClass: nomatch - orden de addiu -0x100/and/ext ra (mask en $v0 vs $v1)
+- main 0021A1F0 init__11TexMgrClass: match
+- main 0021A220 init2__11TexMgrClass: match (mismo cuerpo)
+- optmod 0093B2E0 CopySysCfgBak: nomatch - solo difiere orden de addiu $a1 y sq $ra (2 instr)
+- trnmod 009EBD70 trn_10_init_sub__12TrainingTask: match (-lang c++)
+- acmod 00A10390 Demo_Init: match (-lang c++)

@@ -1,0 +1,13 @@
+# w2 g26
+- gamemod 0094B620 opmp_opmpmodel_material_init: match (c++, virtual call slot 0)
+- gamemod 0094B660 opmp_opmpmodel_material_update: match (c++, virtual slot 1)
+- gamemod 0094B6A0 opmp_opmpmodel_strip_init: match (c++, virtual slot 2)
+- gamemod 0094B6E0 opmp_opmpmodel_strip_update: match (c++, virtual slot 3)
+- gamemod 0097F030 opmp_water_surface_model_material_init: match (c++, vptr at +0x38 via 0x38-byte base)
+- gamemod 0097F060 opmp_water_surface_model_material_update: match (c++)
+- gamemod 0097F090 opmp_water_surface_model_strip_init: match (c++)
+- gamemod 0097F0C0 opmp_water_surface_model_strip_update: match (c++)
+- main 001A4050 skipExec__11SystemTask2Fv: nomatch - mejor intento `x = *(int*)((char*)g+8); RetryReturn();` (g extern int[]) da 6 bytes distintos: orig = lui v0; sq ra; addiu v0; lw 8(v0); mio = lui; addiu; sq ra (orden de addiu/sq ra)
+- main 001E6C10 __ct__7CFcurveFv: match (c++, init() + return this)
+- main 00200020 initPos__6CChainFfff: match (c++)
+- main 002169F0 startFname__14SofdecMgrClassFP7_MVI_HDPc: match verificado con hand_check (c++), PERO el fichero main_f_002169F0.cpp fue sobrescrito por otro agente (contiene un ctor W ajeno). Codigo correcto: struct V{void*p[6];void(*f)(Sub*,char*);}; struct Sub{V*vt;}; struct MVI{Sub*s;}; void SofdecMgrClass::startFname(MVI*h,char*n){h->s->vt->f(h->s,n);}

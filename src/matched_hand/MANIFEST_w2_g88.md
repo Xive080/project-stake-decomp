@@ -1,0 +1,13 @@
+# Manifest w2 g88
+- main 0x001E4A30 SWITCH_MENM__13EventCtrlTaskFv: nomatch - c; solo difieren 0x04/0x08 (orig: move t0,zero antes de li t1,-1; mwcc los emite al reves). Resto idéntico (i++ incondicional en bucle, sel==i).
+- main 0x001E5020 __dt__13EventCtrlTaskFv: nomatch - dtor con base virtual; falta rellenar delay slot de 2º beqz a0 (orig: lui en slot, mwcc deja nop; +4 B).
+- main 0x001F8640 __dt__10McLoadTaskFv: nomatch - mismo patron que EventCtrlTask dtor (nop en slot de beqz a0).
+- main 0x001F86C0 __dt__10McSaveTaskFv: nomatch - mismo patron (nop en slot de beqz a0).
+- main 0x001F87F0 __dt__14McchkYesNoTaskFv: nomatch - mismo patron (nop en slot de beqz a0).
+- main 0x001F8870 __dt__15McchkSelectTaskFv: nomatch - mismo patron de dtor con base virtual (nop en slot de beqz a0), no probado aparte.
+- main 0x001F88F0 __dt__9McchkTaskFv: nomatch - mismo patron de dtor con base virtual (nop en slot de beqz a0), no probado aparte.
+- main 0x001FBEF0 entryExec__11MotMgrClassFP11DATAENT_REQ: match (lang c++) - if/goto en cadena 3,2,1 con default primero.
+- main 0x001FD5D0 entryOskName__15OneSkinMgrClassFP11DATAENT_REQ: match (lang c++) - misma estructura.
+- main 0x002035A0 __dt__11SkyDispTaskFv: nomatch - mismo patron de dtor con base virtual (nop en slot de beqz a0).
+- main 0x002087D0 ShapeAnimSurvive__10PeopleTaskFv: nomatch - 16 B; orig: move a0,s0 antes de lh y addiu a2 en delay slot; mwcc pone addiu a2 antes y move a0 en slot (llamadas 2 y 3).
+- main 0x0020D1B0 Disp__10ErsPplTaskFv: nomatch - mwcc if-convierte a1=p?p+0x30:p con movz; orig usa beqz+move+addiu (conversion a base virtual); +/-4 B.

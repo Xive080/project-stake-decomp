@@ -1,0 +1,13 @@
+# w2 g73
+- main 0x001E1B50 __dt__13FcvEffectTask: nomatch - el sw del vptr (0x30) cae en el delay slot del jal a __dt__9FcvEffect en vez de addiu a1,-1; ademas falta el lui de la 2a direccion en el delay del beqz
+- main 0x001E31C0 BGMPLAY__13EventCtrlTask: nomatch - con -lang c++ (metodo sobre global) solo difiere el orden a2/a3/t0 antes del lw a1 y el delay slot del jal (14 bytes)
+- main 0x001E3220 VOICEPLAY__13EventCtrlTask: nomatch - mismo patron que BGMPLAY (no probado por separado)
+- main 0x001E3F40 ENTRYLANGSPR__13EventCtrlTask: nomatch - c++ casi igual; solo andi a1 y addiu a0 intercambiados (andi debe ir antes del addiu a0 en el delay del jal)
+- main 0x001E3FA0 FREELANGSPR__13EventCtrlTask: nomatch - mismo patron que ENTRYLANGSPR
+- main 0x001E4000 ENTRYLANGBANK__13EventCtrlTask: nomatch - mismo patron que ENTRYLANGSPR
+- main 0x001E4060 FREELANGBANK__13EventCtrlTask: nomatch - mismo patron que ENTRYLANGSPR
+- main 0x001EDA30 start__11GunMgrClass: nomatch - solo difiere el orden de addiu v1,1 y sb zero,0x10 (li queda una instruccion antes)
+- main 0x001FB9E0 __dt__15MotionPartsTask: match - src/matched_hand/main_f_001FB9E0.cpp (lang c)
+- main 0x00206980 PostDispParasite__10PeopleTask: nomatch - c++ casi: falta lui $at hoisted en el delay del primer bne (mio deja nop, 100B vs 96B)
+- main 0x0020FA30 getInput__10PlayerTask: nomatch - asignacion de registros distinta en el calculo idx*100 (orig usa a3 para idx, a1 para la base)
+- main 0x00217820 clearOnGame__13SoundMgrClass: nomatch - solo intercambiados move $s1,$a0 y addiu $s0,$zero,1 (8 bytes)

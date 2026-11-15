@@ -1,0 +1,5 @@
+# Manifest w2 g411 (4 funciones, ninguna cae)
+- main 0x001F9D60 put__12BodyMgrClassFP10MotObjTaskP9MvObjTaskP6MOPRTS: nomatch. Estructura (switch beq 4..1/0, bucle rotado, vsqi/vlqd como asm .word) casi igual, pero cualquier asm{} en la funcion desactiva el 'lui $at + addu + lw lo($at)' de ((T**)0x1F29730)[idx]: sale lui/ori + addu y corre todo 8 bytes; sin los asm el acceso sale bien.
+- aomod 0x009F2110 loop__21KomonoKusariHahenTask: nomatch. Ultima diferencia: orden de prologo (orig: move s2,a0 / move s0,0 / addiu s1,s2,0x40; mio s0=0 antes), primer '& 0xFFFF' del orig usa 'ori $a0,0xFFFF; and' (el mio andi) y falta un nop tras el ultimo swc1 del bloque update; slti $at vs slti $v1 en los dos if finales.
+- aomod 0x009F6E30 __dt__11Komono2TaskFv: nomatch. Dtor C++ con base virtual, 8 delete inline de miembros (a0=p-0x10 o p) con stubs de terminate de EH (jal func_1C7140 a fp+0x40..0x140); no reproducido, mwcc no emite el delete en mis intentos.
+- bs2mod 0x009CB9B0 __ct__13CBoss2WarpEffFP9EnemyTaskii: nomatch. Funcion grande (switch con movz, new+ctor, floats) no abordada por presupuesto.

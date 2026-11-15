@@ -1,0 +1,3 @@
+# w2 g566
+- nomatch hntmod 0x009C66A0 PutBackSelect__12HuntFileTaskFv (0x548): bucle 5 iter con asm VU0 (.word 0x4bede37d...) resuelto; prologo y frame (0x1A0) coinciden, pero `this` cae en $s5 y el puntero de nota en $s4 (original: this=$s4, nota=$s5) y el scheduling del bloque i!=sel difiere (cargas de 0x3A10..0x3A28 hoisted en el original); ~1000 bytes distintos, tamano 1380 vs 1352.
+- nomatch bs6mod 0x009C4880 __ct__9Boss6TaskFP11ENEMY_TABLE (0x54C): no intentado a fondo; ctor con `this` derramado en 0x3C($sp) y recargado antes de cada acceso (codigo tipo -O0 con ctors base inlined), sin match razonable en el presupuesto.

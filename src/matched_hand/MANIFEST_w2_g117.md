@@ -1,0 +1,13 @@
+# MANIFEST w2 g117 (groups_all.json[117])
+- bs3mod 0x009CFC70 CtrlPut__16TBoss3LaserLocusFv: match (c++, vsqi/vlqd como .word)
+- bs4mod 0x009C7290 EntryCollision__6TBoss4Fv: nomatch - falta la cadena de comparaciones: el original usa beql encadenados (0x1D,0x1C,0x19) y yo genero bne; con if/switch quedan ~10 palabras distintas
+- bs5mod 0x009C6670 ControlAlpha__6TBoss5Fv: nomatch - 2 instrucciones: el original guarda 0.0f/1.0f con swc1 $f2 (registro) y yo emito sw $zero / sw $v1 (mwcc pliega la constante)
+- bs5mod 0x009CD180 PostPut__9TBoss5IceFv: nomatch - 4 palabras: el 'paddub $a0,$s0' del original va en el delay del beqz y jal f1 lleva nop; yo lo pongo en el delay del jal; a1=0/a2=this+0x2C tambien en orden distinto (switch(st){case 0:case 1:} da el resto exacto)
+- bs6mod 0x009CFC80 CtrlPut__13TBoss6XB4MaskFv: match (c++, vsqi/vlqd como .word)
+- gamemod 0x0097DE20 GetRateRescued__10ResultTaskFv: nomatch - orden de cvt.s.w/addu/lh y el lui 0x3F80 en el delay del bc1f (el original no lo duplica)
+- gamemod 0x00980AC0 CtrlPre__13TStage5Water2Fv: nomatch - 2 palabras: addu $v1,$v0,$a0 (operandos invertidos) y el paddub $a0,$s0 tras jal f1 va con nop en el delay
+- gamemod 0x00981050 CtrlPre__13TStage5Water3Fv: nomatch - misma estructura que Water2 (0x270 en vez de 0x26D), no probada por separado
+- gamemod 0x00981830 wait_init_loop__16TReflectingWaterFv: nomatch - 7 palabras: orden de carga a1/a0 en las dos llamadas y constante 0x10005/D_009A5880 en otro orden
+- main 0x001CB170 flushCamJob__22CameraMgrInternalClassFv: nomatch - registros de la copia del vector (original f2,f1,f0 cargando x,y,z; yo f0,f1,f2) y orden del lh/sh inicial
+- main 0x001CC150 entryExec_STAT_02__15CamPathMgrClassFv: nomatch - 16 palabras de planificacion (orden de lui $at/$v0 iniciales, sw/addiu del bucle, lui 0x4000 en el delay del bnez)
+- main 0x001DD090 initWaterPillar__9FcvEffectFv: nomatch - 6 palabras: copia del vector D (original f2,f1,f0 con x,y,z) y 'paddub $s0,$a0' antes del li a1,1

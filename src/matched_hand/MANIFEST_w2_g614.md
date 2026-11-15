@@ -1,0 +1,1 @@
+- aomod 0x009E1290 OrgDispGoggleEffectCore__Fi11tagNLpoint3 (0x81C B): nomatch - no se intento un match completo; contiene switch con tabla de saltos (jtbl_00A08F20), 8 vsqi/vlqd (VU0 macro, push/pop vf28-31 via $vi13), 4 bloques repetidos de construccion de struct+func_216AB0 y 2 ramas con func_217C30; m2c falla con tabla de saltos y opcodes VU, estimado fuera de presupuesto.

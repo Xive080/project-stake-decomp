@@ -1,0 +1,13 @@
+# w2 grupo 69
+- bs5mod 009C6180 AttackDamageFrame__6TBoss5Fi: match (-lang c; if anidado: c!=1 { c!=0 ? Damage : Sphere } else { a1==0 -> XIce })
+- bs5mod 009CA560 SeqCmdCancelWait__6TBoss5Fv: nomatch - switch(*p){case 5,6,7: p += tbl[*p]} da layout correcto pero el valor del switch va en $a2 en vez de $a1 (alloc de registros, 15 B)
+- bs5mod 009CAAD0 MotSupSet2__6TBoss5Fiii: nomatch - falta que a,b,c se copien a $t1,$v1,$t0 al inicio (inline con params); base class en +0x30 con null-check correcto
+- bs5mod 009CD350 StartMorph__9TBoss5IceFv: nomatch - orden: en orig sw $zero 0x1CC antes del addiu 6, y addiu $t0,0x40 va en el delay slot del jal (mwcc lo hoistea antes en mi build)
+- gamemod 0092E4F0 MorphUV__Fiff: nomatch - mismo cuerpo, difiere la planificacion del prologo (addiu sp tras sll; swc1 intercalados con lui/addiu)
+- gamemod 0096CE60 InitDifficulty__Fv: nomatch - switch 2/1/0 parecido; mi switch duplica lui $at del caso 0 (+8 B); if anidado da 92 B pero bnez en vez de beqz y bloque del caso 0 en otro orden (21 B)
+- gamemod 0097CB50 CanGoToResult__Fv: nomatch - bucle i<2 stride 0x348, st==6/st==4 -> return 0; el orig tiene 2 bloques 'b end' y un paddub muerto; mis variantes dan 80/84/96 B vs 88
+- main 001CB310 entryObj__22CameraMgrInternalClassFiP11tagNLpoint3f: nomatch - casi (19 B): estructura Slot[0x240] con e[16] y cnt en 0x14C OK; difiere el orden: el orig emite lw cnt antes del primer lwc1 p->x
+- main 001E3990 WAIT_BUFFERRAM__13EventCtrlTaskFv: nomatch - orig coloca el bloque else (flag=1) antes del bloque chkRemain con 'b' sobre el; no logre ese layout (48 B)
+- main 001E5E50 data_free__16FaceAnimMgrClassFi: nomatch - cadena -1/0/-2 casi (31 B) con return temprano en -1; orig usa beq $a0,-2 hacia el fin y fall-through a Free; yo obtengo bne + b
+- main 001E6240 mot_free__16FaceAnimMgrClassFi: nomatch - igual que data_free (tabla D_5034C0, limite 0x2E)
+- main 001F0730 Ctrl__13LightCtrlTaskFv: nomatch - casi (18 B): gp=this+idx*0x5C+0x10 (null si +4==0), lp=this+0x180 (null si +8==0), SetLight(gp,lp); mwcc duplica 'move $a0,$v1' tras el join (+4 B)

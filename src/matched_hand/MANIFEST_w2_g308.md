@@ -1,0 +1,4 @@
+- gamemod 0x00964740 Tut_Dead__12EnZombieTaskFv: match (switch con default: return primero; ent[] como struct de 0xF0 B; if (*pc != -1) st=1 else {pc++; CheckCom})
+- hntmod 0x009C79F0 PutNoData__12HuntFileTaskFUi: nomatch - mismas instrucciones (396 B) pero distinta asignacion de registros s0-s3: objetivo s0=const0,s1=const1,s2=off(-7/0),s3=this; mio s3=const0,s0=const1,s1=off,s2=this (~25 B distintos); probadas ~15 variantes de declaracion/ternarios
+- main 0x001CCF90 initSub__9CClothMgrFiiiiiii: nomatch - new CCloth[22] via __construct_new_array(p,0,0,0x40,22) llamado a mano + Malloc/ctor; mismo tamano pero asignacion de registros (this s3 en objetivo, s4 mio) y scheduling de 'sw 4(this)' antes del jal Malloc difieren
+- main 0x001F0B70 Backup__13LightCtrlTaskFi: nomatch - todo igual salvo las 2 primeras instrucciones: objetivo 'lw a2,4(a0); sll v1,a1,1', mio al reves (8 B distintos); probadas ~12 variantes de orden/bucle

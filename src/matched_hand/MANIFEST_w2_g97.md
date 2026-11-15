@@ -1,0 +1,13 @@
+# groups_all.json[97] - w2 g97
+- match gamemod 0097AE00 exitMenu__13PauseMenuTaskFv (gamemod_f_0097AE00.cpp; tabla de punteros declarada de 2 elementos para que caiga en sdata/$gp)
+- nomatch gamemod 0092D7A0 Weak_Set_WeakBuff__FP9EnemyTaskP8WeakTask: 33 bytes; mwcc programa distinto, el original carga lui/addiu de la 1a tabla (0x9C0400) antes de los AND y usa $t2 para el flags
+- nomatch gamemod 009520D0 __dt__15PetitZombieTask: solo difiere el delay slot del 2o beqz ($a0): original lo rellena con lui $v0 (%hi D_2C7820), mwcc deja nop (+4 B)
+- nomatch gamemod 00956FC0 NotDisp__9ArmorTask: asignacion de registros distinta (orig idx=$a1, base=$a2, ptr=$a3; mio a3/a1/t0) y orden de calculo de la direccion de tabla
+- nomatch gamemod 00975970 sb_capitem_Job__7NpcTask: no intentada; contiene guardado de $vf28-31 (opcodes VU vsqi/vlqd) que mwcc no genera desde C
+- nomatch gamemod 0097E4B0 initBg__10ResultTask: solo difieren 2 instrucciones de la 1a llamada (orig: lui $a1 antes de addiu $a2; mio al reves)
+- nomatch gamemod 0097EF00 randomBranchNo__16StBranchMgrClass: orig lleva check de division por cero (bnez/div/break 7) estilo gcc que mwcc no emite; probable libreria gcc; resto igual salvo orden de addiu a1/or s0
+- nomatch main 001DF4D0 putDonjonSliceSmokeB__9FcvEffect: asignacion de saved regs (orig this=s0,i=s1,off=s2; mio this=s2)
+- nomatch main 001FECE0 partsChange__15OneSkinMgrClass: no intentada (sin tiempo)
+- nomatch main 002132B0 exec__13PrePlayerTask: logica ok, difiere delay slot del 2o beq (orig lui $at rellena el slot; mwcc deja nop) y operandos del addu
+- nomatch main 00213870 __dt__10PlayerTask: mismo problema de delay slot que PetitZombie dtor
+- nomatch main 00215150 init__16PostRendMgrClass: solo orden or $a0 / addiu $a1 en el delay slot de los dos __ct__9TASK_LOOP

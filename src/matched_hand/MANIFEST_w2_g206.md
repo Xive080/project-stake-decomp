@@ -1,0 +1,5 @@
+# w2 g206
+- gamemod 0x0094FE90 CtrlPut__9TMaskCubeFv: match (lang c++) - vsqi/vlqd como .word; cvt.w.s/mfc1 con asm sobre float local (mwcc usa helper para (int)float) -> gamemod_f_0094FE90.cpp
+- gamemod 0x00978E20 initPos__18CDistBallParticlesFv: match (lang c++) - clave: declarar `int i;` antes que el puntero `E *e` para que i vaya a s0 -> gamemod_f_00978E20.cpp
+- main 0x0020E670 gmoverInit__10PlayerTaskFv: nomatch - con -lang c++ (metodo) coincide casi todo en estructura, pero el objetivo copia this a $a2 (`move a2,a0` en el delay del primer bne) y usa $a0 de temporal, mientras el mio deja this en $a0 y usa $a1; ademas `lui $at 0x50` del segundo global va en el delay slot del beq. Probados inline, copia local, indice local: sin efecto
+- shpmod 0x009CC900 __ct__10DogKeyTaskFf: nomatch - ctor con base virtual (this guardado en 0x3C($sp), vptr en this+0x30, vbase en this+0x34, vptr vbase en +0x30 y off 0x40); una clase con herencia virtual simple da 196 B y otra disposicion; no reproducido

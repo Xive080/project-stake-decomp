@@ -1,0 +1,2 @@
+# w2 g629
+- gamemod 0x00960320 AttackPlayer__12EnZombieTaskFv: nomatch - borrador C++ con switch de estado 0..3 con fallthrough (estructura correcta, tablas D_009A2370/2320/22C0, flags 0x1D84) pero 2296 B vs 2232 B. Primera diferencia: el orig carga lbu 0x1DF1 antes que lb 0x1DF6 al calcular s0; ademas el orig usa slti $at con sw en el delay (mio reload + slti $v0 + nop), el switch interno de f5c con lui hi(D_515F30) en los delay slots, y el orden de AttackPosSet/MotSupSet2 difiere (+64 B).

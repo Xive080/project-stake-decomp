@@ -1,0 +1,13 @@
+# w2 g107 manifest
+- match main 0x001CBBC0 __as__18tagNLmatrix_member (c++): main_f_001CBBC0.cpp
+- match gamemod 0x009451E0 mmm_strip_prism (c++): gamemod_f_009451E0.cpp
+- match gamemod 0x00981CB0 opmp_strip_update__16TReflectingWater (c++): gamemod_f_00981CB0.cpp
+- match bs6mod 0x009D1FA0 CtrlPut__9TBS6XMoon (c++, vsqi/vlqd como .word): bs6mod_f_009D1FA0.cpp
+- nomatch main 0x001E36A0 WAIT_ENNUM__13EventCtrlTask: layout del if/else; el original pone el bloque a=1 antes (beqz a -> bloque, b a la comparacion); el mio da bnez y else al final; con switch(a) queda casi pero duplica lh/addiu
+- nomatch gamemod 0x0092FD10 init__16LifeUpPikaanTask: solo orden de planificacion en la llamada a func_1E6C70: original a1=2, lui, a0, a2, a3, jal, t0 en delay; mio lui primero y t0 antes de a2
+- nomatch gamemod 0x009502A0 PartsChange_SetColliData: casi; mi bucle emite un bloque e++ extra (144 B vs 136) y orden lh/sll/addiu de la cabecera difiere
+- nomatch gamemod 0x0096EFC0 SearchMapPoint: el original carga tab[a] antes de b<<3 y mete lui 0x40000 en el delay del primer beqz; el mio no
+- nomatch gamemod 0x0097B000 retryMenu__13PauseMenuTask: solo un delay slot: original hoista move a0,s0 en el beqz de func_201FC0, el mio hoista addiu a1,s0,0x60 (tabla gp con tab[2])
+- nomatch gamemod 0x0097DD90 GetNumScore__10ResultTask: asignacion de registros del calculo i*840 (orig v0,v1,v0,a0; mio v1,a0..) y tipo en v1 vs a0
+- nomatch gamemod 0x0097F9F0 UpdatePol__18CWaterSurfaceModel: solo registros: orig this=s0,it=s1,i=s2; mio this=s2,i=s0 (12 bytes)
+- nomatch hntmod 0x009CA480 CheckColor__10HFMojiUchi: orden de planificacion: orig hoista move a0,s1 al delay del bnez de cabecera y addiu a1 en el delay del jal; mio al reves

@@ -1,0 +1,6 @@
+# MANIFEST w2 g428 (4 funciones, ninguna con byte-match)
+
+- nomatch trnmod 0x009E0360 select_colli__12TrainingTaskFii (708 B): logica reconstruida (switch modo 1/2, tablas de rectangulos 3/4/5, retorno -2 con params a1/a2). Mejor intento ~366->132 bytes distintos; falla el orden de bloques del caso ret==-2 (en el original va al final y ret vive en $v0; mi version lo deja en linea o cambia ret a $v1 y pierde el hoist de lui $at en el delay slot de bnez) y fx/fy en $f4/$f5.
+- nomatch gamemod 0x00938860 EnEtc_BranchMark__9EnEtcTaskFv (712 B): el original materializa los bool con xori/sltiu (== como valor) y flags a2/a1/v0 encadenados; mwcc colapsa mis && en ramas bne. Mi version: 720 B vs 712 B, no converge.
+- nomatch gamemod 0x0092F9A0 ctrl__14ItemGetEffTaskFv (712 B): estructura casi completa (asm .word VU, bucle do-while con punteros s1/s2/s3). Quedan: `this` en $s4 en el original (mio $s0), carga de floats del bucle en $f0-$f2 con 8.0 en $f3 (mio $f1-$f3 y 8.0 en $f0). 716 B vs 712 B.
+- nomatch acmod 0x00A12700 putLevelSpr__14RankSampleTaskFv (716 B): mismo tamano, 6 structs de 0x50 inicializados y func_216AB0(&s); 195 bytes distintos, solo asignacion de registros del prologo de cada bloque (orig: idx en $a1, z-const en $a2 antes de x) y addiu $a0 en el delay slot del jal.

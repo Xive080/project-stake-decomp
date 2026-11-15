@@ -1,0 +1,6 @@
+# MANIFEST w2 g302 (hand_check, mwcps2-2.4-001213 -O4,p)
+
+- nomatch main 0x001EEF30 read_SYNCH__14SwitchMgrClassFv: mejor intento 47 bytes distintos, mismo tamano (384). Difieren los delay slots: el original rellena `beqz` inicial con `addiu $a0,2` y los `beq` de la cadena 6/4/7 con el `addiu $v0,N` siguiente (mi salida deja nop), usa `beqz`+nop en lugar de `beql` en el if(i38) y emite `sh $zero,0x36` antes de `addiu $v0,-1`.
+- nomatch main 0x0020BB20 shapeAnimNormalHand__10PeopleTaskFiP13PPL_FANI_DATA: logica y tamano correctos; con `i=0` en el else previo queda 1 byte distinto (`bc1f` en 0xB8 en vez de `bc1fl` con `move $a1,$zero` en el delay); la forma semanticamente fiel (else r=0) deja un bloque `move $a1,0` extra (+8 B).
+- nomatch main 0x0020F0E0 setInitLife__10PlayerTaskFv: estructura (switch 2/1/default, bucle j=2..3, switch 32/31/30 con 5/2/1 incrementos) correcta pero mwcc eleva las constantes 0x1F/0x1E/0x20 y usa $t0-$t2; el original no eleva (solo $a1-$a3, `sltiu $at`). 257 bytes distintos.
+- nomatch main 0x00227830 initFontModels__11TrnMojiUchiFv: 277 bytes distintos, 392 vs 384 B; el original calcula el indice de grupo ((b>>16)&0xFFFF)*16 y lee +4 antes de hacer `andi` del indice bajo, y asigna `$a0` al valor (`$v1`=10, `$v0`=0.1f); mi salida adelanta el andi y usa $a1/$a0.

@@ -1,0 +1,5 @@
+# w2 g264 (4 funciones de 0x14C B)
+- gamemod 00977C00 prtsDispFunc__12NpcPartsTask: nomatch - 332 B igual de tamano, 95 B distintos; el orig rellena el delay slot del `beq s2c,0x27` con `addiu v0,0x16` (mio nop) y reparte regs a0/a1/a2 distinto en el 2o bloque (tablas D_501430/D_501434); `#pragma peephole off` empeora.
+- main 001DA870 initNikunome__9FcvEffect: nomatch - estructura casi igual (bucle rotado, if i<0x15 con cola duplicada), pero el orig mete `addiu a1,s0,0x1DA6` solo en el delay del bnez final (salta +4) y `move s3,v0` justo tras el 1er jal; el mio duplica el addiu al inicio del cuerpo (344 B vs 332 B).
+- main 001EDEA0 read_SYNCH_gun1__11GunMgrClass: nomatch - 332 B igual; difieren orden addiu sp/sll inicial y delay slots (orig rellena bnez/blezl con la primera instr del fallthrough; mio nop), y el store de ok (orig via registro v1 con if x==FFFF{if y==FFFF v=0}).
+- trnmod 009EB4C0 trn_07_init__12TrainingTask: nomatch - 348 B vs 332 B; falta que el orig cargue la constante del case (0x2AB/0x2AA/0x2A8) solo en el delay del beq/beqz (bloques empiezan en sw) y la constante float 0x42BF526F (95.661f); resto (globales lui $at, gp vars) coincide.

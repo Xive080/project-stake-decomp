@@ -1,0 +1,4 @@
+# Manifest w2 g516
+
+- nomatch shpmod 0x009C5EF0 unsolved_list__12OriginalTaskFv: logica reconstruida (bucle de flags, switch 3/2/1/0, bucle de sprites, 3 sprites fijos), frame 0x1C0 vs 0x1D0 y 1024 B vs 1032 B; difiere la asignacion de registros (orig t=s0, s6var=s6, tbl=s7, x0=s4, x1..x3=s1..s3; mio s6var=s0, t=s1) y el relleno de delay slot en el salto del default del switch.
+- nomatch gamemod 0x0092E8C0 born_sub__16TyakudanCtrlTaskFP19_TYAKUDAN_PTCL_DATAP13_TYAKUDAN_PRM: cuerpo reconstruido (copia de struct V3, cadena de ifs sobre kind, bucle de particulas) y el bucle/aritmetica coinciden; solo difiere el planificador: mwcc original rellena el delay slot de cada bnez/bne de los 5 ifs con el lui de la rama (mio emite nop) y el orden sw 4d4/addiu en cada bloque, ademas de s1=s3 movido antes de los swc1 (mio tras el jal).

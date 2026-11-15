@@ -1,0 +1,5 @@
+# w2 g214 (sin matches)
+- nomatch | gamemod 0x00955410 damagePlayer__13EnVampireTaskFi | el original mantiene la copia del 2o arg (a1) en $a2 (paddub) y usa $t0 para la base global (lw -0x7338($gp)); mio usa $a3 y no emite la copia (268 B vs 280). Estructura de saltos/tabla (stride 840, D_500734/D_500740) ya identificada.
+- nomatch | gamemod 0x00973E80 personalLightOn00__7NpcTaskFv | prologo y VU ok; solo difiere que el original rellena el delay slot del primer beq con el 'lui $at' del segundo test (D_500F14), el mio deja nop (+4 B).
+- nomatch | gamemod 0x00974260 st3bs01_00b3c_Job00__7NpcTaskFv | 280 B, solo 6 bytes: el original emite 'sw $v0,0x38($sp)' antes de 'addiu $a0,$sp,0x30' y deja 'addiu $a1,$sp,0x40' en el delay slot del jal; el mio pone el sw en el delay slot.
+- nomatch | gamemod 0x00974590 b3_yarare_last_Job__7NpcTaskFv | cuerpo casi igual (276 B vs 280); difieren: base $t0 vs $v0 en el primer lw 0x1cdc, y el lui de D_4A13E0 en el delay slot del beqz de la conversion a base, y D_009A3378 via lui+addiu+lw 8 (mio lui $at+lw).

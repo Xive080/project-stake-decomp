@@ -1,0 +1,13 @@
+# w2 g10
+- bs3mod 0x009D0780 @72@64@__dt__11TBoss3xHandFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs3mod 0x009D0790 @8@64@__dt__12TBS3ElevatorFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs4mod 0x009D0140 @12132@64@__dt__6TBoss4Fv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs4mod 0x009D2A60 @29768@64@__dt__13TBoss4ShoukanFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs4mod 0x009D2A70 @452@64@__dt__9TBoss4IwaFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs4mod 0x009D2A80 @36@64@__dt__11TBoss4EgureFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs4mod 0x009D2A90 @17540@64@__dt__15TBoss4HensinEffFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs5mod 0x009CC320 @18768@64@__dt__6TBoss5Fv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs5mod 0x009CC330 @580@64@__dt__17TBoss5WaterPillarFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs5mod 0x009CE790 @128@160@putEntry__18CDistBallParticlesFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs5mod 0x009CE7A0 @128@160@put__18CDistBallParticlesFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)
+- bs5mod 0x009CE7B0 @672@64@__dt__9TBoss5IceFv: match (-lang c++, thunk virtual-base: clase con base virtual, pad de V = vbptr-4, pad de D = ajuste-8)

@@ -1,0 +1,3 @@
+# w2 g487
+- nomatch gamemod 0x00936370 Ctrl_Put_Sub2__11BnCtrlTask4FP3BN4: casi (916 B iguales, 11 instr. distintas, con -lang c++ y asm .word para vsqi/vlqd). Difieren: orden de las inicializaciones previas al bucle (orig s0,s2,s3 y luego s7=&w.y,s6=&w.z; mio s7,s6 primero), planificacion de sltiu/addiu s2 dentro del bucle, y el delay slot del beq fp (orig mete paddub a0,s1 en el beq).
+- nomatch gamemod 0x0097BBA0 configPadMenu__13PauseMenuTaskFv: 912 B vs 916 B. Difieren: registros a0/a1 al indexar D_500656 (orig a1=idx*26, mio a0), orden de operandos de 'and' en los tests de D_50290C+2/D_502910/+2 (orig lhu&s0, mio s0&lhu), y la cadena final a=0/1/3/2: orig pone 'a=0' en el delay slot de beqz, mio usa movz.

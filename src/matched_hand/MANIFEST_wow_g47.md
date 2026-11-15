@@ -1,0 +1,3 @@
+# groups_wow[47]
+- nlBlurSetFrameBuffer @ 0x001B0F60 (main): nomatch. Tamano igual (372 B) con struct de bitfields (u16 x:9, u8 b:6, u8 c:6) y locales struct; queda diferencia de asignacion de registros: el original carga gCtx en $a2 y calcula $v1=ctx+0x70 antes del test de flags (mio: $v1=ctx, $a2=ctx+0x70), y reutiliza $a2/$a3/$t0/$t1 como punteros a los campos locales.
+- nlGraphSetMatCtxt @ 0x001B14F0 (main): nomatch. El cuerpo del paquete DMA esta escrito pero el prologo difiere: el original hace `bnez $a0` con ramas (s0=1 / s0=0) y mwcc genera `movz` con if/ternario/!!; con switch(a){case 0..;default..} el tamano coincide (380 B) pero el orden de bloques es inverso (beqz en vez de bnez).

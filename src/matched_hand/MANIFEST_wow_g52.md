@@ -1,0 +1,3 @@
+# groups_wow[52]
+- nlObjPutPutAllEntry @ 0x001A95A0 (main): nomatch. Registros ya coinciden (switch de 4 casos, tabla en s2, entrada s1, indice s0, extern float[] para evitar gp); falta que mwcc rellene el delay slot de los beq de la cadena de compare con el addiu siguiente (orig: beq/addiu, mio: beq/nop/addiu), 456 B vs 440 B.
+- nlSpriteSetTexInfoOnce @ 0x001ADA30 (main): nomatch. Estructura casi igual (empaquetado de 64 bits, tbl en gp); difiere la asignacion de registros (t3 vs t1 para a1/256, t1/t2/t4) y la mascara 0xFFFFFFFF se recalcula dos veces (orig la reutiliza en a2), 448 B vs 436 B.

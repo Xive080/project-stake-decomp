@@ -1,0 +1,5 @@
+# w2 g366 (4 funciones)
+- bs5mod 0x009CB680 DispSitaMizu__6TBoss5Fv: nomatch. Mejor intento 548 B vs 508 B. Difiere: `this` en $s3 en vez de $s2 (el original usa $s0-$s4, frame 0x70), no sale el idioma `addiu v1,1 / andi / movz` de (flags&0x2000)?1:0, y 1.0f/0.0f deben ser locales del bloque (ya probado). Los .word de vsqi/vlqd van con asm{.word}.
+- bs5mod 0x009CC030 ControlWaterPillar__6TBoss5Fv: nomatch. Flujo identico (516 B vs 508 B); difiere el reparto de registros (original this=$s2, contadores $s0/$s1; mio this=$s0) y el relleno de delay slot (`addiu v1,zero,1` en el delay de beq y `addiu v1,zero,0x28f` en el de bnez; mio deja nop).
+- gamemod 0x00939A80 __ct__8WeakTaskFP7WEAKPRM: nomatch. El original guarda `this` en 0x3C($sp) y lo recarga en cada acceso mientras a1/a2 van en $s1/$s0 (frame 0x40); ni -O0 ni volatile reproducen ese patron.
+- main 0x001DAA80 initBos2Hensin__9FcvEffectFv: nomatch. Mejor 528 B vs 508 B. Difiere: `this` en $s4 en vez de $s0 (reparto de registros en los 3 bucles) y la copia de 12 bytes D_26A578 -> +0x114 (original: lui/addiu + 3 lwc1 seguidos y 3 swc1; mio entrelaza).

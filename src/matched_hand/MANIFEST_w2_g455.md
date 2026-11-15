@@ -1,0 +1,3 @@
+# w2 g455 manifest
+- nomatch aomod 0x009FA5F0 st2NakaDoor__11Komono2TaskFv (800 B): estructura OK (switch 0,1,2 con asm vsqi/vlqd, float 1.2f, clamp 100.0f en caso 1); 816 B vs 800 B. Faltan rellenos de delay slot (beq/bne del switch y lui %hi(D_500F20)/%hi(D_515F30) en delay en el original, nop en el mio) y swc1 $f2 (original) vs sw $v1 (mio) en el clamp a 100.0f.
+- nomatch aomod 0x00A01620 st3KuroFire00__11Komono2TaskFv (796 B): estructura OK (switch 0/1/2 -> tabla+n, bucle con maximo de 3 floats, switch interno con +0x1B0015/+0x2600BE); 792 B vs 796 B. Difieren delay slots (lui %hi en delay del beq/beql), el mov.s del maximo y el orden lui/ori de constantes.

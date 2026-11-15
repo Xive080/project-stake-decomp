@@ -1,0 +1,5 @@
+# w2 g331
+- nomatch bs4mod 0x009CB220 DamageUpperBody__6TBoss4FUi: cuerpo recuperado (switch sobre byte 0x1E1C, 3 casos con func_217C30 + func_1FAA60, fl2|=0x100, sh 0x1F54=0x19, ori final); con D_515F30 como array da 468 B vs 444 B: el orig mete `lui %hi(D_515F30)` en el delay de los beql del switch y deja `addiu t0,0x40` en el delay del jal func_217C30 (mwcc lo sube antes del ori a1 y deja nop); mismo fallo que otras funciones con func_217C30
+- nomatch bs4mod 0x009CB600 Damage__6TBoss4FUi: no intentado a fondo; llama a func_217C30 (5 args) con la misma planificacion del delay slot que DamageUpperBody
+- nomatch gamemod 0x0093EA00 Ctrl2_Pos__13EnEtcThrowObjFv: cuerpo recuperado (asm .word vsqi/vlqd, c148 contador, func_1B00E0/1AFC00/1C97D0, Enemy_Set_ColliBuff); con asm{} en la funcion mwcc convierte `(fl&0x4000)?1:0` en beqz/b en vez de `addiu v0,1; movz v0,zero,v1` (480 B vs 444 B); sin asm el movz sale. En el orig los vsqi quedan en delay slots (no son asm estatico)
+- nomatch gamemod 0x00941E20 Ctrl9_Pos__13EnEtcThrowObjFv: misma estructura que Ctrl2_Pos (orden distinto, vsqi en delay slots); mismo bloqueo del movz con asm; no intentado por separado

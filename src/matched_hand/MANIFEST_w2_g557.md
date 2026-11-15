@@ -1,0 +1,4 @@
+# Manifest w2 g557
+
+- main 0x001FF370 changeNormalModel__15OneSkinMgrClassFP10MotObjTask (0x504): nomatch. Mejor intento (switch en orden 47,43,46,19,1D con default: return, miembro de clase, struct con prts en +0x70) da 1284 B (mismo tamano) y mismo orden de comprobaciones y bloques; difiere en la planificacion de cada llamada a partsChange (orig: move a0,s1; a1; a2; jal; a3 en delay slot; mio: a1,a2,a3; jal; move a0 en delay slot) y en el default (orig: b L864 con lq ra en delay; mio: b con nop).
+- bs2mod 0x009C98C0 ExecSeqCmd__9Boss2TaskFv (0x508): nomatch. Reconstruido el switch de 30 casos con tabla de saltos y el bucle do/while; difiere en nops de delay slot que el orig rellena (beqz at/lui, bnez s0/lui, lw a1 gp), en la comprobacion de division por cero del caso 24 (orig: bnez s4; div; break 7; mio sin ella) y en el orden de evaluacion de argumentos del caso 29 (func_217C30). Quedan ~4 instrucciones de diferencia estructural.

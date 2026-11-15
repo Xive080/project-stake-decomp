@@ -1,0 +1,13 @@
+# w2 g64
+- main 0x001E3400 SNDONMSK__13EventCtrlTaskFv: match
+- main 0x001E38E0 WAIT_FLUSHDATA__13EventCtrlTaskFv: match
+- main 0x001E6E20 calcFrm__7CFcurveFfPf: nomatch - tras jal calcXYZ el delay slot lleva el move a0,s1 en el objetivo y addiu a1,sp,0x30 en el mio (intercambiados)
+- main 0x001FB820 prtsDispFunc__10MotObjTaskFP7_BODYPT: match
+- main 0x001FBCD0 entryExec_STAT_005__11MotMgrClassFP11DATAENT_REQ: nomatch - solo difiere el orden de las 3 cargas de args de ADXF_ReadNw32 (objetivo a2,a0,a1; mio a0,a1,a2)
+- main 0x001FCC20 entryBodyNo_STAT_02__15OneSkinMgrClassFP11DATAENT_REQ: nomatch - mismo patron que 1FBCD0 (orden de cargas de args)
+- main 0x00219A70 getBufBlock__14TexBufMgrClassFv: nomatch - mwcc hace CSE de t->n y sube addiu n+1 al delay del bne; el objetivo recarga n
+- main 0x0021A2D0 free__11TexMgrClassFi: nomatch - 11 bytes: orden de lui/sq ra/addiu/sq s0 en el prologo
+- optmod 0x0092BE20 __ct__11CCsoptPanelFsfffi: nomatch - el addiu v0,1 sale antes del sw 0xF0 (objetivo: despues)
+- orgmod 0x00A11370 OrgAddItem__Fi: nomatch - con g(3,n) coincide la copia a1, pero mwcc duplica addiu a0,3 tras el sb (88 B vs 84 B)
+- shpmod 0x009CD280 prtsDispFunc__15OriginalMotTaskFP7_BODYPT: match
+- acmod 0x00A10930 ctrl_pos__15RankHitmarkTaskFv: match

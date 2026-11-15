@@ -1,0 +1,4 @@
+- nomatch gamemod 0x00944000 __ct__12TDistBodyEffFP9EnemyTaskifPii (416 B): ctor con base virtual, 'this' volcado a 0x7C($sp) y recargado en cada uso; mismo patron no reproducible que TReflectingWaterPost/McchkYesNoTask. No intentado mas alla de reconocer el patron.
+- nomatch gamemod 0x0097C310 GetPauseMenuNo__13PauseMenuTaskFss (416 B): switch(m) con test descendente 6,4,3,2,1 en el orig; mwcc con switch/if-chain emite orden ascendente (1,2,3,4,6) o 424 B vs 412 B; ordenes de case permutados no lo arreglan.
+- nomatch gamemod 0x00981400 __ct__16TReflectingWaterFP11ENEMY_TABLE (416 B): ctor con base virtual, 'this' en 0x3C($sp) recargado; patron no reproducible (igual que TReflectingWaterPost).
+- nomatch main 0x001F0790 valChg__13LightCtrlTaskFv (416 B): cuerpo (10 if valChgCtrl + sunChgCtrl) equivale pero mwcc duplica el addiu del arg a0 tras cada cuerpo (448 B vs 416 B); el orig lo deja solo en el delay slot del beqz. Probado C plano y C++ con struct tipado.

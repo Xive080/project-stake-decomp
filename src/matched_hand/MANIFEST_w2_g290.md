@@ -1,0 +1,5 @@
+# w2 g290
+match gamemod 0094F8C0 EnEtc4ShadowPut__FP11tagNLpoint3fP9EnemyTask - c++; las llamadas que devuelven un angulo se declaran `long` y se pasan a funciones `short` (dsll32/dsra32 16)
+- nomatch gamemod 0093EF00 Ctrl3_Put__13EnEtcThrowObjFv - 372 B iguales, solo 17 B distintos: V3 v = m->x8->a (3 lwc1 agrupados), asm{.word} para vsqi/vlqd; difiere el scheduling de `*s1 += 2.0f; *s2 += 3.0f` (orig: lui/mtc1 f1, lui/mtc1 f0, nop, add.s f1, luego addiu a0/a1; mio sube add.s antes de los addiu a0/a1 y deja nop despues del mtc1 f0)
+- nomatch gamemod 0096F050 setInfoTask__14MapInfoSetTaskFv - 388 B vs 372; estructura correcta (rama que recalcula con 2 bucles, 2o bucle con bnel) pero registros: orig this=s0 (incrementada como puntero a f[]), i=s1, e=s2, p=s3; mio this=s3, i=s0. No consegui forzar la asignacion
+- nomatch gamemod 00980B70 opmp_strip_init__13TStage5Water2FP19tagNL_PF_StripParam - 364 B vs 372; las constantes de 64 bits (hi<<32|lo con lui/ori, dsll32, lui/ori, or) las compila mwcc como cadena dsll16 tanto en double como en long long; no encontre la forma de origen que emita el dsll32+or

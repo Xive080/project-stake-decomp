@@ -1,0 +1,13 @@
+# w2 grupo 94
+- bs6mod 0x009C7D00 IncBS6Difficulty__9Boss6TaskFiii: nomatch - estructura y gp (struct de 2 shorts + int) ok; difiere solo el clamp `slti/bnez`: el objetivo rellena el delay slot con `addiu v1,zero,0x10`, mi codigo deja nop y pone el addiu despues (132 B vs 124)
+- gamemod 0x00949BB0 TexRendSetEnv__8CTexRendFi: match (lang c++) - clave: la primera llamada recibe tambien el argumento `a` (f590(this,a)); cadena if/goto 1,2,0
+- gamemod 0x00955530 getHight__13EnVampireTaskFv: match (lang c++) - COLI_VEC de 6 floats en pila, asignaciones encadenadas
+- gamemod 0x00977F80 __dt__12NpcPartsTaskFv: match (lang c++) - if(t) anidados con dos vptr (0x1CA4, 0x1CDC) y dtor del miembro en 0x1CAC
+- main 0x001CC1F0 entryExec__15CamPathMgrClassFP11DATAENT_REQ: match (lang c++) - if/goto en cadena 3,2,1 con default primero
+- main 0x001D2FD0 entryExec__13ClVtxMgrClassFP11DATAENT_REQ: match (lang c++) - igual que CamPathMgrClass
+- main 0x001D4190 IsFreePlay__11CreditClassFv: nomatch - compares 2,0,1 con nop y bloques en orden 1,0,2,default; probados switch/if/goto/var resultado (112/124/136 B), ninguno da el layout del objetivo
+- main 0x001D85B0 newFcvDat__9FcvEffectFi: nomatch - `new CFcvTRS[c]` con Malloc inline casi igual; difiere el scheduling: el objetivo pone `move s2,zero` antes del jal Malloc y `addiu a0,v0,0x10` en el delay; y el orden de los args de __construct_new_array (0x44-0x58)
+- main 0x001DD390 initBoss6B4MaskBackL__9FcvEffectFv: nomatch - compilado en C coincide todo (incl. copia de 3 floats con lui v1) salvo: delay slot del jal getMotAnmAdrFcv (objetivo `li a1,0xB6B`, mio `sw v0,0x28`) y orden inicial sw zero/move s0/li a1
+- main 0x001DD530 initBoss6B4MaskBackS__9FcvEffectFv: nomatch - en C solo difiere el delay slot del jal getMotAnmAdrFcv (objetivo `li a1,0xB6D`, mio el `sw v0,0x28(s0)` del float 30.0)
+- main 0x001E2060 freeExec__13EnVtxMgrClassFP11DATAENT_REQ: nomatch - con tres arrays externos y offset char* solo difiere el orden de `sw zero,0(s1)` y `addu v0,v0,s0` en 0x48/0x4C
+- main 0x001E42C0 FREEOSKNAME__13EventCtrlTaskFv: nomatch - todo igual salvo que el objetivo mete `addiu v1,s1,2` en el delay slot del bne del bucle (mio nop y 128 B vs 124)

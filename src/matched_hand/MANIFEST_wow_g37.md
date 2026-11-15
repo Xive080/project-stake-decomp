@@ -1,0 +1,2 @@
+- nomatch main 0x001ADBF0 nlSpriteSetTexInfo_i (0x110) - estructura correcta (bucle sobre entradas de 0x20 B con terminador lh 2(e)==-1, llama nlSpriteSetTexInfoOnce) pero 118 B distintos: el orig asigna s1=e,s2=arr,s3=ptr,s4=flag y calcula ptr=x?x+16:0 con ramas (bnez t0), mio usa movz y otro reparto de registros
+- nomatch main 0x001A7880 nlArcTan (0x114) - fraccion continua correcta, pero el orig usa abs.s y cvt.w.s inline (no hay intrinseco fabs en mwcc; fabsf genera jal y prologo con 2 regs flotantes, ternario da neg.s)

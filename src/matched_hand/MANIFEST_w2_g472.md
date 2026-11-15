@@ -1,0 +1,3 @@
+# Manifest w2 g472
+- gamemod 0x00969CD0 ApproachPlayer_Acl__12EnZombieTaskFv (0x350): nomatch - cuerpo reconstruido (switch st 0..3 con fallthrough; en -lang c con E* t para que la copia de struct use lui+addiu), pero mwcc rellena los delay slots distinto: objetivo tiene `beq a0,v1 ; addiu v1,2` / `bnez v0 ; lui v1,hi(D)` en el slot y mi salida pone nop (+4 B por rama, 888 vs 848 B); resto de diferencias derivan de ese desplazamiento y del orden de carga de gG/p30.
+- bs4mod 0x009C7FD0 StartAttackIwa__6TBoss4Fv (0x358): nomatch - no intentado a fondo: usa vsqi/vlqd ($vf28-31 guardados con $vi13) en prologo/epilogo, que mwcc genera con tipos vector VU no reproducibles aqui; ademas `new TBoss4Iwa` en bucle con dos ramas duplicadas.

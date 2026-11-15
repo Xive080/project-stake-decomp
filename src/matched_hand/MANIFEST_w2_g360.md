@@ -1,0 +1,4 @@
+- gamemod 0x0095E0C0 AttackPlayerSelect__12EnZombieTask: nomatch (tamano igual 0x1F0 tras usar switch(S500DFC) con case 1 y 2, ret unico; difiere: falta 'lui $at' en delay slot del bnez 0x500F07 (mio pone nop) y bc1t/bc1f del final f354<=0)
+- gamemod 0x009641F0 St3_Sc03_02__12EnZombieTask: nomatch (casi: 19 bytes; difiere solo el scheduling: en orig 'addiu $a3,0xFF' va en el delay slot del jal DamageToPlayer2 y 'lh tbl' antes de 'add.s'; mio al reves)
+- optmod 0x00935520 difficulty__12CsOptionTask: nomatch (no intentado: llamadas virtuales + jump table de 6 casos + datos rodata)
+- shpmod 0x009CBB80 mode_select_colli_colli__12OriginalTask: nomatch (no intentado a fondo: conversiones u32->float con bc1fl, bucle sobre tabla de 0x14 bytes)

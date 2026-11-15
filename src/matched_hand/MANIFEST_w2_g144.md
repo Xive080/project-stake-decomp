@@ -1,0 +1,13 @@
+# Manifest w2 g144
+- nomatch main 0x001FC3E0 entryStage__11MotMgrClassFv: forma casi igual (g[0]==9 con extern short g[], switch f(D), bucle while); difiere el layout: orig usa beql con el bloque else (lb gp + b) en medio y el nombre del bucle compara con $a0; mio emite bne/nop y reordena los casos
+- nomatch main 0x00210990 dispCartridgeLoop__10PlayerTaskFv: cuerpo del bucle identico (struct de 0x2C en +0x24E4, const -2e-5f, cnt>0x78); difiere que el orig rellena el delay slot del bgtz con addiu $a2 y no tiene el nop antes del join del bucle; mio emite 2 nop mas (200 B vs 192 B)
+- nomatch shpmod 0x009CCA10 ctrl__10DogKeyTaskFv: 8 bytes distintos; en la rama else el orig hace mov.s $f12,$f0 antes de addiu $a2,$s0,0x14; mio lo hace despues (el resto idéntico, t->f += 1.2f; compara con 459.0f)
+- match trnmod 0x009E7B60 put_rcv__12TrainingTaskFP7CFcvTRSP7_BODYPT (c++, vsqi/vlqd como asm .word): trnmod_f_009E7B60.cpp
+- match trnmod 0x009E7C20 put__12TrainingTaskFP7CFcvTRSP7_BODYPT (c++, vsqi/vlqd como asm .word): trnmod_f_009E7C20.cpp
+- nomatch acmod 0x00A10560 setStageNo__12DemoMgrClassFv: el orig calcula las tres bases (tres arrays con zancada 20) antes de cargar idx, con el primer lui en el delay slot del bne; mio carga idx primero y deja nop en el delay slot (nop + 1 instr de mas)
+- nomatch acmod 0x00A199D0 __ct__16TutControlerTaskFv: orig sin optimizar (this en 0x1C($sp), ra en 0($sp)); con this volatile no reproduce el marco (0x30 vs 0x20) ni el orden de lui/addiu
+- match bs2mod 0x009CE1A0 CtrlPut__12TZanzoEffectFv (c++, vsqi/vlqd como asm .word): bs2mod_f_009CE1A0.cpp
+- nomatch bs3mod 0x009C68A0 InitLife__9Boss3TaskFi: cola identica; el orig mantiene los sw de 1E9C/1E98 antes del jal y rellena el delay slot con addiu $a0,0x28 (y addiu a0 duplicado en los dos caminos del null-check); mio mueve el sw al delay slot (200 B vs 196 B)
+- match bs3mod 0x009CACC0 oskDispFunc__14Boss3XWingTaskFii (c++, vsqi/vlqd como asm .word): bs3mod_f_009CACC0.cpp
+- match bs3mod 0x009CB770 oskDispFunc__15Boss3SubchrTaskFii (c++, vsqi/vlqd como asm .word): bs3mod_f_009CB770.cpp
+- nomatch bs4mod 0x009CFF80 PutHand__6TBoss4Fi: con ptr local y null-check (b=r; if(b) b=b->q) casi todo cuadra; el orig pone lui $v0 (D_4A13E0) en el delay slot del beqz de la conversion de base y mio deja nop y lo emite despues (204 B vs 196 B)

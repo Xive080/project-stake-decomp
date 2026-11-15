@@ -1,0 +1,3 @@
+# groups_wow[39]
+- nlPowOnInitSet @ 0x001AF5A0 (main): nomatch. Prologo, espera DMA y stores de palabras correctos; el original construye las constantes de 64 bits con lui + dsll32 + or (reutilizando $a0 para 0x10000000<<32 y 0xDF0000<<32|0x27F0000) y mwcc las pliega a lui/ori/dsll/ori/dsll al ser constantes; 162 bytes distintos de 284.
+- nlSysRestoreScene @ 0x001B1340 (main): nomatch. Con __int128 para lq/sq: 48 bytes distintos de 288. Bucle de copia con asignacion distinta (orig src $a2, dst $a1, contador $a0; mio $v1/$a0/$a1), orden de addiu $a2,0x10 antes del swc1 en la llamada a func_001AB090, y el delay slot de nlDmaEndMFifo (orig: paddub $a0 en el slot del bnez).

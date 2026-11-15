@@ -1,0 +1,5 @@
+# Grupo 215 (w2)
+- nomatch gamemod 0x00977D50 oskDispFunc__12NpcPartsTaskFii: 43 B distintos: mwcc no rellena los delay slots desde el destino del salto (mov.s f12,f20 en el beq, sra en el bne, move a0,s1 en el bne final) y el orden de carga de items/idx difiere.
+- nomatch gamemod 0x00979EB0 new_SnowParticle__FP11tagNLpoint3ii: Mismas instrucciones, pero el orig carga a1=1 (flag del ctor) al final (delay del jal) y rellena el delay del beqz con move a2; el mio pone a1 primero y nop en el delay (124 B distintos).
+- nomatch main 0x001DD410 initBoss6B4MaskS__9FcvEffectFv: 29 B distintos; solo orden de instrucciones: en el orig `li a1,2` va en el delay del jal newFcvDat (y `sw 0x28` antes de a0/a1 del getMotAnmAdrFcv), en el mio se hoistea; igual en el setKey (t0 va en el delay).
+- match main 0x001FB120 putMat_rcv_onlyput__12BodyMgrClassFP7_BODYPT: match (c++, vsqi/vlqd como .word, llamada virtual real con vptr en 0x1CA4 via base no virtual + clase polimorfica). Fichero: main_f_001FB120.cpp

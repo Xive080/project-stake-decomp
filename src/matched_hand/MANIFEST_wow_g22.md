@@ -1,0 +1,4 @@
+- match main 0x001A6B90 nlLightGlobalAmbient - globales como float g[4] (evita sdata/$gp); main_f_001A6B90.cpp
+- match main 0x001ACE70 nlsndInit1st - flag como int ready[4] (evita $gp), bucle do{}while(i--); main_f_001ACE70.cpp
+- nomatch main 0x001AD590 nlsndPackHeaderLoad - casi (136 B, 6 B distintos): parametro state modificado en ssitio con switch(0 fallthrough 1); mwcc planta addiu s0,s0,1 antes del sw 0x48($s1) (orig tras), y tras bgez el orig deja nop en delay slot
+- nomatch main 0x001A7C10 nlFloor - necesita abs.s (extern "C" float __s_abs(float), c++) y cvt.w.s inline via asm{}; mejor intento 128-140 B vs 132 B: orig usa bc1t a cuerpo, rama else (mov.s) primero y sub.s con 0 en $f2 reutilizado; mio invierte bc1f y pone mov.s tras

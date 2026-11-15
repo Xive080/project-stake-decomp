@@ -1,0 +1,13 @@
+# Manifest w2 g56
+- main 001D8630 __ct__7CFcvTRSFv: match (c++)
+- main 001E2E30 ENTBSK__13EventCtrlTaskFv: match (c)
+- main 001E3300 SNDON__13EventCtrlTaskFv: match (c)
+- main 001E3350 SNDONM__13EventCtrlTaskFv: match (c)
+- main 001E4FD0 GAMEFLAGSET__13EventCtrlTaskFv: nomatch - switch(p[1]){case 0: gf&=~m; default: gf|=m} da 76B pero p[2] se carga antes (lw a1,8(v1) en vez de reutilizar a1 puntero); orig carga p[2] en delay slot del b hacia el bloque OR
+- main 001FDDD0 free_obj__15OneSkinMgrClassFi: nomatch - solo difiere el orden de addiu sp (orig: lui, addiu sp, addiu lo; mio: lui, addiu lo, addiu sp)
+- main 00203830 initOndemPal__11PalMgrClassFv: match (c++)
+- main 0020D390 colliFunc__10ErsPplTaskFv: match (c++)
+- main 00213DE0 entryBankObj_STAT_005__12PolyMgrClassFv: nomatch - orden de cargas de globales: orig lw g3 (a2) antes del paddub s0, luego g1 (a0), g2 en delay slot de jal; mio a0,a1 y a2 en delay slot
+- main 00217750 muteSound__13SoundMgrClassFv: match (c++)
+- optmod 00933B40 preModeCtrl__12CsOptionTaskFv: nomatch - orig llena el delay slot del bne con lui 0x3f80 y es 72B; mio deja nop (76B), mismo orden de stores
+- optmod 0093B310 CheckSysCfgBak__Fv: nomatch - mas cercano: goto-bucle rotado con punteros a++/b++ e i unsigned; orig comparte salida (v0=0 en delay de b a jr, v0=1 en delay de bnez) y mio deja nop en delay + li v0,1 aparte

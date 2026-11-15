@@ -1,0 +1,13 @@
+# groups_all[104] - 0 matches, 12 nomatch
+- gamemod 0097B610 pauseEquipUp__13PauseMenuTaskFP13PauseMenuTask: nomatch - cuerpo igual (struct de 840 B, indexado 15*7*8) salvo orden: el original hace `move s0,a0` antes de `li a1,1` (li en el delay del jal) y `li t0,0x40` ultimo (delay) en la 2a llamada; mwcc reordena los args. 6 bytes distintos; probados locales, c/c++, pragma scheduling off, prototipos K&R.
+- gamemod 0097B6A0 pauseEquipDown__13PauseMenuTaskFP13PauseMenuTask: nomatch - identico a Up (con -1): mismo problema de planificacion de los args/delay slot.
+- gamemod 0097C770 pauseKeyControl_Gun1__13PauseMenuTaskFPi: nomatch - mejor variante 132 B (if/else con return 1, return 0 unico) difiere solo en 0x28-0x30: el original rellena el delay del beqz con `li v0,1` y el `b` con `lq ra`; mwcc deja nop y pone li en el delay del b.
+- gamemod 009821D0 __dt__20TReflectingWaterPostFv: nomatch - plantilla dtor base virtual en C (if(p){sw vptr;lw/sw 0x30;subu->0x40; if(fl){if(a){sw;if(a){sw;jal}}}}) da 136 B vs 132 B: solo falta que mwcc rellene con `lui` el delay del primer beqz $a0 (emite nop). Mismo patron que otros nomatch de bsXmod.
+- main 001D4FD0 __dt__11DofCtrlTaskFv: nomatch - igual, +4 B por el nop del delay slot de beqz $a0.
+- main 001D8520 __dt__9FcvEffectFv: nomatch - dtor con cleanup de excepciones (__unexpected, b a si mismo) y frame $fp; no probado a fondo por presupuesto.
+- main 001E3850 WAIT_ITEM__13EventCtrlTaskFv: nomatch - 124 B vs 128 B; el original mantiene `li a2,1` (comparacion y sb 0xD6) y emite aparte `li v1,1` para st=1; mwcc reutiliza a2 en el sb del delay. Probados tipos de st, var `one`, orden if/else.
+- main 001E4BE0 BRANCHITEM__13EventCtrlTaskFv: nomatch - estructura clara (e->pc++ via memoria, do-while con tab=D_500E10+*pc, r=0, i=-1) 132 B, solo difiere asignacion de registros (original pc=a1, tab=t1, i=t0, r=a3; mio pc=a2/a1) y orden de li. Permutadas 20 ordenes de declaracion sin cambio.
+- main 001E4DC0 FORCE_CAMPARAM__13EventCtrlTaskFv: nomatch - struct de 208 B (idx*13<<4), campos float en 0xC0/0xC4, cvt.s.w; mejor variante difiere en asignacion de registros (original c=a3, idx=a2, mode=a1) y orden de lwc1/lw gp; if/switch no cambian.
+- main 001E53F0 __dt__12EvCancelTaskFv: nomatch - mismo patron dtor base virtual (nop en delay slot, +4 B).
+- main 001EA900 __dt__11FogCtrlTaskFv: nomatch - mismo patron dtor base virtual (+4 B).
+- main 001F2900 __dt__13LightCtrlTaskFv: nomatch - mismo patron dtor base virtual (+4 B).

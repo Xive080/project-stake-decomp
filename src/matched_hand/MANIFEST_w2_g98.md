@@ -1,0 +1,13 @@
+# w2 grupo 98
+- match main 00215BA0 loop__12MviTransTaskFv (lang c; main_f_00215BA0.cpp)
+- nomatch main 00218BA0 entryBankMotImm__13EntryDatClassFi: mwcc emite movz para el ternario (orig: slt+bnez con li 0x100 en delay slot) y no duplica 'move a1,s0' en la rama que salta; estructura switch(3,4)->flushCur ok
+- nomatch main 00219030 freeBankObj__13EntryDatClassFi: 19 bytes; 'move a0,s0' del 2o incReqWrPtr va antes de 'sll a1,a1,4' en orig y despues en el mio
+- nomatch main 00224C00 __dt__8IraiNoteFv: con -Cpp_exceptions on y throw() casi (24 bytes): orig salta con b a un 'move v0,s1' tras el stub __unexpected; mio duplica el move tras Free
+- nomatch main 002252D0 anim__8IraiNoteFfUi: no intentado en detalle (mismo problema que ShopBook::anim: orig hace swc1 $f1 del limite, mwcc genera sw del GPR)
+- nomatch shpmod 009CF7E0 anim__8ShopBookFfUi: orig guarda el limite con swc1 $f1 y usa $v0 para lui; mwcc emite sw $v1
+- nomatch shpmod 009CF860 animback__8ShopBookFfUi: no intentado (mismo patron que anim)
+- nomatch trnmod 009EAC20 new_TrnGeneralTask__FcP4ANPO: casi (39 bytes); orig hace 'move a0,v0; beqz a0' con delay lleno, mio 'beqz v0; nop'
+- nomatch trnmod 009EB350 trn_04_init__12TrainingTaskFv: orig recalcula lui/addiu de D_502800 dos veces y usa $t0 para idx; no replicado
+- match trnmod 009F1090 setMode__12CTrn10KomonoFi (lang c++; trnmod_f_009F1090.cpp)
+- nomatch acmod 00A141C0 Ranking_Loop_AC__Fv: solo orden de preparacion de args de la llamada de 5 args (orig ori a1 / move a2 / li a3 / li t0 en delay; mio a3,t0 antes)
+- nomatch acmod 00A16680 Title2_Loop__Fv: 6 bytes; orig pone 'move a0,zero' en el delay del bne y deja nop tras jal; mwcc lo pone en el delay del jal

@@ -1,0 +1,13 @@
+# Grupo 50 (wave 2)
+- main 0x001A3C40 Malloc2__11SystemTask2Fi: match (c)
+- main 0x001D2C60 getAdr__13ClVtxMgrClassFi: nomatch - mejor variante: regs de offset (mwcc usa a0 para i*12, yo v1/v0) y el cuerpo con r=0 difieren en 12 bytes
+- main 0x001D3510 init2__14SysCfgMgrClassFv: match (c)
+- main 0x001E94D0 getFileName__12FileMgrClassFPCcPCc: nomatch - solo planificacion: el original hace move s1,a0 / move s0,a2 antes del jal strcpy; yo dejo move s0,a2 despues
+- main 0x001F3700 pushSetStat__13PauseMgrClassFi: match (c++; virtual en slot 2, offset 0xC)
+- main 0x00217DE0 entryStageSE__13SoundMgrClassFii: nomatch (c++) - 5 bytes: orig sll v1,a2,2 antes de addiu v0,%lo; yo al reves
+- main 0x002197F0 __ct__20SystemTaskLevelCheckFv: match (c)
+- main 0x0021A3B0 isOndemandTex__11TexMgrClassFi: match (c)
+- main 0x0021A440 getVTexBuf__11TexMgrClassFi: nomatch - orig: bnez con lui en delay + b/li 0; mwcc genera beql/li en delay slot
+- shpmod 0x009C69A0 shop_book_put__12OriginalTaskFv: match (c)
+- shpmod 0x009C8020 trnsIconToEquipType__12OriginalTaskFi: nomatch - cadena if 12/11/10 con bloques 'b fin; nop'; if/switch dan 60-88 B
+- shpmod 0x009C9880 equipment_book_put__12OriginalTaskFv: match (c)

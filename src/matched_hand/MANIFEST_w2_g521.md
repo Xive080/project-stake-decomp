@@ -1,0 +1,3 @@
+# w2 g521
+- nomatch gamemod 0x00964BA0 Trn_09__12EnZombieTaskFv (1068 B): estructura (switch st 0/1/2, vsqi/vlqd como .word, floats) casi igual; difiere (a) el null-check de this+0x30 (orig: move a1,s0; beqz; addiu 0x30, mwcc lo pliega a addiu directo), (b) case 1 orig usa beql con addiu v1,a1,1 en el delay (CSE de st), (c) orden lw/div en D_9A2190[rand()%10]+rand()%3*3 (orig: div antes de lw).
+- nomatch gamemod 0x0096F6B0 putTask__13NameEntryTaskFv (1068 B): tamano igual (1068 B); solo difiere la asignacion de registros de las constantes en cada init de struct (orig 3D4CCCCD->a1, C1A00000->a2, 1.0->a0, -1->v1, 0x200->v0; mio a0,a1,v1,v0), un nop tras el jal func_216AB0 del primer bucle, y el orden de sw 0x80/0x84, 0x88/0x8c.

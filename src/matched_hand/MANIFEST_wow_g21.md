@@ -1,0 +1,4 @@
+- nlMakeProjConvMat @ 0x001AC4D0: match (c) -> main_f_001AC4D0.cpp
+- nlObjPutFinishEntry @ 0x001A9760: match (c) -> main_f_001A9760.cpp
+- nlSinf @ 0x001A7F60: nomatch - cuerpo igual salvo orden sq $ra/addiu $a0 en el prologo y orig usa bnel con neg.s en delay slot (yo beqz/nop)
+- nlGraphSetTEXFLUSH @ 0x001B18E0: nomatch - orig hace dsll32 $a0,$v1 antes del lui 0x5100 y or $v1,0x8001 con $a0 por separado; mwcc pliega a ori

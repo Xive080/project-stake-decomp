@@ -1,0 +1,13 @@
+# Manifest w2 g162 (groups_all.json[162])
+- gamemod 0092FDA0 __ct__16LifeUpPikaanTaskF11tagNLpoint3i: nomatch. Con this en T* volatile y copia local del struct casi cae; falla el tamano de frame (0x30 vs 0x40: falta un hueco de 12 B en 0x20) y la carga lui/addiu+lw 8() de la tabla.
+- gamemod 0094EE60 new_JimakuTask__Fi: nomatch. Difiere el orden de calculo del indice de tabla antes del addiu sp, el 'b epilogo' con lq ra en delay slot del tercer return y el reparto de registros (v en s2).
+- gamemod 0095DF20 MotSupSet__12EnZombieTaskFiii: nomatch. Misma estructura y tamano (224 B) con struct heredado, inline F1/F2 y D.f640(); difieren: lui/and de la mascara usa v1/a1 intercambiados y el addiu a0 de la direccion global va antes de los move a2/a3 en vez de en el delay slot del jal.
+- gamemod 0095EBA0 BnAtk__12EnZombieTaskFc: nomatch. Cadena de comparaciones orig 6,8,4,2,1 con beql; switch y if-else generan otro orden (1,2,4,8,6 / bnel) y 8 B mas.
+- gamemod 0096D650 __ct__14GmOverCtrlTaskFv: nomatch. Con clase base virtual real (spill de this reproducido) solo difiere la tabla D_009A2560: el orig materializa lui/addiu en v1 y hace lw 8(v1) al final; el mio usa lui $at + lw directo (1 palabra menos).
+- gamemod 0097F340 InitKnotRandom__13CWaterSurfaceFf: nomatch. Codigo identico salvo numeracion de registros s: orig this=s3,i=s2,j=s1,v=s0; mio this=s2,i=s1,j=s3 (12 B distintos).
+- main 001DEC80 putMateCam__9FcvEffectFv: match (main_f_001DEC80.cpp, lang c++, vsqi/vlqd como .word).
+- main 001DED60 putMate__9FcvEffectFv: match (main_f_001DED60.cpp, lang c++).
+- main 001DF020 putSt1EneJump2__9FcvEffectFv: match (main_f_001DF020.cpp, lang c++).
+- main 001F50C0 __ct__10McSaveTaskFi: nomatch. Con base virtual real casi cae (misma situacion que GmOverCtrlTask): falta que la direccion de D_0026E600 se materialice en v1 antes y se cargue lw 8(v1) al final; 1 palabra de diferencia.
+- main 001FBE10 entryExec_STAT_02__11MotMgrClassFP11DATAENT_REQ: nomatch. Globales no-sdata (lui $at) ok pero el calculo de base tbl12+idx*12 (a0 base en registro) y el rotado del bucle (lui $at en delay del bnez) difieren; 232 B vs 224 B.
+- main 00211FE0 dispLifePtclLoop__10PlayerTaskFv: nomatch. Cuerpo identico con campos correctos; solo difieren 2 palabras: el orig rellena el delay slot del bgtz con move a1,zero y emite un nop tras el sw zero 0x18 del if (cnt>0x50).

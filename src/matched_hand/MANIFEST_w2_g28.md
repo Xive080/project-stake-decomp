@@ -1,0 +1,13 @@
+# w2 g28
+- bs3mod 009C92E0 FinishTask__9Boss3TaskFv: match
+- bs3mod 009CB150 CtrlPre__14TBS3XWingLightFv: match
+- bs3mod 009CCB80 CtrlPre_Fly__10TBoss3BombFv: match
+- bs4mod 009CA300 InitDifficulty__6TBoss4Fv: match
+- bs4mod 009CA360 UpDifficulty__6TBoss4Fv: nomatch - mwcc no rellena el delay slot del bnez con addiu $v1,0x10 (emite nop antes del addiu/sw)
+- bs4mod 009CBB20 actBunshin__6TBoss4Fv: match (c++)
+- bs5mod 009C7BE0 InitDifficulty__6TBoss5Fv: match
+- bs5mod 009C7C40 UpDifficulty__6TBoss5Fv: nomatch - igual que TBoss4::UpDifficulty
+- bs6mod 009C7750 NoWeakHit__9Boss6TaskFii: nomatch - orig pone li $a3,0 en el delay slot del bne; mwcc lo deja tras el jal
+- gamemod 0092B150 Ctrl__13ColliCtrlTaskFv: match
+- gamemod 0092ECD0 killall__16TyakudanCtrlTaskFv: match (do-while con i y puntero)
+- gamemod 00932900 __ct__14CBoss6WindHaneFv: match (c++)

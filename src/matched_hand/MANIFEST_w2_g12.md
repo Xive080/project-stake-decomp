@@ -1,0 +1,13 @@
+# w2 g12
+- match gamemod 0x009434F0 @116@64@__dt__11BnCtrlTask4Fv: thunk dtor vbase, this-116
+- match gamemod 0x00943500 @100@64@__dt__14BnCtrlTask4PreFv: thunk dtor vbase, this-100
+- match gamemod 0x00943510 @376@64@__dt__9EnEtcTaskFv: thunk dtor vbase, this-376
+- match gamemod 0x00943520 @436@64@__dt__8WeakTaskFv: thunk dtor vbase, this-436
+- match gamemod 0x00943530 @228@64@__dt__10EnEtcPartsFv: thunk dtor vbase, this-228
+- match gamemod 0x00943540 @60@64@__dt__12EnVtxEffCtrlFv: thunk dtor vbase, this-60
+- match gamemod 0x00943550 @300@64@__dt__9EnEtcBoneFv: thunk dtor vbase, this-300
+- match gamemod 0x00943560 @228@64@__dt__11EnEtcAttachFv: thunk dtor vbase, this-228
+- match gamemod 0x00943570 @456@64@__dt__13EnEtcThrowObjFv: thunk dtor vbase, this-456
+- match gamemod 0x00943580 @60@64@__dt__8EnEtcSndFv: thunk dtor vbase, this-60
+- match gamemod 0x00943590 @348@64@__dt__11EnDamSphereFv: thunk dtor vbase, this-348
+- match gamemod 0x00943AA0 @24@64@__dt__10ManySeTaskFv: thunk dtor vbase, this-24

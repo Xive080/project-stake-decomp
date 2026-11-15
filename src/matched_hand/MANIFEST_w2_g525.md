@@ -1,0 +1,4 @@
+# w2 grupo 525
+
+- nomatch main 0x00221ED0 st3Bs03Smoke__14TrnKomono2TaskFv (0x430): borrador casi completo (VU0 vsqi/vlqd via asm .word, max de 3 floats con f12-f14 como args de func_1B06CC, args float en orden con locales). Diferencias restantes: (1) `addu $a0,$v1,$a1` (idx*0xD0+base) sale como `addu $a0,$a1,$v1`; (2) en la init de cada bucle for (lui; paddub s0; b; addiu s1 en delay slot) mwcc emite lui/addiu s1/b/paddub s0 y deja un nop en el delay del bnez previo en lugar del lui hoisted; el resto del cuerpo desplazado 4-8 bytes (obj 1088 B vs 1072 B).
+- nomatch shpmod 0x009CDF80 loop__15OrgIntroMviTaskFv (0x430): no abordada en profundidad (maquina de estados con switch 4/3/2/1/0 en orden especifico, struct local de 0x20 B en stack, bucle x3 de copia de campos con constantes hoisted a registros t0-t7); sin borrador que compile.

@@ -1,0 +1,13 @@
+# w2 g91
+- bs6mod 0x009CE9D0 CalcRunAngle__13TBoss6XBulletFv: nomatch - switch/if-chain probado; original compara 2,1,0 con beq (delay addiu 1) y beqz->cuerpo + "b fin"; mio emite 0,1,2 o bnez (28 instr. vs 29)
+- bs6mod 0x009CF310 SetB6B4BDead__13TBoss6XBulletFv: match (bs6mod_f_009CF310.cpp)
+- bs6mod 0x009D1540 CtrlPost__13TBoss6XShadowFv: match (bs6mod_f_009D1540.cpp)
+- gamemod 0x0094E080 calcTrnsl__Ff: nomatch - estructura igual pero mwcc duplica el lui 0x3f4c en el delay slot del bc1f (original salta tras el lui y lo comparte); difieren offsets de salto desde 0x18
+- gamemod 0x00951080 is_AttackPlayer__Fi: nomatch - cuerpo correcto (tabla extern stride 0x348, 0x500F14 absoluto) pero delay slots distintos: original deja nop tras 'b' y pone li v0,1 en el delay de bne; 24 bytes distintos
+- gamemod 0x0095AF10 colliFuncSub__12EnZombieTaskFv: match (gamemod_f_0095AF10.cpp)
+- gamemod 0x00970E70 NameEntryTaskConst__Fv: nomatch - con -lang c++ (operator new global 5 args + clase con base virtual de 0x3A0 B) solo difiere el scheduling del ctor: original mueve a0 al delay del beqz y li a1,1 al delay del jal; mio pone nop/li/move; tambien addiu a0 0x3a0 vs tamano
+- gamemod 0x00972670 sbOtherDisp__7NpcTaskFv: match (gamemod_f_00972670.cpp, c++, vsqi/vlqd como .word)
+- gamemod 0x00972850 b3OtherDisp__7NpcTaskFv: match (gamemod_f_00972850.cpp, c++, .word)
+- gamemod 0x009746B0 b3_yarare_last_Job00__7NpcTaskFv: nomatch - 6 bytes: original pone addiu a0,sp,0x20 en el delay del jal y el swc1 0x28(sp) antes; mio al reves (probados array/struct/puntero)
+- gamemod 0x009758F0 sb_summeritem_Job__7NpcTaskFv: match (gamemod_f_009758F0.cpp, c++, .word; truco: float a=0.25f antes de la llamada)
+- main 0x001CBD90 init__15CamPathMgrClassFv: match (main_f_001CBD90.cpp; bucles do-while con puntero, sin unroll)

@@ -1,0 +1,3 @@
+# w2 g491
+- nomatch aomod 0x009E5A00 ctrlPre__15KomonoRigidTaskFv (928 B): estructura de bucles casi igual, pero el reparto de registros callee-saved difiere (orig this=$s6,k=$s7; mio this=$s7,k=$s6, y en el bucle interno p/o/nb/n) y el bucle de vecinos no replica el layout (skip comun con p++/i++); ~406 bytes distintos tras probar 720 ordenes de declaracion de locales.
+- nomatch gamemod 0x00938230 EnEtcST3_SC02_02FireBall__9EnEtcTaskFv (928 B): con -lang c++ y asm{.word} para vsqi/vlqd, offsets y marco (0x50) correctos, pero mwcc no rellena el delay slot de la cadena beq (li $v0,1 tras beq a 2) y hay 4 bytes de menos (924 vs 928); ademas orden de los casos type==7/6 distinto.

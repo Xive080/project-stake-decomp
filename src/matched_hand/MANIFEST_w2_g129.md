@@ -1,0 +1,13 @@
+# w2 g129 (12 funciones, 4 match)
+- match aomod 009E23E0 putAddObj__8ItemTaskFv: match (c++, asm .word para VU0)
+- match aomod 009E2490 putAddObjT__8ItemTaskFv: match (c++, asm .word para VU0)
+- match aomod 009ED130 lightCtrl__11Komono3TaskFv: match (c++; D_500F20 como char[])
+- match bs6mod 009CC1E0 SetGlobalTarget__FP11tagNLpoint3P11tagNLpoint3: match (c++, asm .word para VU0)
+- nomatch acmod 00A153F0 TitleTaskConst__Fv: beqz de cada new: target tiene move a0,v0 en el delay del beqz (test sobre v0) y li a1,1 en el del jal; mwcc da beqz;nop / li a1; jal; move a0 (172 B vs 168)
+- nomatch acmod 00A160B0 LogoTaskConst__Fv: igual que TitleTaskConst
+- nomatch aomod 009FB2B0 st2Tree__11Komono2TaskFv: solo difiere el orden lui / move s0,zero / addiu s1 (lui;addiu;move vs lui;move;addiu)
+- nomatch bs3mod 009CF990 __dt__16TBoss3LaserLocusFv: primer beqz (q=this+0x7C) tiene lui v0 en delay en el target; mio nop (172 B vs 168)
+- nomatch bs4mod 009C6A60 BnStartBunshin__6TBoss4Fv: r=2 va en v0 en el target y en a2/a3 en el mio; tabla D_9D3F10 lui tras lbu; orden and/li a3
+- nomatch bs6mod 009CCC50 TraceShotPath__10TBoss6XBatFv: solo difiere que el target carga 0x25C en $f12 (c.lt.s f12,f0) y el mio en $f1 (2 instrucciones)
+- nomatch bs6mod 009CDBB0 new_Boss6Bat__FP9Boss6Taski: solo difiere el orden de 'or t0,s1,zero' y 'li a0,0x2D0' (antes de la llamada a func_1A4100)
+- nomatch gamemod 0093BBB0 Const_Fire__12EnVtxEffCtrlFi: mio 172 B vs 164 B; i++ duplicado en pie de bucle y offset en a2 en vez de t0

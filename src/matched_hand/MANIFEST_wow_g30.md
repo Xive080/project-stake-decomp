@@ -1,0 +1,2 @@
+- nlExp @ 0x001A7B30 (main): libreria - tail call `j nlLdexpf` sin frame y bitfield dsll32/dsrl32, estilo no-mwcc; mi C con mwcc genera jal + frame (264 B vs 208 B)
+- nlLdexpf @ 0x001A7D00 (main): libreria - union via puntero sp+0xC con sw/lw, dsll32/dsrl32 y b sobre addiu sp en delay slot, estilo no-mwcc; mwcc da 160 B vs 212 B

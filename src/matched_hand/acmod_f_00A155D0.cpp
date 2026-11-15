@@ -1,0 +1,33 @@
+// Logo_Loop__Fv @ 0xA155D0 (acmod) - byte-match a mano [verificado con -lang c -O4,p]
+int c_001A2460(...);
+int c_001F33B0(...);
+int c_00202E10(...);
+int c_001F2FF0(...);
+extern char g_00500F10_char[64];
+extern char g_00500F20_char[64];
+extern signed char g_gp_8C14_signedchar;
+extern int g_gp_8C1C_int;
+extern int g_gp_8C60_int;
+
+int f_00A155D0(void) {
+    int t0;
+    int t1;
+    signed char t2;
+    int t3;
+    int t4;
+    int t5;
+    int t6;
+    t0 = g_gp_8C60_int;
+    t1 = c_001A2460(t0);
+    t2 = g_gp_8C14_signedchar;
+    if (!(t2 == 0)) {
+    t3 = c_00202E10();
+    t4 = c_001F2FF0(((int)g_00500F10_char));
+    }
+    t5 = c_001F33B0(((int)g_00500F20_char));
+    if (!((t5 < 5) == 0)) {
+    t6 = g_gp_8C1C_int;
+    g_gp_8C1C_int = (t6 + 1);
+    }
+    return t5;
+}

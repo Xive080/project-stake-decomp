@@ -1,0 +1,13 @@
+# Manifest w2 grupo 154
+- match gamemod 0093F080 Ctrl3_Pos__13EnEtcThrowObjFv - OK (lang c; floats 0.04000000283f y 0.019672131166f, if (a154 > 100))
+- nomatch bs5mod 009C80D0 InitSippoChain__6TBoss5Fv - 17B de diff: en el 2o bucle mwcc asigna j=s0,p=s1,q=s2 en vez de p=s0,q=s1,j=s2 (tamano y resto OK con do-while; i=0 antes del if)
+- nomatch gamemod 0094F7A0 new_EnEtc4Obj2__FP13EN_ETC4_OBJTBP11tagNLmatrixfff - falta 'b' al epilogo con lq ra en delay slot y 'li a1,1' va tras mov.s f14 (antes en mi version)
+- nomatch gamemod 009501C0 DecLife__Fs - mtc1 a0,f0 se hoistea al inicio (orig tras lw v1), flag movz usa v1/a1 intercambiados, 4 bytes de mas (nop en delay slot)
+- nomatch gamemod 00955690 oskDispFunc__13EnVampireTaskFii - asm{.word} para vsqi/vlqd OK; el flag (x&0x1000000) debe salir como li v0,1 + movz v0,zero,v1 y solo consigo sltu o ramas
+- nomatch gamemod 00957B70 ZomWeakInit__12EnZombieTaskFv - registros del bucle (orig max=a3,best=t0,i=a2,off=t1 con inits antes del lui) no reproducidos
+- nomatch gamemod 00961B80 FuncCTrace_EffectAfter__12EnZombieTaskFv - vector temporal en sp+0x30 con punteros s1/v1 a y/z (stores dobles de z); no reproducido
+- nomatch gamemod 0096B750 GoOut_Emi__12EnZombieTaskFv - 24B de diff: solo orden del scheduler en args de MotSupSet/new_DistBodyEff (li a2/a3 y sw/a0)
+- nomatch gamemod 00976020 b4_hensin_Job__7NpcTaskFv - 10B de diff: orig copia s0=v0 justo tras jal 14C518 y deja li a1,0x3F en el delay del segundo jal; mi version mueve paddub s0 al delay slot
+- nomatch gamemod 0097EB80 pndtPtclPut__10ResultTaskFv - asm{.word} OK; regs invertidos (q=s1,i=s0 en orig) y q+=0x40 va en delay slot del bnez
+- nomatch hntmod 009C92F0 __ct__17HuntFileMovieTaskFv - no intentado a fondo (this guardado en pila 0x2C, ctor con base en +0x28)
+- nomatch main 001A4140 __ct__10SystemTaskFv - 14B de diff: solo orden del scheduler (lui/ori de constantes hoisteados antes en orig)

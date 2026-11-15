@@ -1,0 +1,13 @@
+# w2 grupo 6
+- gamemod 0x00933DF0 Ctrl_Pre__9EnEffTaskFv: match
+- gamemod 0x00951FD0 Dead__15PetitZombieTaskFv: match (c++, break 0 via asm{.word 13}+asm{nop})
+- gamemod 0x0096EB30 GetMapFade__Fv: match
+- main 0x00216370 eSTOP__16ScrBlurCtrlClassFPUi: nomatch - mwcc pone sw $zero,0($a0) en el delay slot y addiu $v0,$a1,8 antes; el original los tiene al reves (sw primero, addiu en el delay slot); probados ~12 reordenamientos/tipos/c++
+- optmod 0x0092BBC0 setScale__10CCsoptItemFff: match
+- optmod 0x0092BD40 resetPosZ__10CCsoptItemFv: match
+- optmod 0x0093CF40 setColli__18CCsoptCompositeScrFffff: match (c++, asm .word 13)
+- optmod 0x0093CF50 setColli__18CCsoptCompositeScrFff: match (c++, asm .word 13)
+- optmod 0x0093CF60 checkColli__18CCsoptCompositeScrFii: match (c++, asm .word 13)
+- trnmod 0x009ECCE0 trn_collioff__12TrainingTaskFv: match
+- acmod 0x00A10340 @852@64@__dt__16Adver2CameraTaskFv: match (c++, thunk dtor base virtual)
+- acmod 0x00A10710 @8@64@__dt__12DemoCtrlTaskFv: match (c++, thunk dtor base virtual)

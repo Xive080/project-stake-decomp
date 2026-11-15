@@ -1,0 +1,4 @@
+- nlaInitGameCredit @ 0x001C77E0 (main): nomatch - con prototipo tipado (int*,tagCREDIT_DATA*,uchar(*)[4]) y c++ solo difiere que el move $a0,$zero queda en el delay slot del jal en vez de entre lui $v0 y addiu $a2 (el segundo sw pasa al delay); probados locales z, casts, orden de stores.
+- nlLightEffectiveRadius @ 0x001A6A60 (main): nomatch - 76 B igual; mul.s sale hoisteado antes de sll/addu del indice (orig: tras el addu final de la direccion); probadas ~14 variantes de orden/locales/punteros float.
+- nlPaletteChangeData @ 0x001AB4E0 (main): nomatch - 80 B vs 76 B: mwcc duplica el move $a1,$a0 en el bloque else ademas del delay slot del beql; el orig carga g1 en $a2 (mio $v1). Con extern char D_00260FF0[] (no sdata) y prototipos variados no cambia.
+- nlMakeModelProjectMatrix @ 0x001ABD40 (main): libreria - vsqi/vlqd VU0 macro sobre vi13, no es mwcc.

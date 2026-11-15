@@ -1,0 +1,4 @@
+- gamemod 0097F1F0 Init__13CWaterSurfaceFP19WATER_SURFACE_PARAM: nomatch - usa frame con $fp y bloque muerto func_1C7140($fp+0x60) (cleanup de excepcion/new[] con ctor); no reproducido, prologo -0x80 vs -0x50
+- gamemod 00980090 opmp_strip_init__13TStage4DarkBGFP19tagNL_PF_StripParam: nomatch - misma instruccion salvo asignacion de registros: original s0=resultado f1, s1=ptr, s2=n, s3=this; mio s0=ptr, s1=n, s2=this, s3=resultado (orden invertido) y orden del calculo del indice (sll/addu tras la comparacion)
+- gamemod 00981970 CtrlPut__16TReflectingWaterFv: nomatch - 4 bytes: en el original `addiu s0,8; nop; lw s1,0(s0)`, el mio `addiu s0,8; lw s1; nop` (nop antes del lw en el avance del bucle externo); mejor version con goto da 268 B y solo ese swap
+- gamemod 00981F00 loop__20TReflectingWaterPostFv: match - src/matched_hand/gamemod_f_00981F00.cpp (-lang c++; asm .word para VU0 en bloques unicos)

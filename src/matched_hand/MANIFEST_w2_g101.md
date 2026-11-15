@@ -1,0 +1,13 @@
+# MANIFEST w2 g101 (12 funciones, 0 match)
+- bs5mod 0x009CE700 __dt__15TBoss5XIceShapeFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D27D0 __dt__15TBS6MaskFeatherFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D2860 __dt__11TBS6SkyFadeFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D28F0 __dt__9TBS6XMoonFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D2980 __dt__18TBoss6_2CameraCtrlFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D2A10 __dt__16TBoss6AfterImageFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009D2AA0 __dt__13TBoss6XShadowFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- gamemod 0x00942F50 __dt__11EnDamSphereFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- gamemod 0x00942FE0 __dt__8EnEtcSndFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- gamemod 0x00943070 __dt__13EnEtcThrowObjFv: nomatch - plantilla dtor virtual-base; mejor C da 136 B vs 132 B: solo falta que mwcc rellene con 'lui' el delay slot del 2o beqz $a0 (mio emite nop)
+- bs6mod 0x009CC7E0 RotInit__10TBoss6XBatFv: nomatch - (int)(float) en C llama a helper fptosi; el original es cvt.w.s inline; con asm .word se pierde el hoist 'ori $v1,0xFFFF' y andi sale en $v0 no $v1
+- gamemod 0x0092BEE0 Shoot_VS_MoveBox_Sub__13ColliCtrlTaskFUi: nomatch - 132 B iguales, solo difiere el orden de planificacion: orig 'lui; addiu sp; addiu lo' y 'lwc1 f1; lui 447A', mio 'lui; addiu lo; addiu sp' y 'lui 447A; lwc1 f1' (14 bytes)

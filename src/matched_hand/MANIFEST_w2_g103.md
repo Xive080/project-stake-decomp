@@ -1,0 +1,13 @@
+# w2 g103
+- match gamemod 009504E0 Get_Child_BODYPT__Fii -> gamemod_f_009504E0.cpp (c; tabla absoluta 0x1F29730, orden pp++,i++)
+- nomatch gamemod 0094FAD0 __dt__13EnEtc4ObjTaskFv - plantilla dtor virtual-base: 136 B vs 132 B, mwcc no rellena con lui el delay slot del 1er beqz $a0 (nop); con variable local para D_2C7D90 da 132 B pero lui/beqz intercambiados
+- nomatch gamemod 0094FB60 __dt__10JimakuTaskFv - igual que 0094FAD0 (dtor virtual-base, delay slot sin rellenar, +4 B)
+- nomatch gamemod 00950120 __dt__9TMaskCubeFv - igual (dtor virtual-base, +4 B)
+- nomatch gamemod 00957130 __dt__9ArmorTaskFv - igual (dtor virtual-base, +4 B)
+- nomatch gamemod 00970FA0 __dt__18NameEntryCharaTaskFv - igual (dtor virtual-base, +4 B)
+- nomatch gamemod 00950FB0 ScChkP__FP6MOPRTSff - 132 B vs 128 B: en el 2o bc1f (c.le f2,x) el orig rellena el delay slot con neg.s f0,f13; mwcc emite nop ahi; resto igual
+- nomatch gamemod 00959E70 oskDispFuncFunc__12EnZombieTaskFi - c++, 132 B pero orden de scheduling distinto (orig: lw tabla antes de andi lo; delay slot de bne con move a0,a1 desde el destino); aritmetica de indices ya coincide
+- nomatch gamemod 0096EF30 __ct__14MapInfoSetTaskFv - orig sin optimizar (this en 0x1C($sp)); ni optimization_level 0 lo reproduce
+- nomatch gamemod 009708C0 EntryRankingBufferSub__Fs - cadena if: el orig rellena el delay del 1er beqz con slti y salta tras el (sin duplicarlo); mwcc duplica slti (156 B vs 128 B); probados if/else, switch, anidado
+- nomatch gamemod 00976100 b5_yarare_last_Job__7NpcTaskFv - cvt.w.s inline (mwcc llama helper en C/C++); haria falta .word y el frame/scheduling difiere (140 B vs 132 B)
+- nomatch gamemod 00978130 __dt__10CParticlesFv - frame con $fp y codigo EH inalcanzable (func_1C7140 sobre fp+0x40); no reproducido (no intentado a fondo, otros CParticles/EH igual)

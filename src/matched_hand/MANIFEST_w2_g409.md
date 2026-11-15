@@ -1,0 +1,5 @@
+# w2 g409
+- nomatch acmod 0x00A1A970 new_TutEtcTask__FP11ENEMY_TABLE: switch(7) con jump table; layout/size 628 B igual, 103 bytes distintos. Quedan: en cada llamada func_217C30(D,id,0,0,0x40) mwcc hoistea `addiu t0,0x40` antes del ori a1 (el objetivo lo deja en el delay slot del jal); sll/addiu de la carga de jtbl invertidos; reparto s0/s1 (x/w) del patron func_1A40F0 intercambiado en casos 1/4/6; el switch interno (byte 0x502905) debe generar tabla (jtbl_00A1C120) y mwcc genera beq-cadena.
+- nomatch aomod 0x009F37E0 SetKomTumiHaichiTbl3: copia de arr con bucle desenrollado x8 (a0+=8, slt a0,s0 con s0=2m-8) no se reproduce (mwcc no desenrolla o desenrolla x2); n (a2) debe quedar spilleado en 0xAC(sp).
+- nomatch aomod 0x009FF900 st3Ele00__11Komono2TaskFv: no intentado a fondo; usa vsqi/vlqd (asm .word) y constante double 0x40560ED5CFAACD9F, bucles anidados; fuera de presupuesto.
+- nomatch gamemod 0x00945B80 __ct__9TFireDustFP11tagNLpoint3fffff: no intentado; ctor C++ con base virtual (flag en a1), 5 floats, bucle de 10 particulas; fuera de presupuesto.

@@ -1,0 +1,4 @@
+- nomatch optmod 0x0093C840 __dt__10CVibrationFv - dtor derivado+base inlineado con frame $fp 0x80 y EH (jal 1C7140 sobre fp+0x60 + b . inalcanzables); mismo patron que otros grupos, no reproducido (intento simple: 200 B vs 256 B, sin frame $fp/EH)
+- nomatch optmod 0x0093C940 __dt__11CControllerFv - identico a CVibration salvo vtable (D_2C8410); no reproducido
+- nomatch optmod 0x0093CA40 __dt__8CCreditsFv - identico salvo vtable (D_2C8460); no reproducido
+- nomatch optmod 0x0093CB40 __dt__5CLifeFv - identico salvo vtable (D_2C84B0); no reproducido

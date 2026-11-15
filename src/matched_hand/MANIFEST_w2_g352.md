@@ -1,0 +1,5 @@
+# w2 grupo 352 (gamemod)
+- nomatch gamemod 0x00961DC0 FuncCTrace_EndCheck__12EnZombieTaskFv: switch (default,0..4) con globales como constantes ((short*)0x1FB73E4, (float*)0x5013A0..A8) casi igual; unica diferencia: tras el beq del case 3 el original deja nop y no rellena el delay slot con addiu $v1,2 (476 vs 472 B)
+- nomatch gamemod 0x00970530 NameEntryDispCurSor__Ffff: 4 structs de 0x50 B + func_216AB0, tamano e instrucciones casi iguales (condicion g%60 > 20); difiere el orden/registro de f0/f1 al calcular x-8 y y+30 (swc1 antes del mtc1 en el original)
+- nomatch gamemod 0x0097C4B0 pauseKeyControl__13PauseMenuTaskFPi: logica reconstruida; asignacion de registros s0-s7 distinta (original sel=s0,this=s1,cnt=s2,dx=s3,dy=s4,old=s5,cur=s6,hit=s7) y el switch (beql) no coincide; 720 permutaciones de declaracion probadas, mejor 183 B distintos
+- nomatch gamemod 0x00981A80 UpdateKnot__16TReflectingWaterFv: bucles do-while guardados y cuerpo correctos; difieren los registros s (original m=s0,n=s1,src=s2,dst=s3) y numeros de registros float en el cuerpo (163 B distintos)

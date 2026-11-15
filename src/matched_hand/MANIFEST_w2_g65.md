@@ -1,0 +1,13 @@
+# w2 grupo 65
+- acmod 00A18310 ctrl_pos__14TutHitmarkTaskFv: match (c)
+- aomod 009DF090 KomEtcMgrInit__Fv: nomatch - con 8 stores explicitos por iteracion (i+=8) coincide el tamano; difiere solo el scheduling: orig pone addiu a1(&D_A0F000) tras a0=0 y addiu a0,8 tras el sw 0x18; mio hoistea addiu a1 tras el lui
+- aomod 009DFB60 putItemGetScr__15ItemGetDispTaskFv: nomatch - switch(char) casos 0-2/3-6 coincide salvo orden: orig lui a1 / sll v1 / addiu a1; mio lui a1 / addiu a1 / sll v1
+- aomod 009ED8C0 checkMissionCompleteMessageDispTiming__11Komono3TaskFv: match (c++)
+- bs2mod 009CA2C0 DisableCollision__9Boss2TaskFv: nomatch - orig pone i=0 (or a1,zero,zero) en delay slot del bnez y a1 como i; mio nop en el delay slot o i en otro registro
+- bs2mod 009D3BD0 CtrlPost__22TFlyingPillarBlockPartFv: nomatch - solo difiere el orden de 'or a1,zero,zero' y 'addiu a2,s0,0x2C' antes del jal (orig a1=0 y addiu a2 en delay slot)
+- bs3mod 009C9390 DisableCollision__9Boss3TaskFv: nomatch - igual que bs2/bs4: orig delay slot del bnez con i=0 y nop dentro del cuerpo tras el sw; mio no
+- bs3mod 009CDF60 CtrlPre_Disappear__13TBoss3BombEyeFv: match (c++)
+- bs3mod 009CEDB0 CtrlPre_Slash__11TBoss3LaserFv: match (c++)
+- bs4mod 009C9E90 StartShusoku__6TBoss4Fv: nomatch - orig deja 'addiu t0,zero,0x40' en el delay slot del jal tras a2/a3=0; mio lo hoistea justo tras el ori de a1
+- bs4mod 009CD000 DisableCollision__6TBoss4Fv: nomatch - cuerpo del bucle coincide con Chk() ternario (movz); difiere delay slot (orig i=0 en delay del bnez, nop tras el sw del cuerpo) y reparto de registros
+- bs4mod 009D0FF0 __ct__14TSt4YamiKomonoFv: nomatch - orig guarda this en 0x1C(sp) y lo recarga tras cada llamada (sw a0,0x1c(sp)); mwcc -O4,p lo deja en s0, no se logro reproducir el spill

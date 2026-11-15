@@ -1,0 +1,5 @@
+# Grupo 223 (w2)
+- nomatch trnmod 0x009E69B0 failed__12TrainingTask: casi; con switch(st){case0 fallthrough case1; default: return} difieren 32 B: el 5o arg (t0=0x40) de func_217C30 va en el delay slot del jal en el original y mwcc lo sube antes del ori a1; y el `b exit` del default lleva `lq ra` en el delay slot (nosotros nop).
+- nomatch trnmod 0x009EAED0 trn_02_init__12TrainingTask: el switch(g72C8) con casos 0,1,2 da el orden de comparacion correcto (2,1,0) pero mwcc duplica el `sb 6F6C` y el `li` de cada caso; original comparte la cola (b L58; sw en delay). 172 B distintos, obj 300 B vs 288 B.
+- nomatch aomod 0x009F3EA0 new_KomonoDishKowareTask: registros y estructura OK (ramas duplicadas); quedan 92 B: orden de `move t0,s2`/`li a0,0x8C` y el delay slot del `beqz a0` (original lleva `move a1,s0`, nosotros nop).
+- nomatch bs2mod 0x009C8EA0 HitMarkEff2__9Boss2Task: firma (this, flag, idx); quedan 180 B: asignacion s0/s2 (pz vs flag), prologo con sll tras los sq, y a1=&v en el delay slot del jal func_1E1500 (nosotros antes del jal); obj 296 B vs 292 B.

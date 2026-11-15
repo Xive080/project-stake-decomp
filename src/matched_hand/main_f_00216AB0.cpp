@@ -1,0 +1,15 @@
+// SprPut__FP7SPR_ARG @ 0x216AB0 (main) - byte-match a mano [verificado con -lang c y c++ -O4,p]
+extern char g_004A2238_char[];
+int c_001AE790(...);
+
+void f_00216AB0(int *a0) {
+    int t0 = a0[18];
+    char *p = g_004A2238_char + t0 * 80;
+    if (*(int *)(p + 72) != 0) {
+        a0[0] = *(int *)p;
+        a0[1] = *(int *)(p + 4);
+        a0[2] = *(int *)(p + 8);
+        a0[17] = *(int *)(p + 68);
+        c_001AE790(a0, p, t0);
+    }
+}

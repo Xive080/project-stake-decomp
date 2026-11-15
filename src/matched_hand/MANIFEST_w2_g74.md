@@ -1,0 +1,13 @@
+# Manifest w2 g74
+- optmod 0x00934A90 pressDecideFocusNo__12CsOptionTaskFv: nomatch - mi version (int r=-1; if(f(0)) r=a; else if(f(1)) r=b) da 100 B vs 96 B; difiere el scheduling del prologo (orig: move s1,a0 antes de sq s0, li s0,-1 en delay del primer jal)
+- shpmod 0x009D0520 __dt__12OriginalTaskFv: match (src/matched_hand/shpmod_f_009D0520.cpp)
+- trnmod 0x009DF220 __dt__12TrainingTaskFv: nomatch - 100 B vs 96 B; tras jal func_227780 el segundo beqz s0 no recibe el lui en el delay slot (en mi version queda nop)
+- acmod 0x00A104E0 new_DemoCtrlTask__Fv: nomatch - registros s0/s1 ya cuadran (declarar s0,s1 antes); falla la cola: orig 'move a0,v0; beqz a0; li a1,1; jal ctor; nop', mio 'beqz v0; nop; jal; move a0,v0'
+- acmod 0x00A13BF0 new_RankHaikeiPutTask__Fv: nomatch - misma diferencia de cola que new_DemoCtrlTask (move a0,v0 antes del beqz a0)
+- aomod 0x009EA4B0 setDynaParam__11Komono3TaskFii: nomatch - 100 B iguales, solo difiere orden: orig 'sw v0,0x15C(a0)' antes de 'addu at,v1,at'; mio al reves (tabla ((short*)0x1FB73E4)[j] absoluta)
+- aomod 0x009ED970 orgCtrl__11Komono3TaskFv: match (src/matched_hand/aomod_f_009ED970.cpp)
+- aomod 0x009F6D40 setDynaParam__11Komono2TaskFii: nomatch - mismo swap sw/addu que Komono3Task
+- bs2mod 0x009C76D0 CheckDamageEnd__9Boss2TaskFv: match (src/matched_hand/bs2mod_f_009C76D0.cpp)
+- bs2mod 0x009CAD50 GetMotAngle__9Boss2TaskFi: nomatch - cadena de beq (0x101,0xEF,0x109,0x108,0x107,0x100,0xEE); if-chain da 120 B y switch 136-148 B vs 96 B
+- bs3mod 0x009CAE50 EntryCollision__14Boss3XWingTaskFv: match (src/matched_hand/bs3mod_f_009CAE50.cpp)
+- bs4mod 0x009CE080 SetRunKindRand__6TBoss4Fv: match (src/matched_hand/bs4mod_f_009CE080.cpp)

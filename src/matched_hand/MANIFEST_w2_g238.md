@@ -1,0 +1,5 @@
+# w2 grupo 238 (gamemod) - 0 matches
+- nomatch gamemod 0x0092BF70 Shoot_VS_MoveBox__13ColliCtrlTaskFP9EnemyTaskUi: asm{.word} para vsqi/vlqd, 304 B y misma longitud; solo difiere la copia de struct 64 B (orig: src en $a1 y copia en $a3, dst $a2; mio: src/dst sin copia extra) y orden de moves s1/s2/s0 (orig s1=a1,s2=a0,s0=a2).
+- nomatch gamemod 0x00930320 __ct__16LifeUpEffectTaskFi11tagNLpoint3ff: this en 0x3C($sp) se logra con un miembro con destructor (struct Q{~Q();}); 304 B igual; quedan diferencias de asignacion de registros (this en $v1/vtable en $a0 en orig) y planificacion de los div.s (g en $f3/-g en $f2 en orig), ~99 bytes.
+- nomatch gamemod 0x00946170 CtrlPre__9TFireDustFv: 304 B igual y cuerpo equivalente (func_1A9140(int,float t)); difiere asignacion de s-regs (orig this=$s1, p=$s0; mio this=$s0, p=$s1) y orden de carga lwc1 0x12C/0x128 vs mtc1 $zero, ~100 bytes.
+- nomatch gamemod 0x0094A270 Init__9CBlurLineFP11tagNLpoint3P11tagNLpoint3iif: cuerpo equivalente (296 B vs 304 B); orig deja sll $a0 antes del div.s y 'nop nop jal nop' (delay sin rellenar) y un nop al final del cuerpo del bucle; mwcc mio rellena el delay con el sll.

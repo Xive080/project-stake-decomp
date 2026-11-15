@@ -1,0 +1,3 @@
+# MANIFEST w2 g466
+- gamemod 0x0095ABD0 colliFunc__12EnZombieTaskFv: nomatch (-lang c++; casi: 836 B vs 832 B. Falta: en las dos llamadas Colli_Ball_VS_* el orden `move $a0,$s0` / `addiu $a1,$sp,0x20` sale invertido; en el segundo bloque el reparto $v0/$v1 del test de flags (movz) difiere; en el final `lui $v1,0x2000` deberia ir en el delay slot del beqz)
+- gamemod 0x00977120 adjChest__7NpcTaskFii: nomatch (VU0 push/pop via asm .word; no cuadra el prologo: el original usa s0-s6 y acceso a tabla `lui $at/addu/lh lo($at)` que no se reproduce, ni el reparto de registros s1/s2/s3; no se llego a converger)

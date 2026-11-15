@@ -1,0 +1,13 @@
+# w2 grupo 112
+- match bs5mod 0x009CD220 StartDestroy__9TBoss5IceFv: bs5mod_f_009CD220.cpp (c)
+- match bs6mod 0x009C7E80 actDelete__9Boss6TaskFv: bs6mod_f_009C7E80.cpp (c; switch con case 0 y case 1)
+- match gamemod 0x0094D420 Put__17TBsickleShutsugenFv: gamemod_f_0094D420.cpp (c++; vsqi/vlqd como .word)
+- nomatch bs5mod 0x009CAC70 DamageToPlayer__6TBoss5Fv: solo planificacion del call a func_217C30 (5 args): orig deja 'move a0,s0' en el delay del bne y t0=0x40 en el delay del jal (orden a1,a2,a3,t0); mwcc pone t0 antes de a2/a3 y nop en el bne (6 words)
+- nomatch bs6mod 0x009D2C80 __dt__14Boss6XWingTaskFv: igual que el resto de dtors: mio 4 B mas; el orig rellena con 'lui v0' el delay del 2o beqz a0 (mio nop)
+- nomatch gamemod 0x0092E7C0 __ct__16TyakudanCtrlTaskFv: con this volatile (spill 0x1C(sp)) y do-while casi todo cuadra; difiere el ultimo call: orig lui/addiu v0 de D_982600 + lw a1,8(v0), a0 una sola vez y t0=move a0; mio lui a1 + lw directo y recarga de this
+- nomatch gamemod 0x009435B0 loop__10ManySeTaskFv: cuerpo igual salvo la planificacion del call a func_217C30 (t0=0x40 antes de a2/a3 en mio; el orig lo deja en el delay del jal), 3 words
+- nomatch gamemod 0x00955380 adjPos__13EnVampireTaskFii: con c++ (clase con metodo miembro, this=&g_obj) solo difiere el orden 'move a2,v1' / 'addiu a0,gp' (orig: addiu a0,gp en el delay del jal; mio al reves), 2 words
+- nomatch gamemod 0x009571C0 __dt__13EnVampireTaskFv: ver bs6mod 009D2C80 (mismo patron; 4 B mas por el lui del delay no hoisteado)
+- nomatch gamemod 0x00974B70 b6_bs01_00_mae_pre_Job__7NpcTaskFv: una sola instruccion: orig 'swc1 f2,0x1CD0(s0)' al clamplear a 1.75f, mio 'sw v1' (reutiliza el registro entero de la constante); probado local float, static const, double, c++
+- nomatch gamemod 0x00977460 adjPos__7NpcTaskFii: mismo asm que EnVampireTask::adjPos; mismo 2-word swap addiu a0,gp / move a2
+- nomatch gamemod 0x00978000 __dt__7NpcTaskFv: ver bs6mod 009D2C80 (mismo patron dtor)

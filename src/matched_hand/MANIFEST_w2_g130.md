@@ -1,0 +1,13 @@
+# Manifest w2 grupo 130
+- match   main 0x001D4A80 dofCtrl__11DofCtrlTaskFv (c++) -> main_f_001D4A80.cpp
+- nomatch gamemod 0x00953360 weakInit__13EnVampireTaskFv - con #pragma opt_loop_invariants off el cuerpo casi coincide; difiere la asignacion de registros del bucle (orig i=a2,max=a3,idx=t0,off=t1, puntero cargado en a1; el mio lo deja en v0)
+- nomatch gamemod 0x0096DC20 GameOverTaskConst__Fv - primer bloque de llamadas igual; difiere el delay slot del beqz tras func_1A4100 (orig: a0=v0 en el slot y a1=1 en el slot del jal ct; mio: nop y a0=v0 en el jal)
+- nomatch gamemod 0x0096DD80 __dt__14GmOverCtrlTaskFv - estructura casi igual; difiere asignacion de registros (orig vtbl ptr en a0 y v=v1; mio al reves) y el segundo if(p)/delay slots
+- nomatch gamemod 0x0096EE60 new_MapSprPutTask__Fiff - casi: solo difiere el orden de carga de las constantes float (orig 1.0f->f15 antes que 0.8f->f14)
+- nomatch gamemod 0x00981E50 __ct__20TReflectingWaterPostFv - ctor con base virtual donde 'this' se vuelca a 0x2C($sp) y se recarga; no reproducible con clase C++ real (no vuelca) ni con volatile
+- nomatch hntmod 0x009C9240 UpdateMviBillBoard__FP19MVI_BB_UPDATE_PARAM - casi: orig carga a1=p->0 antes que a0=p->4, pone a3=0 temprano y t0=-1 en el delay slot del jal; mio al reves
+- nomatch hntmod 0x009C9D90 HFileFadeInStart__Fv - globales sdata (gp) y stores OK; difiere que mwcc sube lw $a0,gp(sdA) al inicio y el orig lo deja justo antes del jal (tras los sw)
+- nomatch main 0x001D2720 writePol__6CClothFv - casi: solo difiere el orden de inicializacion antes del b (orig t0,t2,t3 y a2=9 en el delay slot; mio a2=9 primero)
+- nomatch main 0x001D7E30 st3_egure_loop__12DynamicsTaskFv - usa vsqi/vlqd (VU) salvando vf28-31; las restauraciones van en delay slots duplicados que mwcc no genera desde asm inline
+- nomatch main 0x001EDA90 reset_SightPosPl__11GunMgrClassFi - mwcc funde d==0||d==1 en sltiu; el orig usa beqz + bne separados; no encontre forma que lo evite
+- nomatch main 0x001F4A00 __ct__14McchkYesNoTaskFv - igual que TReflectingWaterPost: ctor con base virtual con 'this' volcado a 0x2C($sp)

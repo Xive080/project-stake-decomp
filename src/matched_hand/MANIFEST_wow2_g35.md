@@ -1,0 +1,3 @@
+# wow2 grupo 35
+- nomatch main 0x001AB8B0 nlCharacter (404 B): mismo tamano; mejor intento 75 B distintos. Queda: la constante 64-bit se pliega (0x5DD408000) en vez de 5<<32 sin plegar OR 0xDD408000; el original carga gP (-0x7520) despues de gB y asigna t0/t1 a los temporales (u<<4,v<<4,t0+0x80,t1+0x80 calculados antes del primer sw); el mio carga gP antes y usa a1/a0. Cast float->int con asm{cvt.w.s;mfc1}.
+- nomatch main 0x001AC6C0 nlSetPixelClipping (408 B): mismo tamano con sc=(short) y asm inline; diferencias: el original hace li v0,1 antes de lw v1,type y dsll32 a1,v0,16 en el delay slot del bne (dsra32 solo en else), s1/s2=x1/x2, s0/s3=y1/y2 (el mio s0..s3 en orden x1,x2,y1,y2), 2 nops tras andi del bucle DMA, y p[2]=0x10000000 (no |3).

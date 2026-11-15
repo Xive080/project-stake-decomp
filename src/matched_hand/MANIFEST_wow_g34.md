@@ -1,0 +1,2 @@
+- nlLog @ 0x001A7DE0 (main): nomatch - bucle 'x>=2' rotado: en el original el lui $v0 (2.0f) va solo en el delay slot de los saltos al cuerpo (cuerpo empieza en mtc1 $v0), mwcc genera un lui duplicado al inicio del cuerpo; 252 vs 260 B.
+- nlQuickInvertMatrix @ 0x001A4F20 (main): nomatch - mismos 260 B, solo orden de planificacion: el original carga m[1][1] (0x24($sp)) y m[2][2] (0x38($sp)) mas tarde, tras los addiu de punteros t3/t4 (52 bytes distintos).

@@ -1,0 +1,4 @@
+- main 001A6AB0 nlLightCutoffSinCos: match (main_f_001A6AB0.cpp, c). Struct de 0xD0 B con campos en 0x68/0xB4/0xC0.
+- main 001ABA50 nlPrintMonitorMode: nomatch - (int)float: el original usa cvt.w.s inline, mwcc en C llama al helper (jal); resto del cuerpo (gp stores, mult, bucle infinito) correcto.
+- main 001AD1E0 nlsndSetStereoMode: match (main_f_001AD1E0.cpp, c). Clave: `int m = mode | 0x220;` antes del if.
+- main 001C77E0 nlaInitGameCredit__Fv: nomatch - en c++ solo difiere el orden: el original pone `move $a0,$zero` entre lui $v0 y addiu $a2 y el segundo sw en el delay slot; el mio deja el move en el delay slot.

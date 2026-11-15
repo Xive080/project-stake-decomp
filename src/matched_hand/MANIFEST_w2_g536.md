@@ -1,0 +1,3 @@
+# w2 g536
+- nomatch main 0x00227BB0 PutFont__11TrnMojiUchiFUiPcf - 1156 B vs 1124 B; mwcc reparte distinto los registros callee-saved (orig: this=s4, str=s3, code=s2, fila=s5, cnt=s7, fp=s0..; flags de fade en pila 0xB0/0xC0/0xD0) y emite lui $at + lb 0x2905($at) para el byte global; el cuerpo (bucle rotado, codigos -1..-8, 0x99/0xA2/0xB9, 0x26, nlObjPut*) esta reconstruido pero no cae.
+- nomatch hntmod 0x009C84A0 PutAll__12HuntFileTaskFv - con switch(g_mode) casos 0,1,2 (VU0 via asm .word 0x4bede37d.. y 0x4bff6b7e..) sale 1132 B vs 1128 B: orig llena el delay slot del primer beq (addiu $v0,1) y mi salida pone nop; resto de bloques equivalente.

@@ -1,0 +1,13 @@
+# w2 grupo 89
+- optmod 0x0092BEA0 put__11CCsoptPanelFv: match (c++) -> optmod_f_0092BEA0.cpp
+- main 0x0020D310 oskDispFunc__10ErsPplTaskFii: nomatch - mi beql/else duplica `move a0,s1` (116->120 B) o usa bnez+nop; el objetivo tiene beql con el move solo en el slot
+- main 0x00213770 __dt__14PostPlayerTaskFv: nomatch - dtor con vbase (C a mano): solo difiere el delay slot de `beqz a0`: objetivo `lui` en el slot, mio nop (o addiu en el slot con 116 B)
+- main 0x002137F0 __dt__13PrePlayerTaskFv: nomatch - mismo patron que PostPlayerTask (delay slot de beqz a0)
+- main 0x00214150 entryBankObj_STAT_03__12PolyMgrClassFv: nomatch - casi (116 B); difiere en 0x48: objetivo `bnez` del bucle con `li v0,1` en el slot, mio nop y li despues
+- main 0x00215CC0 __dt__12MviTransTaskFv: nomatch - mismo patron que PostPlayerTask
+- main 0x00215D40 __dt__11OverLapTaskFv: nomatch - mismo patron que PostPlayerTask
+- main 0x002168A0 init1st__14SofdecMgrClassFv: nomatch - args de memset: objetivo a1 antes del jal y a2=0x20 en el slot, mio al reves; ademas orden de los sw/lui finales
+- main 0x0021A330 initOndemandTex__11TexMgrClassFii: nomatch - orden de args de alloc: objetivo a1,a0 y `li a2` en el slot; mio li a2 primero y move a0 en el slot
+- main 0x0021B560 setEnMat__25TrnKomonoTumiageColliTaskF11tagNLmatrix: nomatch - 116 B, solo difiere el orden del prologo (objetivo sq ra antes de addiu a3/a2, mio despues)
+- optmod 0x0092B540 __dt__18JvsConnectMainTaskFv: nomatch - mismo patron que PostPlayerTask (no probado aparte)
+- optmod 0x0092CE70 __dt__12CsOptionTaskFv: nomatch - mismo patron que PostPlayerTask (no probado aparte)

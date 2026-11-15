@@ -1,0 +1,2 @@
+# w2 grupo 687
+- nomatch optmod 0x0092CEF0 __ct__12CsOptionTaskFv (0x6004 B, 6145 instr): ctor gigante con ~86 CCsoptPanel y ~63 CCsoptCompositeScr inlinados (new + ctor + virtual 0x20 con floats). El original mantiene `this` en pila ($sp+0x78/0x7C) y lo recarga antes de cada uso; mi prefijo en C++ lo guarda en $s0 (difiere ya en el prologo: addiu $sp -0xD0 vs -0x30, y cada acceso lw 0x78($sp)). Ademas el vtable de CCsoptCompositeScr se llama en 0x20 vs 0x28 en mi borrador. No cabe en presupuesto; no se creo fichero .cpp.

@@ -1,0 +1,4 @@
+- nomatch gamemod 0x009447F0 born__15TSmokeParticlesFf (448 B) - cvt.w.s inline (float->int) sin helper; mwcc en C emite jal fptosi (416 B vs 448 B), bloqueo conocido; resto del cuerpo (anillo de particulas, rand, constantes en f20-f22) reconstruido
+- nomatch gamemod 0x00956B80 LocalLightOn__13EnVampireTaskFv (448 B) - macros VU (vsqi/vlqd) inline y accesos gp ($gp-0x7240/-0x7338) con lb/lh a 0x500F06/0x500F14; no intentado por requerir asm .word de VU
+- nomatch main 0x001FCA60 entryBodyNo_STAT_01__15OneSkinMgrClassFP11DATAENT_REQ (448 B) - 448 B igual, 157 bytes distintos: con globales en struct lejano y gp para el global pequeno el cuerpo casi coincide; el orig rellena el delay slot del bnez (pC!=0) con 'lui $at' del bloque fallthrough y el mio deja nop, lo que desplaza el resto del bloque OpenAfs/GetFsizeSct
+- nomatch main 0x0020A370 backWaitPos__10PeopleTaskFv (448 B) - usa cvt.w.s inline tras nlArcTan2 (bloqueo conocido) mas fptosi; no intentado

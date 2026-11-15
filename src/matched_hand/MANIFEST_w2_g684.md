@@ -1,0 +1,2 @@
+# w2 g684
+- nomatch main 0x001D0300 fixVtx__6CClothFP11tagNLmatrix (6940 B): no se intento el C completo. Funcion con switch de 23 casos (tabla jtbl_002C0AC0), cada uno un doble bucle sobre vertices (stride 0x50, campos 0x18/0x1A/0x1C) con constantes de mezcla distintas, ramas por indice, un caso con global en $gp y llamada a bos2MantMove, y vsqi/vlqd de VU0 alrededor de las llamadas (asm .word 0x4bede37d etc). Excede el presupuesto de ~40 min; sin diff de hand_check.

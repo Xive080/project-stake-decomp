@@ -1,0 +1,3 @@
+# w2 g577 manifest
+- nomatch main 0x00208230 PreDispSurvive__10PeopleTask (0x5A0): logica reconstruida y compila con -lang c++; con #pragma opt_loop_invariants off los bucles quedan casi igual, pero el 1.0f inicial se carga en $a0 en vez de $v1 (el por s1,a0 no cae en el delay slot de bc1f) y la presencia de asm{.word} para vsqi/vlqd desactiva la reduccion de fuerza de bucles (indices sll/addu en vez de punteros incrementales); 1540 B vs 1440 B.
+- nomatch trnmod 0x009E08A0 select_put__12TrainingTask (0x5A4): borrador completo compila (1516 B vs 1444 B); difieren la asignacion de registros (s4/s5 this, f20/f21), hoisting de punteros y los vsqi que el original deja en delay slots (asm{.word} actua de barrera del scheduler).

@@ -1,0 +1,14 @@
+# w2 g51
+- match trnmod 0x009E8D60 close__14TrnGeneralTaskFv (c++, switch 0/1/default con return)
+- match acmod: ver nomatch abajo
+- nomatch acmod 0x00A19440 dispLifePtclInit__18TutorialSampleTaskFv: el bucle coincide, pero el original termina con mtc1 $zero,$f0 antes del bucle y swc1 $f0,0x18($a2) en el delay slot del jr; mwcc emite sw $zero (1 instr menos, 68 B vs 72 B)
+- nomatch aomod 0x00A06120 AttackStartShoot__Fv: 18 bytes difieren solo en planificacion (li 0x12 y li 0x5d se hoistean antes de sb/sw; en el original quedan en orden de fuente y addiu a0 va en el delay slot del jal)
+- match bs2mod 0x009CB5D0 TurnPos__9Boss2TaskFP11tagNLpoint3i (c++, vsqi/vlqd como .word)
+- match bs3mod 0x009C6B50 ExecCmd__9Boss3TaskFv (c++, pragma opt_loop_invariants off)
+- match bs3mod 0x009CD830 CtrlPost__10TBoss3BombFv (lang c, switch case 1,0,9)
+- match bs4mod 0x009C5B90 CtrlPost__6TBoss4Fv (c++)
+- match bs4mod 0x009C9D00 DispLife__6TBoss4Fv (c++, (x&0x800)?1:0)
+- match bs4mod 0x009CBB50 actShoukan__6TBoss4Fv (c++)
+- match bs4mod 0x009CD6B0 TurnPos__6TBoss4FP11tagNLpoint3i (c++, .word)
+- match bs4mod 0x009D25C0 PrePut__15TBoss4HensinEffFv (c++)
+- match bs5mod 0x009C78B0 DispLife__6TBoss5Fv (c++)

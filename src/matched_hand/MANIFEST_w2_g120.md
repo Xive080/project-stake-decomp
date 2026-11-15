@@ -1,0 +1,13 @@
+# w2 g120
+- match bs6mod 009CB890 CtrlPut__14Boss6XWingTaskFv (lang c; ternarios nulos escritos como if explicitos)
+- nomatch bs6mod 009D2BE0 __dt__10TBoss6XBatFv: solo difiere el orden: orig pone `li a1,0` antes de `sw a2,0x30(v1)`; el mio lo pone tras `lw v1`
+- nomatch gamemod 0093B1E0 EnPartsChain__FP9EnemyTaskUcUcScScSc: `addiu a3,2` va tras los moves a1/a2 en orig; el mio lo pone antes del move a0->s5 (31 bytes)
+- nomatch gamemod 009441A0 __dt__12TDistBodyEffFv: igual que TBoss6XBat (li a1,0 antes del sw a2,0x30(v1))
+- nomatch gamemod 0094A100 new_BlurLineMark__FP4ANPOiif: orig llena el delay slot del beqz con `move a1,s4`; el mio deja nop (160 B vs 156)
+- match gamemod 0094D0F0 __dt__17TBsickleShutsugenFv (lang c; struct W con campos en offset y &t->m reevaluado en linea)
+- nomatch gamemod 0094DC50 __dt__11THeatScreenFv: igual que TBoss6XBat (li a1,0 antes del sw a2,0x30(v1))
+- nomatch gamemod 0094DE80 __dt__15TSmokeParticlesFv: igual que TBoss6XBat (li a1,0 antes del sw a2,0x30(v1))
+- nomatch gamemod 00950440 Get_Child_BODYPTSub__FiP7_BODYPT: asignacion de s-regs distinta (orig p=s0,id=s1,i=s2,q=s3) y falta `move v0,zero` en delay del bucle (160 B vs 156)
+- nomatch gamemod 00951300 EN_HighGet__FP9EnemyTaskP11tagNLpoint3: 12 bytes; el primer temporal float va a f2 (orig f0) y el `lui 0x461c` se hoistea mas tarde que en orig
+- match gamemod 0095FA40 __dt__12EnZombieTaskFv (lang c)
+- nomatch gamemod 009795C0 HitMarkWallConstParticle__FP6HMWPRM: solo difiere delay slot del beqz (orig `li a1,1`, mio nop) - 160 B vs 156

@@ -1,0 +1,2 @@
+- nlDmaWaitFinish @ 0x001A8540 (main): libreria - estilo gcc/ee-as (nops de relleno en bucle, b+nop, lui $at con offsets negativos); no mwcc
+- nlArcTan2 @ 0x001A79A0 (main): libreria - estilo gcc (sq/lq $ra, move como paddub, nop tras c.lt.s/div.s, b+nop); no mwcc

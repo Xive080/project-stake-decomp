@@ -1,0 +1,13 @@
+# w2 grupo 25
+- bs2mod 009CB2E0 AtcPlFlgClear__9Boss2TaskFv: nomatch - con extern int g[2] (sdata, addiu gp ok) el cuerpo coincide, pero mwcc deja nop en el delay slot de beq en vez de poner el sll $a1 (original: beq; sll en delay)
+- bs3mod 009C74D0 CheckWeakHit__9Boss3TaskFi: nomatch - original: beq v,1 / beqz v / b con v0=1 y move v0,0 en delay; mwcc emite bnel/movn o xori/sltiu segun la forma (~15 variantes)
+- bs3mod 009C9770 AtcPlFlgClear__9Boss3TaskFv: nomatch - igual que bs2mod (delay slot sll)
+- bs3mod 009CB740 CtrlPost__15Boss3SubchrTaskFv: match -> bs3mod_f_009CB740.cpp
+- bs4mod 009CCCE0 SeqCmdPop__6TBoss4Fv: match -> bs4mod_f_009CCCE0.cpp
+- bs4mod 009CE430 RaiseGareki__6TBoss4Fi: nomatch - solo difiere el scheduling (original: sw $a3 antes de addiu $v1,2; el mio intercambia) y registros a3/v1
+- bs4mod 009CE460 RaiseGareki2__6TBoss4Fi: nomatch - misma causa que RaiseGareki
+- bs4mod 009CE490 RaiseGareki3__6TBoss4Fi: nomatch - misma causa que RaiseGareki
+- bs5mod 009CA4E0 SeqCmdPop__6TBoss5Fv: match -> bs5mod_f_009CA4E0.cpp
+- bs6mod 009C9C20 AtcPlFlgClear__9Boss6TaskFv: nomatch - igual que bs2mod (delay slot sll)
+- gamemod 00949C30 TexRendRestoreEnv__8CTexRendFv: match -> gamemod_f_00949C30.cpp
+- gamemod 0094A550 opmp_blur_line_strip_init__FP19tagNL_PF_StripParamiPv: match -> gamemod_f_0094A550.cpp

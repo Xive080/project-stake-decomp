@@ -1,0 +1,6 @@
+# Manifest w2 grupo 358 (todas nomatch; no hay ficheros .cpp porque ninguna dio OK en hand_check)
+
+- nomatch gamemod 0x00964550 Adv_Dead__12EnZombieTask (492 B): con -lang c++ y switch(st) el tamano coincide (492 B) y el cuerpo es identico salvo el despacho: el original rellena el delay slot del 'beq $a1,2' con 'addiu $v1,$zero,1' (yo emito nop antes de ese addiu, 0x24-0x30). Ademas se necesito escribir `((f&0x1000000)!=0)==0` para reproducir el movz.
+- nomatch main 0x001D4690 dispPlCredit__11CreditClassFffi (492 B): el recorte `(unsigned)n>14?14:n` sale con el bloque s1=14 en linea (bnez) y el original lo coloca fuera de linea con 'beqz $at' + 'b' + swc1 f12 duplicado en ambos brazos; tambien cambia el orden s0/s1. Resto del cuerpo (tabla D_002C0DD0, SprPut) parece equivalente.
+- nomatch shpmod 0x009C7390 shop_buy__12OriginalTask (492 B): tamano igual con switch ordenado 9,10,11,12; difiere el despacho (el original pone 'move $a0,$s1' en los delay slots de cada beq, yo pongo 'addiu $a1,..'), el registro this=$s1/n=$s0 y 'beqz'+'b' en el if (st==1)/(st==0).
+- nomatch trnmod 0x009F1140 hitMove__12CTrn10KomonoFv (492 B): yo 500 B. Dos diferencias: el original rellena los delay slots de los dos recortes enteros de i44 (+-0x1000) con el 'addiu $v1' y yo dejo nop (2 nops de mas), y mis lwc1 de f8 se hoistean sobre el 'addu' de la tabla D_502600.

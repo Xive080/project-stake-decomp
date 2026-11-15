@@ -1,0 +1,3 @@
+# w2 grupo 561
+- nomatch main 0x002219A0 st3BossHashira__14TrnKomono2TaskFv (0x524): borrador estructuralmente correcto (-lang c++, asm{.word} para vsqi/vlqd, inline IN() para el rango de floats); 1308-1460 B segun variante vs 1316. Diferencia: asignacion de registros desde el inicio (el original carga el global en $a1 y la constante 0x208 en $v0, mwcc da $a2 y $v1), y el booleano del rango (bc1t/b/b con $v0) no se reproduce exactamente.
+- nomatch bs3mod 0x009C4880 __ct__9Boss3TaskFP11ENEMY_TABLE (0x52C): ctor con `this` derramado en 0x3C($sp) y recargado antes de cada acceso (estilo sin optimizar); no se reprodujo el derrame (el borrador parcial compila con `this` en $s0, 68 B vs 1324 B). Sin intentar el cuerpo entero.

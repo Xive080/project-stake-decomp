@@ -1,0 +1,3 @@
+# g607
+- gamemod 0x0093DE60 Ctrl2_Pre__13EnEtcThrowObjFv (1932 B): nomatch - no se intento un match completo; contiene guardado/restauracion de $vf28-31 con COP2 (vsqi/vlqd, no emitibles desde C normal de mwcc) alrededor de llamadas a func_1B00E0/1AFC00, switch en 0x15C/0x19C y mucha aritmetica float con constantes; fuera de presupuesto.
+- gamemod 0x0095A110 prtsDispFunc__12EnZombieTaskFP7_BODYPT (1952 B): nomatch - no se intento un match completo; dos tablas de saltos (jtbl_009B57E0/009B5790), el mismo guardado COP2 de $vf28-31 y ~480 instrucciones con layouts de struct desconocidos; fuera de presupuesto.

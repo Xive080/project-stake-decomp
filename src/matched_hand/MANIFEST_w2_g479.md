@@ -1,0 +1,3 @@
+# w2 g479 (hand byte-match)
+- nomatch aomod 0x009E2AD0 ctrlPost__8ItemTaskFv: mejor intento 844 B vs 880 B; cadena (f&8)&&!i1A0 / (f&2&&f&4)/(f&2)/(f&4) con bool movz casi estructurada, pero el reg-alloc del bool (orig a0=1,v1=andi; mio v1/a0) y cuatro instr. de comprobacion repetidas difieren
+- nomatch gamemod 0x0096B830 Move_Ema__12EnZombieTaskFv: cuerpo casi igual (switch st 0/1/2 con fallthrough); difiere el delay slot del primer beq (orig rellena 'addiu a1,1' y reutiliza a1 en el movz), la copia de vec D_009A1DA4 (orig lui+addiu y 3 lwc1/swc1) y el relleno de delay slot en el switch de mot

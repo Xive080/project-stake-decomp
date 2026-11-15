@@ -1,0 +1,13 @@
+# w2 grupo 151 - resultados (0 match, 11 nomatch, 1 sin intentar a fondo)
+- nomatch bs2mod 0x009C7D20 SetDiffParam__9Boss2TaskFv - 208 B iguales, solo difiere asignacion de registros en el calculo de la direccion de tabla: orig lbu->a1, r<<4->a2, D->a0; mio lbu->a2, r<<4->a0, D->a1 (7 instr.). Probados E[][2], punteros, locales int/short/uchar, orden de operandos.
+- nomatch bs2mod 0x009CD320 __dt__14TBoss2xTameEffFv - dtor con EH (frame $fp 0x60, jal 1C7140 muerto); plantilla ya agotada por otros grupos, no reproducida.
+- nomatch bs2mod 0x009D11C0 __dt__18TSonicWaveEffHahenFv - igual que 009CD320 (dtor con EH).
+- nomatch bs2mod 0x009D29D0 CalcAlpha__15TBoss2TransformFfP11tagNLpoint3 - cvt.w.s solo sale via asm{.word 0x46000024}; con asm la funcion queda con frame/regs de float distintos (212 B vs 208 B): el orig reparte f3=a,f2=b,f0=4.0,f4=0.0 y mio no, y el addiu a0,0xA80 del bnel se duplica en el bloque else.
+- nomatch bs4mod 0x009D21B0 __dt__15TBoss4HensinEffFv - dtor con EH (igual que 009CD320).
+- nomatch bs6mod 0x009CD4A0 Approach__10TBoss6XBatFv - casi: 204 B, una sola instruccion distinta en 0x94: orig `swc1 $f3,0x1F0($a0)` (t=1.0f desde el registro FPR de la constante), mio `sw $v1,0x1F0($a0)`. Resto igual con c++ + inline chk(){return (f&8)?1:0;} y `cx += t*(tx-cx)` x3, `t += step`. Probadas ~15 variantes de la constante (local, funcion inline, global, cast, orden); asm la rompe.
+- nomatch gamemod 0x00937D90 __dt__11BnCtrlTask4Fv - plantilla dtor con vbase inline (delay slot del beqz $a0 con lui), no intentado a fondo: otros grupos agotaron ~17 variantes.
+- nomatch gamemod 0x0093B110 new_EnEtcParts__FP9EnemyTaskiiiUiScSc - patron new+ctor: el orig llena el delay del beqz con move a0->a2 y deja addiu a1,1 al final; el mio deja nop y pone a1=1 primero; ademas orden s7/$fp invertido (208 vs 212 B).
+- nomatch gamemod 0x009425C0 new_EnEtcThrowObj__FP4ANPOUiUiUiP9EnemyTaskUii - igual que new_EnEtcParts (mismo patron new+ctor, tam 0x210).
+- nomatch gamemod 0x00946DF0 HitMarkWallConstLine__FP6HMWPRM - casi (208 B, c++ con asm .word para vsqi/vlqd, switch 0x3E8/0x3E9): solo difiere el scheduling de `move a0,s0` / `addiu a1,sp,0x20` (orig: move a0 antes del jal y addiu a1 en el delay; mio al reves) en las dos llamadas jal 1AFC00 y new_BlurLineEff.
+- nomatch gamemod 0x00951F00 prtsDispFunc__15PetitZombieTaskFP7_BODYPT - cadena de comparaciones id==0xE,0xB,7,4 con addiu en delay slots (switch/if/goto probados): mio deja nop en los delay y la ultima es bne en vez de beq+b; +4 B.
+- nomatch gamemod 0x0096EBB0 __ct__13LinePointTaskFifffif - ctor con this volcado a 0x4C($sp) y recargado (clase con base virtual); misma clase de fallo que otros __ct__ (MapInfoSetTask, TReflectingWaterPost), no intentado.

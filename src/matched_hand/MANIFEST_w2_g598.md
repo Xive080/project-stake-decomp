@@ -1,0 +1,3 @@
+# w2 grupo 598
+- main 0021DB20 ctrl__18KomonoTrnRigidTaskFv: nomatch. Prologo, comprobaciones, toda la parte de vectores (hasta 0x434) y el resto del flujo coinciden; difiere solo la suma de 4 centros (0x450-0x548): el orden/registro de los lwc1 (orig x,y,z -> f1,f0,f3; mtc1 zero f14 tras los loads) y el scheduling de add.s. Borrador en scratchpad ctrl_base.cpp (c++, asm .word para vsqi/vlqd).
+- main 001E7BF0 putSub__7CFcvTRSFff: nomatch. cvt.w.s/mfc1 inline (.word 0x46000024/0x44020000) que mwcc no emite desde C (usa helper), y delay slots con branch-likely (beql/bc1tl) no reproducidos; mi borrador sale 1516 B vs 1748 B.

@@ -1,0 +1,13 @@
+# w2 grupo 70
+- main 001F0930 ImmediateExe__13LightCtrlTaskFv: nomatch - con -lang c++ y struct (lt[4] de 0x5C + gl) solo difiere un `move a0,v1` duplicado tras el segundo if
+- main 001F3330 init__13PauseMgrClassFi: nomatch - todo igual salvo que el orig pone `move s0,a0` en el delay slot del primer jalr (lw t9 usa a0); mi compilacion lo adelanta
+- main 001F3450 chkLoadWaitOvlMod__13PauseMgrClassFv: nomatch - casi (bucle por puntero + `.word 13`); orig pone `li a1,5` en el delay del `b` y `move a3,0` antes de addiu a2; mio al reves
+- main 00216990 destroyHandleAll__14SofdecMgrClassFv: match (lang c, llamada virtual por vtbl->f con v0)
+- main 00218CC0 entryOskNameImm__13EntryDatClassFi: nomatch - orig usa slt en $at + bnez con li v0,0x100 en delay; mio usa v0 para slt y a2 para el valor (11 bytes)
+- main 00220480 checkCloseCamPath__14TrnKomono2TaskFif: nomatch - 1 instruccion: `addu a0,v1,a2` vs mio `addu a0,a2,v1` (orden de operandos, c++)
+- optmod 0092C250 put__19CCompositeCsoptItemFv: match (c++, virtual slot 1)
+- optmod 0092C570 resetPosZ__19CCompositeCsoptItemFv: match (c++, virtual slot 10)
+- orgmod 00A113D0 OrgShopLevel__Fi: nomatch - 8 bytes: orden de `move a1,a3` / `li a2,4` (orig mueve a1 antes de cargar 4)
+- shpmod 009CB9E0 shotsw_plcheck__12OriginalTaskFi: nomatch - orig usa beqz/li 1 en delay/b/nop/move 0 sin sltu; mwcc genera sltu o 8 bytes distintos
+- shpmod 009CDCC0 OrgFadeNon__Fv: nomatch - solo el `lw a0,gp` se adelanta al inicio en mio; en orig va tras los stores
+- shpmod 009CDD20 OrgFade__Fv: nomatch - igual que OrgFadeNon (lw a0 del gp adelantado)

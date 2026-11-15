@@ -1,0 +1,15 @@
+// opmp_strip_update__ @ 0x009801A0 0.01f TStage4DarkBG (gamemod) - byte-match a mano
+typedef struct { float **src; } X;
+struct T { char pad[0x28]; float **p; };
+struct P { int a; int n; };
+void f(struct T *t, struct P *p)
+{
+    int n = p->n;
+    float *d = (float *)((char *)p + (n * 5 + 12) * 4);
+    while (n--) {
+        d[0] +=  * t->p[0][0];
+        d[1] +=  * t->p[0][1];
+        t->p = (float **)((char *)t->p + 4);
+        d += 2;
+    }
+}

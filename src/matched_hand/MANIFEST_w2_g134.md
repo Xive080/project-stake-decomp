@@ -1,0 +1,13 @@
+# w2 g134
+- acmod 00A17B30 GetMainMenuNo__Fss: nomatch - estructura de ifs ok (b en a1 in situ, a en v1 por rama) pero mwcc genera 208 B vs 172 B; ramas con return/ lazy-extend de a no reproducidas
+- acmod 00A17FD0 ctrl__12TutPlDamTaskFv: match (c++, asm .word VU0)
+- acmod 00A19080 dispBulletMoveOn__18TutorialSampleTaskFv: nomatch - misma longitud (172 B); solo difiere el orden de scheduling (lw g2 / i=0 en prologo y posicion del lwc1 e->v en el bucle)
+- bs2mod 009CB620 ETurn__9Boss2TaskFiii: nomatch - mejor intento con ABS macro y a&=0xffff;b&=0xffff (prologo igual); difiere la asignacion de registros/layout del tramo final (retb compartido con beql)
+- bs2mod 009CD430 CtrlPut__14TBoss2xTameEffFv: match (c++, asm .word VU0)
+- bs2mod 009D47B0 __dt__13TSonicWaveEffFv: nomatch - 176 B igual; solo falta el nop->lui en el delay slot del beqz de &p->0x104 y orden de addiu a0=this+0x40 antes del sw
+- bs3mod 009C93F0 SetHeight__9Boss3TaskFv: nomatch - todo igual salvo el delay slot del bnez tras (flags&0x40)?1:0 (orig rellena con ori, mwcc deja nop)
+- bs4mod 009CB9D0 SetDeadMotion__6TBoss4Fv: nomatch - cadena de 9 comparaciones de motion y orden mode==3 antes de mode==2 no reproducidos
+- bs4mod 009CD700 ETurn__6TBoss4Fiii: nomatch - igual que bs2mod 009CB620 (cuerpo identico)
+- bs4mod 009CFA80 PutKabeMoyou__6TBoss4Ff: nomatch - solo 2 instrucciones difieren: orig pone addiu s1 (puntero tabla) en el delay slot del b y paddub s0 (i=0) antes; mwcc lo hace al reves
+- bs4mod 009D1050 loop__14TSt4YamiKomono: nomatch - mismo caso (lui/sq s0 y delay slot del b del bucle)
+- bs5mod 009CAD50 ETurn__6TBoss5Fiii: nomatch - igual que bs2mod 009CB620 (cuerpo identico)

@@ -1,0 +1,2 @@
+# w2 grupo 670
+- nomatch gamemod 0x00958360 Ctrl_Put__12EnZombieTaskFv (0xE94 B): funcion enorme con 4 words COP2 inline (vsqi/vlqd vf28-31 via vi13) en el medio, un switch en if-chain sobre 0x5C(s0) con ~12 bucles de 18 entradas (stride 0xF0) y llamadas func_1FE890 por caso; draft m2c obtenido pero no se pudo reconstruir en presupuesto. Prueba parcial: prologue pide frame 0xE0 con sq ra/s0-s3 y swc1 f20-f22 (mi prueba sale 0x30), la diferencia empieza en la primera instruccion; no hay match.

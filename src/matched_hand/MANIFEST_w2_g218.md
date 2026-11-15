@@ -1,0 +1,5 @@
+# Manifiesto w2 grupo 218 (sin matches)
+- bs3mod 0x009CB620 CtrlPut__15Boss3SubchrTaskFv: nomatch. Solo difiere el orden: el objetivo pone `addiu $a3,$s0,0x70` en el delay slot del jal func_1F8D50 (tras `lui/addiu $a0` y el move de $a1); mwcc lo coloca antes del `addiu $a0` (instrucciones 0x2C-0x38). VU vsqi/vlqd como .word (OK).
+- bs3mod 0x009CEF80 CalcBeamGround__11TBoss3LaserFv: nomatch. 8 bytes: el objetivo hace `mov.s $f20,$f0` antes de `addiu $a0,$sp,0x30` tras jal func_1AF9C0; mwcc los emite al reves (0x54/0x58). Resto identico (truco: firma func_1AFAB8(float,void*,void*) arregla el orden de mtc1/a0).
+- bs6mod 0x009D0BA0 CtrlPost__13TBoss6B5WaterFv: nomatch. El objetivo compara estado con 2, luego 1 (cuerpo), luego 0, default con lw duplicado; ni switch (varias ordenaciones) ni cadena if lo reproducen (obj 288 vs 284 B).
+- gamemod 0x0092E5D0 MorphShape__FiPf: nomatch. Bucles anidados con rotacion; mwcc asigna $t0/$a3 al reves y deja nop en delay del beqz inicial (obj 284 vs 280 B).

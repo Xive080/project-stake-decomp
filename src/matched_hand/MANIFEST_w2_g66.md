@@ -1,0 +1,13 @@
+# Manifest w2 grupo 66
+- match   bs5mod 0x009CAA70 CheckSwimMotion__6TBoss5Fv -> bs5mod_f_009CAA70.cpp (lang c)
+- nomatch bs4mod 0x009D2020 __ct__14TBoss4KiriKabeFv: this volatile (spill en 0x1C($sp)) cuadra casi todo; difiere solo el reparto de registros: objetivo vt->$a1 y tabla->$v1, mio vt->$v1 y tabla->$v0 (16 bytes)
+- nomatch bs5mod 0x009CA840 DisableCollision__6TBoss5Fv: cuerpo correcto; objetivo pone 'i=0' en el delay slot del bnez inicial y deja un nop tras el sw del bucle, e i=$a1 / ptr=$a2; mio i=$a2 y nop en el slot
+- nomatch bs6mod 0x009C98E0 DisableCollision__9Boss6TaskFv: igual que bs5mod 009CA840 (offset 0x1DA4, mascara 0x40); mismo desajuste de slot/registros
+- nomatch gamemod 0x0092C270 Shoot_Hit_MoveBox__13ColliCtrlTaskFP9EnemyTask: -lang c++ da todo igual salvo que 'lw e->v' sale antes del segundo lui y el objetivo lo pone despues (2 instrucciones permutadas)
+- nomatch gamemod 0x0092C7F0 Vector_Hit_MoveBox__FP9EnemyTask: igual que el anterior (lw 0xC($a0) permutado con lui hi(D_9BC804))
+- nomatch gamemod 0x0092E380 SpecularErase__Fi: cuerpo correcto; orden del prologo: objetivo lui,addiu sp,addiu v1,sq ra,addu; mio lui,addiu v1,addiu sp,addu,sq ra
+- nomatch gamemod 0x0097A790 setCursorColor__13PauseMenuTaskFv: ramas correctas; objetivo rellena el delay slot del bnez con 'lui $v1,0x3F80', mio deja nop (92 vs 88 B)
+- nomatch gamemod 0x0097B7F0 chgConfigBitR__Fi: cadena de if(a&k) r|=K; mio re-emite el andi tras cada ori (100 vs 84 B), el objetivo reutiliza el andi hoisteado al delay slot
+- nomatch main 0x001CC010 entryExec_STAT_005__15CamPathMgrClassFv: 3 lw permutados; objetivo carga $a2,$a0 y $a1 en el delay slot; mio $a0,$a1,$a2
+- nomatch main 0x001CCD20 getStartFrame__15CamPathMgrClassFi: (int)float usa helper en mwcc; el objetivo lleva cvt.w.s inline (solo cuadra con asm .word)
+- nomatch main 0x001D32D0 entryExec_SeekEndWait__13ColliMgrClassFP11DATAENT_REQ: solo 2 lw permutados ($a2 y $a0 en orden inverso)

@@ -1,0 +1,3 @@
+# w2 g484
+- gamemod 0x00971F50 PostCtrl__7NpcTask (912 B): nomatch - contiene sqc2/lqc2 de VU (vsqi/vlqd vf28-31 vi13) en bloques de guardado de matrices, no expresables desde C; no intentado mas alla del analisis del asm.
+- gamemod 0x0097E120 PutFixedSprite__10ResultTask (912 B): nomatch (c++) - prologo, bucle rotado y switch casi iguales; difieren: delay slot de beq tras comparar con 5 (orig lo rellena con addiu v1,1; el mio deja nop y anade un nop extra antes del beqz), y en el cuerpo del bucle el orig recarga D_009A4B80/lui $at en cada acceso y guarda 1.0f con swc1 f2 (mio usa sw v0). Mi version mide 924 B vs 912 B.

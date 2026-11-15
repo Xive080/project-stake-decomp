@@ -1,0 +1,13 @@
+# w2 grupo 82
+- shpmod 009D01F0 ShopBook_Init__Fv: nomatch - solo difiere el orden del prologo (orig: sq s0; lui v0; move s0,0; addiu s2 / mio: lui; sq s0; addiu; move s0,0); registros y cuerpo ok
+- trnmod 009EC410 __dt__14TrnGeneralTaskFv: match (lang c)
+- trnmod 009ED590 ExecMode__11TrainingBatFv: nomatch - switch 3/2/1/0 correcto en orden pero 116 B vs 108: no rellena con li v1 los delay slots de beq (orig si)
+- trnmod 009EF7F0 __dt__18Trn08KomonoMgrTaskFv: nomatch - orig mete lui v0 en el delay slot del segundo beqz tras jal func_1C7000; mio deja nop (112 B vs 108)
+- trnmod 009F15C0 __dt__18Trn10KomonoMgrTaskFv: nomatch - mismo patron que Trn08
+- acmod 00A138B0 __ct__17RankHaikeiPutTaskFv: nomatch - el orig es codigo sin optimizar (this en stack 0x1C($sp)); ni pragma optimization_level 0 lo reproduce (slot 0x10 y orden distinto)
+- acmod 00A161C0 TitleFadeInStart__Fv: nomatch - estructura correcta (globales 0x503850 como array grande, lui $at); solo difiere que mwcc hoistea lw gp-var al inicio, el orig lo hace tras las 3 stores
+- bs2mod 009C61F0 ControlSwordFire__9Boss2TaskFv: nomatch - 6 bytes: orig guarda 1.0f con swc1 $f2 (mio sw $v1) y carga lwc1 f1=0x22F8 antes que f0=0x22F4
+- bs2mod 009C6400 EntryCollision__9Boss2TaskFv: nomatch - con "int c=(x&0x100)?1:0" y 'return 0' casi cae (solo sobra move v0,zero); sin return mwcc convierte el jal final en tail-call j
+- bs3mod 009C7BE0 HitMarkEff__9Boss3TaskFi: nomatch - (vsqi/vlqd como asm .word) solo difiere orden en el delay slot del ultimo jal: orig move a0,s0 antes / addiu a1,sp,0x30 en delay; mio al reves
+- bs3mod 009C7F30 GetBS3Difficulty__9Boss3TaskFi: nomatch - primer borrador (if-chain 2/1/0) da 100 B vs 108 B: orig tiene beq a1==2/1 con bloques propios y orden distinto; no iterado a fondo
+- bs4mod 009C9E20 StartBunshin__6TBoss4Fv: nomatch - solo 12 bytes: orig ori a1; li a2,a3=0; jal con li t0,0x40 en delay; mio pone li t0 antes del ori

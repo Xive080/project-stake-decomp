@@ -1,0 +1,5 @@
+# Grupo 391 (w2): sin matches
+- nomatch exit__12TrainingTaskFv @ 0x009E6BC0 (trnmod): estructura switch con fallthrough 2/1/0 y pila correctas; difiere el clamp `if (f7c>1.0f) f7c=1.0f`: objetivo `swc1 $f0` (con `lui $v0 hi` en delay slot de bc1t), mwcc genera `sw $v0` entero y deja nop en el delay slot (~190 bytes por desplazamiento).
+- nomatch b3xOtherDisp__7NpcTaskFv @ 0x009728D0 (gamemod): 17 bytes distintos; solo falla el ultimo func_1FE890: el objetivo rellena el delay slot del beqz con `lui $v0 hi(D1)`, mwcc deja nop (576 B vs 576 B con `char *d=D1` antes del if, pero con lui antes del beqz).
+- nomatch ctrl__15OneSkinMgrClassFP10MotObjTask @ 0x001FE650 (main): mismo tamano (576 B); difiere el acceso a la tabla de shorts 0x1F29860[h2C]: objetivo `lui $at; addu $at,idx,$at; lh lo($at)` con v1=c->p8 vivo, mwcc usa `lui $v1; addiu $a0,$v1,lo` y a1 para c->p8; arrastra el resto de registros.
+- nomatch st3odDoor__11Komono2TaskFv @ 0x009FFB80 (aomod): prefijo (indexado G, 0xD0 de stride) igual hasta 0x70; difiere el delay slot del primer bc1t (objetivo `lui $v0,0x42dc` en el delay, mwcc nop), 588 B vs 580 B.

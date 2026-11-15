@@ -1,0 +1,13 @@
+# MANIFEST w2 g123
+- shpmod 0x9C6740 OrgShopSubSilverDisp__12OriginalTaskFi: nomatch - cuerpo correcto (156 B), difiere solo el orden: el original coloca `sq $ra` justo tras el primer lui y `addiu $a0,$sp,0x10` en el delay slot del jal final; mwcc emite sq ra tras 5 instrucciones y el sw 0x4c en el delay slot
+- shpmod 0x9C67E0 OrgShopAddSilverDisp__12OriginalTaskFi: nomatch - igual que 0x9C6740 (mismo cuerpo, constante 0x112E)
+- shpmod 0x9C6900 OrgShopAddSilver__12OriginalTaskFi: nomatch - el original rellena el delay slot del segundo beqz con `addiu $v1,$zero,0x19` (salto al bloque else ajustado); mwcc no lo hace, deja el li dentro del bloque else (+1 instruccion, desplaza saltos)
+- acmod 0xA146A0 putRanker__17RankSampleTask_ACFiii: nomatch - solo difiere el orden de dos instrucciones: original `move s2,a2` antes de `addiu s0,s3,-1`; mwcc las emite al revés (probado for/while/do-while, variables auxiliares)
+- acmod 0xA14EF0 loop__9TitleTaskFv: match (c++) - if anidado con != 0x33 / != 0x32 / != 0
+- bs2mod 0x9C7890 ExecCmd__9Boss2TaskFv: match (c++) - while(state==-1) + switch, `*((int*&)pc)++`
+- bs3mod 0x9CD880 new_Boss3Bomb__FP9Boss3Task: match (c++) - struct local, puntero Tbl *q=&tb antes del if(p)
+- bs4mod 0x9CE950 InitJumonMahoujin__6TBoss4Fv: match (c++)
+- bs5mod 0x9C64C0 StartAttack__6TBoss5FSc: nomatch - el original carga la global signed en $a2 y la direccion de la tabla en $a1 antes (a1 no se reutiliza para el lb); mwcc usa $a1 para el lb, desplazando asignacion de registros a1/a2/a3 (misma longitud con switch(case 1/case 0); el resto coincide)
+- bs5mod 0x9CB5E0 InitSitaMizu__6TBoss5Fv: match (c++) - for (i = 0, p = this; ...)
+- bs5mod 0x9CC7E0 __dt__15CColorParticlesFv: nomatch - dtor con frame fp + stub de limpieza EH (jal func_1C7140) y vptr en +8; no encontre la jerarquia (vbase) que reproduzca el layout; mejores intentos dan 132-152 B
+- gamemod 0x9324A0 put2__15ChapterDispTaskFP7CFcvTRSP7_BODYPT: match (c++)

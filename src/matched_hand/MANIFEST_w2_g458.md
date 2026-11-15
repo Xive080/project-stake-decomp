@@ -1,0 +1,3 @@
+# w2 grupo 458
+- shpmod 009C8070 shop_melt__12OriginalTaskFv: nomatch - mejor intento 820 B vs 804 B; el orig rellena los delay slots de los beq del dispatch (9..12) con `lui $v0,%hi(D_5026CE)` y de `bltz` con `lui $v0,%hi(D_009D07C0)` y coloca `move a0` antes del jal; mwcc en mi version deja nops. El prologue `switch(st){case 0: st=1; case 1:;}` casi cae (solo difiere `addiu $v0,$v1,1` en el delay del beqz).
+- bs2mod 009C5EC0 CtrlPre_battle4__9Boss2TaskFv: nomatch - no intentado a fondo: patron __ptmf_scall (func_1C6C80 con puntero en $t9 en el delay slot) + copia de tabla ld/sd+lwc1; mismo patron ya nomatch en bs3mod CtrlPre_battle1, bs5mod CtrlPre_battle2 y gamemod run__13PauseMenuTaskFv.

@@ -1,0 +1,13 @@
+# w2 g68
+- match bs3mod 009CFC10 CtrlPre__16TBoss3LaserLocusFv -> bs3mod_f_009CFC10.cpp (c++)
+- nomatch shpmod 009CD9E0 ctrl__18TOrgRequestDispReqFv: this se copia a $a2 en el original (move a2,a0 en delay slot) y &sym+lw 8(v0); mio usa $a0 y lui/lw directo (17 instr distintas)
+- nomatch trnmod 009E6F10 TrnFadeNon__Fv: c++ correcto; solo difiere que el lw $a0,gp se hoistea al inicio en mio y en el original va tras 'lui $v0' justo antes del jal
+- nomatch trnmod 009E6F70 TrnFadeHalf__Fv: igual que TrnFadeNon (mismo problema de orden del lw $a0)
+- nomatch trnmod 009E6FD0 TrnFade__Fv: igual que TrnFadeNon
+- nomatch trnmod 009EF510 checkColli__12CTrn08KomonoFv: 3 bytes; en el original el delay slot del beqz lleva 'move v0,zero' (return 0 fusionado), el mio un nop
+- nomatch acmod 00A16160 TitleFadeInPrep__Fv: misma familia que TrnFadeNon (orden del lw $a0)
+- nomatch acmod 00A162A0 TitleFadeNon__Fv: misma familia que TrnFadeNon
+- nomatch aomod 009ED590 checkCamPath__11Komono3TaskFii: casi; difiere addu (orig v0,a0 vs mio a0,v0) y el delay slot del bc1t (li v0,1 vs nop)
+- nomatch aomod 009F6CE0 checkCloseCamPath__11Komono2TaskFif: solo difiere el orden de operandos del addu base+idx*208 (orig scaled,base; mio base,scaled)
+- nomatch bs2mod 009C9F00 SeqCmdCancelWait__9Boss2TaskFv: switch(c){case 2,3,4} da la estructura; difiere registro (orig reutiliza $a1 para lh y puntero muerto; mio usa $a2)
+- nomatch bs4mod 009CCD60 SeqCmdCancelWait__6TBoss4Fv: igual que Boss2 (no probado aparte)

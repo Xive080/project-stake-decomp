@@ -1,0 +1,13 @@
+# w2 g32
+- bs5mod 009CAC10 DecNowEnemyAlvNumChk__6TBoss5Fv: nomatch - ultima diff: ori no sube al delay slot del bnez y regs permutadas (c=a2,m=a1,b=v1 en orig); con n=c|2 previo salen c=a1,b=a2,m=v1
+- bs5mod 009CAC40 DecNowEnemyNumChk__6TBoss5Fv: nomatch - igual (mascara 4, gp -0x7374)
+- bs6mod 009C96C0 SeqCmdNextTable__9Boss6TaskFv: match (c++)
+- bs6mod 009C9C50 DecNowEnemyAlvNumChk__9Boss6TaskFv: nomatch - igual que bs5mod
+- bs6mod 009C9C80 DecNowEnemyNumChk__9Boss6TaskFv: nomatch - igual que bs5mod
+- gamemod 0092E550 MorphUV2__FPiff: nomatch - orden: orig swc1 f12, lui, swc1 f13, addiu a3 / addiu a2 en delay slot del jal; mio lui, swc1 f12, addiu a3, addiu a2, swc1 f13
+- gamemod 00949EA0 TexRendSetPol__8CTexRendFPi: match (c++)
+- gamemod 0094B720 OPMPInitModel__10COPMPModelFPi: match (c++)
+- gamemod 0094B750 OPMPUpdateModel__10COPMPModelFPi: match (c++)
+- gamemod 0095E4A0 DecNowEnemyAlvNumChk__12EnZombieTaskFv: nomatch - igual que bs5mod
+- gamemod 0095E4D0 DecNowEnemyNumChk__12EnZombieTaskFv: nomatch - igual que bs5mod
+- gamemod 0097DC70 GetNumRescuedPeople__10ResultTaskFv: match (c++)

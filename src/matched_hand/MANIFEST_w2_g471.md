@@ -1,0 +1,3 @@
+# w2 g471
+- nomatch bs6mod 0x009CEF00 PutSetObj__13TBoss6XBulletFv: mejor intento (switch con orden default,0,2,1 + asm .word vsqi/vlqd) deja 852 B vs 848; difieren (a) el `b` del case 0 lleva vlqd vf31 en el delay slot en vez de nop, (b) en func_1AFA7C(&v,-1.0f,v5c) mwcc carga a1 antes que a0 (orig a0=sp+0x30 primero), (c) orden de carga de constantes de func_1AAB20 en el case 2 (orig: 1.0f en f15 primero).
+- nomatch gamemod 0x0094D7D0 new_EnEtc3__FP11ENEMY_TABLE: switch de 0x66..1 con cadena de beq descendente reproducida (casos en orden ascendente en el fuente) pero mwcc coloca el default al final (864 B vs 848); con default primero cambia la cadena (780 B); ademas registros v0/v1 del compare invertidos y s1/s2 del case 0x11 permutados.

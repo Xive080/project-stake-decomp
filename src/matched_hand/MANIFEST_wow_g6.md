@@ -1,0 +1,6 @@
+- nlPopMatrix 0x001A4E50: match
+- nlDmaInitMFifo 0x001A52C0: match
+- nlLightPos 0x001A6A00: match
+- nlLightAttenuation 0x001A6A30: match
+- nlLength 0x001AFAE0: nomatch - orig schedules move $a2,$a1 before addiu $sp,-0x20 (we emit addiu first); 8 bytes differ
+- nlTmrInit 0x001AF800: nomatch - orig emits addiu $a0,$a0,1 after the 3rd store (sw 0x20) and before the 4th; we emit it after the 4th

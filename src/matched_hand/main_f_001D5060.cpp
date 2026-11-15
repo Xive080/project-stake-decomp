@@ -1,0 +1,6 @@
+// @56@64@__dt__11DofCtrlTaskFv @ 0x001D5060 (main) - byte-match a mano
+// lang: c++
+struct V { int v[15]; virtual ~V(); };
+struct P1 { int a[12]; virtual ~P1(); };
+struct C : P1, virtual V { virtual ~C(); };
+C::~C() {}

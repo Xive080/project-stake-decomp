@@ -1,0 +1,13 @@
+# Manifest w2 g5 (todos match, -lang c++)
+- main 0020D6F0 match - thunk MI (this-0x30) a prtsDispFunc
+- main 002138F0 match - thunk MI (this-0x1CAC) a PutForEntry
+- main 0021B500 match - setRadius, swc1 en 0xB0
+- optmod 0092BD30 match - setPosZ, swc1 en 0xC
+- optmod 0092BD50 match - setTrnsl, swc1 en 0xD0
+- shpmod 009CBAD0 match - dirsw_plcheck, return 0
+- shpmod 009D05D0 match - thunk MI dtor (this-0x1CAC)
+- trnmod 009EC480 match - thunk MI dtor (this-0x1D70)
+- trnmod 009F0D20 match - getPosY, lwc1 0xC
+- bs3mod 009C9EB0 match - FireAlphaDirectSet, dos swc1 (0x1EE0, 0x1EDC)
+- bs6mod 009CA420 match - BodyAlphaDirectSet, dos swc1 (0x1F00, 0x1F04)
+- gamemod 009329F0 match - setHankei, swc1 0x18 y 0x1C

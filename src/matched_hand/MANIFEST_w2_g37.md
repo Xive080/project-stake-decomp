@@ -1,0 +1,13 @@
+# w2 grupo 37
+- main 001E4870 POPLIGHT__13EventCtrlTaskFv: match (C)
+- main 001E48E0 BLURCTRL__13EventCtrlTaskFv: match (c++)
+- main 001F3750 popStat__13PauseMgrClassFv: nomatch - solo difiere el orden de `lb $a2,0x14($v1)` y `lh $a1,0xA($a0)` (mio carga lh antes que lb)
+- main 001FAB80 setDivNum__12BodyMgrClassFii: match (c++, tabla en direccion constante 0x1F29730 para obtener lui $at)
+- main 002014E0 AfterPut0__19OverLapAfterPutTask: nomatch - con struct grande sale lui/addiu v0 pero `lw $a1,8($v0)` se programa antes de `lw $a0,0($a0)` en vez de en el delay slot de jal
+- main 002121F0 commonLoop__10PlayerTaskFv: match (c++, CPutEntry como base en +0x1CAC)
+- main 00216190 eMODE__16ScrBlurCtrlClassFPUi: match (C)
+- main 00217630 init__13SoundMgrClassFv: match (c++)
+- optmod 0092C5D0 __ct__18CCsoptCompositeScrFsfffi: match (c++)
+- trnmod 009EDF70 __ct__12CTrn05KomonoFv: match (c++)
+- trnmod 009EF340 __ct__12CTrn08KomonoFv: match (c++)
+- aomod 009E1AB0 OrgDispGoggleEffect__F11tagNLpoint3: nomatch - difiere el orden de `swc1 $f0,8($a1)` y `addiu $a0,$zero,0x1C` (el mio rellena el delay slot de jal con el swc1)

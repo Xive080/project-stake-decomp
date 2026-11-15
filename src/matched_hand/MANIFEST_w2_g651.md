@@ -1,0 +1,2 @@
+# w2 g651
+- nomatch shpmod 0x009C9FB0 equipment_put_icon_icon__12OriginalTaskFP17ORG_SEL_COLLI_TBLiif (2704 B): estructura reconstruida (switch por tabla 0x17..0x24, sprites de 0x50 B en stack, tbl de bytes a 0x502690 extern, g absoluto 0x502905) con 2700-2716 B vs 2704 B; difiere en el scheduling del prologo (el original carga t6 antes de los campos de p, y rellena el delay slot del bne previo a f(1.9f x6) con lui; mwcc de mi C deja nop) y la asignacion de registros (self=s7,p=s5,t6=s6,t2=s2).

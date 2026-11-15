@@ -1,0 +1,4 @@
+- nlPerspectiveI @ 0x001AC320 (main): nomatch - mwcc pone `addiu $a0,$zero,3` antes de los mov.s de args; el original lo deja en el delay slot del primer jal.
+- nlBlurInit @ 0x001B0AB0 (main): nomatch - planificacion de lh/lui/mtc1 distinta (obj 120 B vs 124 B), el original carga los tres shorts antes y usa $v1 para 0x60.
+- nlaGetCreditData @ 0x001C7AB0 (main): nomatch - el original mantiene un puntero base ($a1=lui+addiu D_308728) para los lbu; mwcc lo pliega en lui $at por acceso (obj 140 B vs 132 B).
+- nlSendFog @ 0x001A66A0 (main): nomatch - todo igual salvo el final: el original pone `a0=0` en el delay slot del bnez antes de nlDmaEndMFifo; el mio deja nop (136 B vs 132 B).

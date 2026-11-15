@@ -1,0 +1,13 @@
+# groups_all.json[125] - w2 g125
+- main 0x001F01A0 __ct__13LightCtrlTask: nomatch - C con p volatile casi: falta `move s0,a1` (n vivo) y frame 0x30 (mio 0x20); tampoco cae como C++ con virtual base
+- main 0x001F0AD0 PopLight__13LightCtrlTask: match (main_f_001F0AD0.cpp)
+- main 0x001FC9C0 entryBodyNo_STAT_00__15OneSkinMgrClass: match (main_f_001FC9C0.cpp; globales volatile)
+- main 0x001FD740 entryOskBank_STAT_02__15OneSkinMgrClass: nomatch - ultimo diff: en el bloque ADXF_Close mwcc deja nop en delay de `beq v0,v1` y emite el `lui $at` dentro (orig lo hoistea al delay slot; mio 164 B vs 160)
+- orgmod 0x00A10A60 __dt__6McTask: match (orgmod_f_00A10A60.cpp)
+- orgmod 0x00A11FE0 checkGetAnotherPlayerEquip__Fii: nomatch - switch con jump table (cases 7,9) que mwcc no emite como tabla en mi C; orig usa a2=1 compartido como contador/skip
+- orgmod 0x00A12080 unequipAnotherPlayerEquip__Fii: nomatch - mismo caso de jump table que A11FE0, no intentado a fondo
+- shpmod 0x009CD920 __dt__18TOrgRequestDispReq: match (shpmod_f_009CD920.cpp)
+- acmod 0x00A101F0 __dt__16Adver2CameraTask: nomatch - 168 B vs 164: un nop en el delay de `beqz a0` final (orig pone el lui D_2C7820 ahi); resto igual
+- acmod 0x00A14A50 __dt__14RankCameraTask: nomatch - igual que A101F0
+- acmod 0x00A16300 __dt__14LogoCameraTask: nomatch - igual que A101F0
+- acmod 0x00A16400 __dt__15TitleCameraTask: nomatch - igual que A101F0

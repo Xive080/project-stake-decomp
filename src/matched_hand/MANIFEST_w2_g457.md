@@ -1,0 +1,3 @@
+# Manifest w2 g457
+- gamemod 0x00952DA0 KneadEffect__13EnVampireTaskFv: match (gamemod_f_00952DA0.cpp, -lang c++; VU0 vsqi/vlqd y cvt.w.s via asm .word; switch con default primero + goto, do-while, local float para 0.0/1.0)
+- main 0x0020D990 __ct__10PlayerTaskFi: nomatch - ctor C++ con bases virtuales (vbptr en 0 y 0x1CB4, vtables escritas dos veces, this spilled en 0x3C($sp), frame 0x40); mi emulacion con 'this' volatile da frame 0x30 y otro scheduling (el original hoistea los lui/addiu de simbolos antes de los sw; this reloaded de pila); falta reconstruir la jerarquia de clases real (B1 con vbase 0x2800, SystemTask2 vbase 0x2878 con vptr en +0x30)

@@ -1,0 +1,13 @@
+# groups_all.json[137] - resultados (0 matches)
+- gamemod 0x00950850 Set_ShootOrder__Fv: nomatch - estructura igual (180 B) pero mwcc agenda `addiu v1,14` antes del `sw gA,-1` y deja otro orden de bloques en la cola del switch (A=0 del caso h==14 al final).
+- gamemod 0x009542B0 decLife__13EnVampireTaskFi: nomatch - 17 B distintos: el resultado de la llamada cae en $a2 en vez de $a1 (y gW en $a1 en vez de $a2) y el mtc1 sale antes de los sq del prologo.
+- gamemod 0x0096C850 GameContInit__Fv: nomatch - el `lui` de la 3a llamada va en el delay slot del 2o beq en el original; yo dejo nop (orden de bloques de la condicion ||).
+- hntmod 0x009CA3C0 GetMojiCode2__10HFMojiUchiFPCc: nomatch - el original guarda a0/a1 en s1/s0 antes del primer jal y rellena delay slots de los bne cargando la constante siguiente; mi cadena if/switch no rellena (204 B vs 180).
+- main 0x001C9630 __ct__10CameraTaskFi: nomatch - ctor con base virtual (vbptr en +0, vptr en +0x350, base en +0x354) que el original compila con `this` derramado a 0x2C($sp); con -O4,p no se reproduce el spill (132 B vs 180 B).
+- main 0x001E5C30 entryFaniData_01__16FaceAnimMgrClassFP11DATAENT_REQ: nomatch - delay slots distintos en el primer bne (original rellena con el sll del destino y deja `sw zero` antes del `b`); 184 B vs 180 B.
+- main 0x001E6030 entryFaMotData_01__16FaceAnimMgrClassFP11DATAENT_REQ: nomatch - misma forma que entryFaniData_01 (otras tablas), mismo bloqueo; no se probo aparte.
+- main 0x001E6D20 setKey__7CFcurveFPfPfPf: nomatch - el original usa cvt.w.s inline (+ mfc1 + nop); mwcc -O4,p emite llamada a fptosi para (short)/(int) de float.
+- main 0x001E9710 changeVoicePartition__12FileMgrClassFi: nomatch - 29 B distintos: orden sll/addiu/sb/addu antes de getFileName, a0/a3 al cargar ADXF_LoadPartitionNw, y en el bucle el original rellena el delay slot del beq con `addiu v1,3` (yo lo dejo nop).
+- main 0x001FC2B0 getMotAnmAdr__11MotMgrClassFiii: nomatch - 58 B distintos, solo planificacion: el original pone `sll s0,a2,3` entre lui y addiu de D_503870 y el epilogo/lui de D_503874 en otro orden.
+- main 0x002013B0 __ct__15OverLapCtrlTaskFv: nomatch - ctor con base virtual (SystemTaskLevelCheck +0x254), igual que CameraTask; spill de `this` no reproducible.
+- main 0x00223C80 GetMojiCode2__8MojiUchiFPCc: nomatch - identica a la de hntmod (HFMojiUchi); mismo bloqueo de delay slots/orden de movimientos.

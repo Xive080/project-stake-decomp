@@ -1,0 +1,4 @@
+- bs6mod 009D2240 Ctrl__11TBS6SkyFadeFv: match (c y c++) -> bs6mod_f_009D2240.cpp
+- bs4mod 009CF640 DispMaskModel_rockhole__6TBoss4Fv: nomatch - no intentado a fondo (VU sq/lq vsqi/vlqd con matriz 4 vec en stack; paddub/movz); sin borrador.
+- gamemod 0094EF40 __ct__13EnEtc4ObjTaskFP13EN_ETC4_OBJTBP11tagNLmatrixff: nomatch - ctor con base virtual; `this` se vuelca a 0x5C($sp) y se recarga; con Obj* volatile se acerca (284 B vs 288 B) pero marco 0x50 vs 0x60 y orden lui/addiu de direcciones distinto.
+- gamemod 0097A1C0 __ct__13PauseMenuTaskFv: nomatch - con `PM* volatile t` casi igual (276-280 B vs 288 B); difiere orden sw $a0 vs lui/addiu al inicio, sw 0x78 antes de addiu $s1 en delay del bucle, y reuso de $t0 como copia de this en las llamadas finales a func_1A3DC0.

@@ -1,0 +1,13 @@
+# w2 grupo 108
+- main 0x001E3730 WAIT_ENALV__13EventCtrlTaskFv: nomatch - 20 bytes: el else (a=1) va antes que la condicion con `b COND` y `lh a1` en el delay slot; mio pone else al final / bnez; cmp slt orden de carga distinto
+- main 0x001E37C0 WAIT_PEOPLE__13EventCtrlTaskFv: nomatch - misma estructura que WAIT_ENALV (no probada aparte)
+- main 0x001FE5C0 vertex_set__15OneSkinMgrClassFP10ONESKIN_DB i: nomatch - solo difiere el orden de los moves del prologo (s0=a2,s1=a1,s2=a0 en orig vs a0,a2,a1 en el mio) y el lui $v0 posicion
+- main 0x002006A0 __ct__6COsageFv: nomatch - el orig inlinea dos bucles do-while de __ct__6CChainFv (8 cada uno); mwcc me genera __construct_array o null-checks con placement new
+- main 0x002033F0 Spr2Cam__13NoGameHitTaskF11tagNLpoint3: nomatch - 33 bytes: asignacion de registros float (x en f2, -g en f3 en orig) y el addiu sp final va en delay slot del jr
+- main 0x002198E0 threadCtrlLevelCheck2__20SystemTaskLevelCheckFv: nomatch - 5 bytes: en el prologo el lui $v1 va tras sq s1 (orig) y antes (mio); resto identico
+- main 0x0021AA50 freeBank__11TexMgrClassFP11DATAENT_REQ: match - bitfield unsigned idx:31, `unsigned i`
+- main 0x00224990 Spr2Cam__8MojiUchiF11tagNLpoint3: nomatch - igual que NoGameHitTask::Spr2Cam
+- main 0x002287A0 Spr2Cam__11TrnMojiUchiF11tagNLpoint3: nomatch - igual que NoGameHitTask::Spr2Cam
+- optmod 0x0092BC60 addScr__10CCsoptItemFPCsPScfff: match
+- optmod 0x0092BD90 __dt__11CCsoptPanelFv: nomatch - dtor con frame $fp y landing de excepciones (jal func_1C7140, b .); no reproducido con dtor trivial
+- optmod 0x0092C410 setFade__19CCompositeCsoptItemFfff: match - llamada virtual slot 0x48

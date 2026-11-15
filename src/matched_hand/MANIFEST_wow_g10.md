@@ -1,0 +1,4 @@
+- match: nlWaitVSync @ 0x001AF6C0 -> src/matched_hand/main_f_001AF6C0.cpp (lang c)
+- nomatch: nlSprPut @ 0x001AE790 - el original guarda a0 en $a2 a traves de la llamada a is_trnsl_sprite (probable IPA del compilador); mio usa $s0 y frame 0x20 (80 B vs 68 B)
+- nomatch: mmm_mat_ovlap_beta__FP19tagNL_PF_GloblParamiPv @ 0x00215250 - mismas instrucciones, solo difiere la posicion de 'ori $v1' (el original la planifica antes del primer 'and'); probados reordenes, int/unsigned, c/c++
+- nomatch: nlaInitGameCreditDummy__Fv @ 0x001C7830 - 5 bytes: en el original 'a0=0' va antes del lui $v0 y 'addiu $a2' en el delay slot del jal; mio lo invierte (c++, structs reales)

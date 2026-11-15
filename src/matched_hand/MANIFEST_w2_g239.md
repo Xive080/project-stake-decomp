@@ -1,0 +1,5 @@
+# w2 grupo 239 (gamemod)
+- match: gamemod 0x00954AA0 turnTargetSub__13EnVampireTaskFP11tagNLpoint3i (c++; truco: int m = -n antes del if) -> gamemod_f_00954AA0.cpp
+- nomatch: gamemod 0x009529D0 Disp__13EnVampireTaskFv (c++, asm .word para vsqi/vlqd) - tamano 308 vs 304: en el bne (m==1) tras el slti falta el relleno de delay slot (el original mete lui 0x3f80 en el delay del bne, el mio deja nop); el resto (a1/a2 con null-check de this, stack in/out/p) coincide en estructura
+- nomatch: gamemod 0x0095E500 DamageToPlayer__12EnZombieTaskFv - 14 bytes distintos, solo orden de carga: original lbu 0x1DF1 antes que lb 0x1DF6 y lb 0x1DF0 (mode) despues de sll a1,v1,1; mio los intercambia (planificador)
+- nomatch: gamemod 0x00977730 prtsDispFunc__7NpcTaskFP7_BODYPT - tamano igual (304) pero 133 bytes distintos: cadena kind==0x12||0x22||0x25 con delay slots rellenos en el original (el mio nop), y el 0xFFFF del primer indice se materializa con ori+and en el original (andi en el mio); indice (v*4+0xC)*4 sin plegar

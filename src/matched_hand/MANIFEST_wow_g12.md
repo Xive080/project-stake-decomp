@@ -1,0 +1,4 @@
+- nlLightEffectiveRadius @ 001A6A60: nomatch - estructura de 208 B correcta (offsets 0xA8/0xB0/0xBC), unica diferencia: mwcc coloca mul.s tras el calculo de direccion (lui/addiu) y antes de swc1 r; mi version lo hoistea antes de sll
+- nlObjPutSetFadeColor @ 001AAA00: match - main_f_001AAA00.cpp (lang c)
+- nlPaletteChangeData @ 001AB4E0: nomatch - falta 1 palabra: mwcc deja el 'move a1,a0' (arg printf) solo en el delay slot del beql, el mio lo duplica en el bloque else (80 B vs 76 B); printf(fmt,i,gN) da el resto igual
+- nlMakeModelProjectMatrix @ 001ABD40: nomatch - usa vsqi/vlqd (macro VU0 en vi13), sin expresion en C

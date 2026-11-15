@@ -1,0 +1,5 @@
+# MANIFEST w2 g387
+- optmod 0x0092CB20 CsOption_Init__Fv: nomatch. Casi igual (24 B): en el jump table mwcc emite addiu(lo jtbl) antes de sll (orig: sll antes de addiu), y en el tail orig usa v0=1 en el delay slot del beqz s0 y el sw g_i antes del lb g_k (mio usa v1 y lb primero).
+- aomod 0x009E9D40 init__10KomonoTask: nomatch. La cadena de comparaciones (8 claves, switch) cuadra, pero en orig los bloques case son solo "b fin; sw v0" (el ori va en el delay slot del beq) y en el mio cada bloque repite el ori; ademas faltan ternarios con rama (this?&sub:0) y el resto sin probar.
+- bs2mod 0x009C9490 actBunshin__9Boss2Task: nomatch. Con asm{.word} para vsqi/vlqd/cvt.w.s y jal en asm .set noreorder queda a ~179 B; difieren los delay slots (los beq del switch en orig llevan el addiu siguiente en el delay; en mio nop) y el orden de la rama default.
+- gamemod 0x009722E0 p1OtherDisp__7NpcTask: nomatch. 41 B de diferencia, solo en la cola: en orig el bnez (f1EA8&1) lleva addiu a0,1 en el delay y el jal func_1AB020 nop; ademas lui hi(D_514C90) esta hoisted en el delay del beqz s0. Mio al reves (nop en bnez, addiu en el jal) y +4 B.

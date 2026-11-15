@@ -1,0 +1,3 @@
+# w2 g530
+- nomatch aomod 0x009F1850 dogCtrl__11Komono3TaskFv: tamano igual aprox (1084 vs 1092 B). Fallan el orden de seteo de args (mine: addiu a1,sp / move a0,s0 en delay; orig: move a0,s0 primero y addiu a1,sp en el delay) en setColli/checkHit, y el resto del cuerpo (switch 598, ramas de VU spill) sin verificar tras eso.
+- nomatch bs4mod 0x009C5740 CtrlPut__6TBoss4Fv: tamano igual (1092 B), solo 19 bytes distintos. (1) DispLife: orden li/andi del 2o ternario (orig: andi a0; li v1; movz; mio: li v1; andi a0; movz). (2) 2a llamada PutHand(1) en case 0: orig 'move a0,s0; jal; li a1,1 (delay)', mio 'li a1,1; jal; move a0,s0 (delay)'.

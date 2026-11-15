@@ -1,0 +1,3 @@
+# w2 g450
+- gamemod 0x0095DA60 CheckCom__12EnZombieTaskFv: nomatch. Mejor intento (switch con 8 cases, struct copy de vec3, pc volatile) da 804 B vs 780 B: mwcc deja nop en los delay slots de la cadena de beq (el original los rellena con el addiu de la constante siguiente) y las cargas repetidas de pc solo salen con volatile; sin volatile se cachea pc y el tamano cuadra (780 B) pero las cargas/registros difieren.
+- hntmod 0x009C7340 PutName__12HuntFileTaskFiiiff: nomatch. No intentado a fondo: contiene guardado/restauracion VU inline (vsqi/vlqd de vf28-31 con vi13), constantes de 64 bits con dsll32 y varios float; m2c no puede con ello.

@@ -1,0 +1,3 @@
+# groups_wow[31]
+- nlRotateAxeSC @ 0x001A5090 (main): nomatch. Instrucciones correctas pero asignacion de registros FPU distinta (orig x,y,z en $f2-$f4, 1.0 en $f11, t=1-c en $f1; mio x,y,z en $f1-$f3, 1.0 en $f10) y orden de los sw $zero (48,44,40,3c,2c,1c) y planificacion de muls.
+- nlSysSaveScene @ 0x001B1250 (main): nomatch. 39 bytes distintos de 228; con __int128 para el lq/sq y globales como short[] (lui $at) queda solo la asignacion de registros del bucle de copia (orig contador $a1, src $a3, dst $a2, lh a $t1/$t0/$v1; mio $a0/$a1) y el addiu $a2,0x10 antes del swc1 en la llamada a func_001AB090.

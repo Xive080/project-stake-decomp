@@ -1,0 +1,4 @@
+- trnmod 0x009ED8C0 CtrlPut__11TrainingBatFv: match - c++, asm{.word} para vsqi/vlqd (src/matched_hand/trnmod_f_009ED8C0.cpp)
+- trnmod 0x009EE5A0 __ct__18Trn05KomonoMgrTaskFv: nomatch - ultimo estado: cuerpo/layout ok (vptr en 0x30, arrays 0x40/0x300) pero difiere el orden de lui/addiu/lw del vptr al inicio, el orden de init de s0/s1/s2 del bucle de shorts (lui D_009F5220 antes de mover s0) y al final mwcc pliega lui $at+lw 8 de D_009F46F0 en vez de lui+addiu v1 y lw 8(v1)
+- aomod 0x00A00A80 st3oeFire__11Komono2TaskFv: match - c++, asm{.word} VU0 (src/matched_hand/aomod_f_00A00A80.cpp)
+- gamemod 0x00930190 ctrl__14LifeUpTubuTaskFv: nomatch - 9 bytes: en el contador final (i4c++, if>=0x10100) orig usa $v1 para la variable y $at para la constante (lui $at; ori $at; slt $at,$v1,$at) y mwcc emite $a0/$v1

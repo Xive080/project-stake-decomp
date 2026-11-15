@@ -1,0 +1,3 @@
+# Manifest w2 g443
+- nomatch gamemod 0x0092DA90 Colli_Ball_VS_Balls__FP9EnemyTaskP9COLI_BALL (0x300): mejor intento 772 B vs 768 (c++ -O4,p -inline auto, tres bool inline con movz). Difiere: asignacion de s-regs (orig t=s4,b=s3,&tmp.z=s5; mio t=s5,b=s4,&z=s3), orden andi/addiu del movz en los tests de flags, y el return 0 del orig va en delay slots (blez/bc1t) sin return-0 final.
+- nomatch main 0x001EDBA0 read_SYNCH_pad__11GunMgrClassFi (0x300): la zona muerta (<0x61 -> v-0x80; <0xA0 -> 0; else v-0x80) sale con movn/ramas distintas en todas las variantes (if/else, goto, ternario, inline); el orig usa ramas con bnel y 'b' extra, sin movn; prologo tambien se planifica distinto (sll antes de sq s3).

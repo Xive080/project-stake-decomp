@@ -1,0 +1,13 @@
+# w2 grupo 79
+- main 0x00216920 createHandle__14SofdecMgrClassFP16MWS_PLY_CPRM_SFD: nomatch - mismo bucle y regs, pero mwcc deja un addiu s0 muerto (4 B de mas) tras rellenar el delay slot del bnel; el orig no lo tiene
+- main 0x00217B50 voiceRequest__13SoundMgrClassFii: nomatch - 104 B igual tamano; difiere asignacion de regs (shift del indice en a3 en vez de a1) y orden addu/lw 0x204
+- main 0x00217C30 seqRequest__13SoundMgrClassFiiii: nomatch - mwcc deja lui v0,0x80 y andi v0 duplicados (112 B vs 104); no hace el hoist al delay slot de los bne
+- main 0x00217CA0 seqRequestImm__13SoundMgrClassFiiii: nomatch - mismo caso que seqRequest (no intentado por separado)
+- main 0x0021B5E0 ctrlPre__25TrnKomonoTumiageColliTaskFv: nomatch - con if/else duplicado queda addiu a0 muerto en la rama else (108 B vs 104)
+- main 0x00224C80 putbook__8IraiNoteFv: nomatch - 104 B, solo planificacion: orig evalua &D_2C49F0 antes de 1.0f y lwc1 f13 desde a0; sq s0 tras lui
+- optmod 0x0092C330 setScrAttr__19CCompositeCsoptItemFi: match (c++) - vtable idx 5 (+0x1C)
+- optmod 0x0092C3A0 setTrnsl__19CCompositeCsoptItemFf: match (c++) - vtable +0x44
+- optmod 0x0092C500 setPosZ__19CCompositeCsoptItemFf: match (c++) - vtable +0x2C
+- shpmod 0x009CAF50 unEquipTool__12OriginalTaskFi: nomatch - 24 B distintos: p/base en a0/a2 intercambiados y slti $at vs $v1 en la condicion del bucle
+- shpmod 0x009CDC50 OrgFadeOutStart__Fv: nomatch - con c++ (frame ok) solo difiere la posicion del lw a0,gp (orig lo coloca tras 3 stores)
+- shpmod 0x009CEC40 __dt__8ShopBookFv: nomatch - orig usa frame 0x50 con fp y camino terminate (jal 1C7140 fp+0x30); no logre reproducir esa EH frame

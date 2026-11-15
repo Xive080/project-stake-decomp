@@ -1,0 +1,5 @@
+# MANIFEST w2 g313
+- acmod 0x00A1A7D0 new_TutSprTask__FP11ENEMY_TABLE: nomatch - tamano igual (404 B), solo 5 instrucciones difieren: orden del lw del puntero de entradas respecto a lui/subu de la tabla de filas (0x44-0x4C) y el bnez del final del bucle (mwcc rellena el delay slot con el lui $at del cuerpo, el objetivo deja nop). Estructura: switch(c){case 3..6}, locales e,i,row,tb,off.
+- bs2mod 0x009C6260 EntryCameraTarget__9Boss2Task: nomatch - la bandera (flags&0x40) se materializa en el objetivo con addiu/andi/movz + bnel; no consegui reproducirlo (sltu / beqz / branches distintos); 424-432 B vs 404 B.
+- bs3mod 0x009CD920 new_Boss3Bomb__FP11ENEMY_TABLE: nomatch - switch(short) con case 1 y 2 reproduce la estructura, pero lb/lh de globals no se hoistan igual (0x3C-0x44) y el sw $zero,0x50 no cae en el delay slot del bne; 412 B vs 404 B.
+- gamemod 0x00954000 changeDamageMot__13EnVampireTaskFi: nomatch - cerca (switch(tab[h5C]) case 0x12, lim=11 sin inicializar, herencia para this?this+0x30:0); difieren el orden de calculo de la tabla anidada (0x5C-0x90) y el orden sll/addiu $gp en la segunda mitad; 412 B vs 404 B.

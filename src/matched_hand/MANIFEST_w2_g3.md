@@ -1,0 +1,13 @@
+# Manifest w2 g3
+- gamemod 0x0095FAF0: match (thunk this-adjust, -lang c++) -> gamemod_f_0095FAF0.cpp
+- gamemod 0x0095FB00: match (thunk this-adjust, -lang c++) -> gamemod_f_0095FB00.cpp
+- gamemod 0x0095FB10: match (thunk this-adjust, -lang c++) -> gamemod_f_0095FB10.cpp
+- gamemod 0x0095FB20: match (thunk this-adjust, -lang c++) -> gamemod_f_0095FB20.cpp
+- gamemod 0x00978090: match (thunk this-adjust, -lang c++) -> gamemod_f_00978090.cpp
+- gamemod 0x009780A0: match (thunk this-adjust, -lang c++) -> gamemod_f_009780A0.cpp
+- gamemod 0x009780B0: match (thunk this-adjust, -lang c++) -> gamemod_f_009780B0.cpp
+- gamemod 0x009780C0: match (thunk this-adjust, -lang c++) -> gamemod_f_009780C0.cpp
+- gamemod 0x009780E0: match (thunk this-adjust, -lang c++) -> gamemod_f_009780E0.cpp
+- gamemod 0x0097C920: match (thunk this-adjust, -lang c++) -> gamemod_f_0097C920.cpp
+- main 0x001400B8: nomatch (funcion handwritten: j Exit + or a0,zero; mwcc no emite tail-call j, no probado match)
+- main 0x001400C0: nomatch (handwritten, thunk similar; no abordado)

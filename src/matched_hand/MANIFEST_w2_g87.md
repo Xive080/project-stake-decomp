@@ -1,0 +1,13 @@
+# w2 grupo 87
+- gamemod 0x00947380 PreCtrl__13TAdverOkimonoFv: match (c++), gamemod_f_00947380.cpp
+- gamemod 0x00947400 Ctrl__13TAdverOkimonoFv: nomatch - guarda/restaura $vf28-31 con VU0 macro (vsqi/vlqd, 4BEDE37D...) que no se logra emitir desde C
+- gamemod 0x0094DCF0 __dt__11TAdverTitleFv: nomatch - mismo patron que BGCtrlTask; mejor C da 5 bytes de diferencia (beqz $a0 con lui en delay slot en el objetivo, aqui lui antes del beqz)
+- gamemod 0x0094DE00 __dt__16TFireDustControlFv: nomatch - idem (patron dtor con base virtual y delay slot del beqz $a0)
+- gamemod 0x0096F630 __ct__13NameEntryTaskFv: nomatch - this con param volatile reproduce la forma (this en 0x1C($sp)); difieren a2 vs a3 para la direccion vtable, orden de lw $a0/lw $a1 y mov a1/a2
+- hntmod 0x009C9EB0 __dt__17HuntFileMovieTaskFv: nomatch - idem dtor
+- main 0x001C8B40 __dt__10BGCtrlTaskFv: nomatch - C casi igual (116 B); solo difiere orden beqz $a0 / lui (delay slot)
+- main 0x001CBD00 __dt__10CameraTaskFv: nomatch - idem dtor
+- main 0x001D2BD0 __dt__17ClothPostMainTaskFv: nomatch - idem dtor
+- main 0x001D3430 entryExec__13ColliMgrClassFP11DATAENT_REQ: nomatch - switch 1,2,3 con default: los compares salen en orden 1,2,3 o con delay slots rellenos; el objetivo compara 3,2,1 con nop y default primero
+- main 0x001D4E50 eSETDOF__11DofCtrlTaskFPUiii: nomatch - 116 B, registros iguales; solo difiere la posicion de addiu $s0,$a1,0xc (en delay slot del beqz $a2 en el objetivo)
+- main 0x001E1FE0 entryExec__13EnVtxMgrClassFP11DATAENT_REQ: nomatch - igual que ColliMgrClass::entryExec

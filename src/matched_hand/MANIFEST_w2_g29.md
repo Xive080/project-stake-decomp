@@ -1,0 +1,13 @@
+# w2 g29
+- gamemod 0x009381D0 DemoPauseOn__9EnEtcTaskFv: nomatch - lui/addiu: el original emite sq $ra entre lui y addiu $a0; mi codigo pone addiu antes del sq (2 instr. reordenadas)
+- gamemod 0x00938200 DemoPauseOff__9EnEtcTaskFv: nomatch - igual que DemoPauseOn (orden de addiu $a0 y sq $ra)
+- gamemod 0x0094B190 PostPut__9TBlurLineFv: nomatch - solo difiere el ultimo store: original swc1 $f2 (reutiliza el 0.0 de mtc1), mio sw $zero
+- gamemod 0x0096C4E0 GameStageInit__Fv: match (c++)
+- gamemod 0x0097AE80 pauseExitCancel__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- gamemod 0x0097B090 pauseRetryCancel__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- gamemod 0x0097B730 pauseEquipDecide__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- gamemod 0x0097C2E0 pauseConfigGun1Decide__13PauseMenuTaskFP13PauseMenuTask: match (c)
+- main 0x001D4E20 eENBDOF__11DofCtrlTaskFPUi: match (c++)
+- main 0x001E2B50 EventCtrl__13EventCtrlTaskFv: nomatch - original carga &tabla en $v0 (lui+addiu) y lw $a1,8($v0); mio usa lui $at + lw directo
+- main 0x001F2FF0 next__16MainModeMgrClassFv: nomatch - original rellena el delay slot del bne con lui $at (hoist); mio deja nop y lui despues
+- main 0x001F3C70 init__16MainModeMgrClassFi: match (c++)

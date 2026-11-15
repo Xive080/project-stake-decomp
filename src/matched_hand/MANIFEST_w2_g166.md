@@ -1,0 +1,13 @@
+# w2 grupo 166
+- aomod 0x009ED1E0 orgPut__11Komono3TaskFv: match (c++; el puntero &f2c se calcula en una variable antes del if; f594 como arg de la primera llamada)
+- bs2mod 0x009CAF40 SetHeight__9Boss2TaskFv: match (c++; `V3 v = *e; v.y += 6.0f;`)
+- main 0x001DEE40 put__9FcvEffectFv: nomatch - solo difiere la asignacion de registros s (orig this=s0,i=s1,o=s2; mio this=s2) y el orden lwc1 f24 / lui 1.0f en el bucle
+- main 0x001DEF30 putCam__9FcvEffectFv: nomatch - igual que put (misma forma)
+- bs4mod 0x009D0F00 new_Boss4Shoukan__Fv: nomatch - 20 bytes: orig `move t0,s1` antes de `addiu a0,size` en la rama if y `addiu a1,1` en el delay del beqz (mio en el delay del jal ct)
+- bs4mod 0x009D1100 new_St4YamiKomono__Fv: nomatch - solo orden move t0,s1 / addiu a0 en la rama if (8 bytes)
+- bs4mod 0x009D20C0 new_Boss4KiriKabe__Fv: nomatch - no intentado; misma familia que new_Boss4Shoukan
+- bs4mod 0x009D2710 new_Boss4HensinEff__Fv: nomatch - no intentado; misma familia
+- bs6mod 0x009D26E0 new_Boss6MaskFeather__Fv: nomatch - no intentado; misma familia
+- gamemod 0x00944C00 new_SmokeTask__Fv: nomatch - no intentado; misma familia
+- gamemod 0x0094C860 new_St4KieruKaidan__Fv: nomatch - no intentado; misma familia
+- gamemod 0x00980230 new_Stage4DarkBG__Fv: nomatch - no intentado; misma familia

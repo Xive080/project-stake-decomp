@@ -1,0 +1,13 @@
+# Manifest w2 g164
+- acmod 0x00A15FA0 __ct__14LogoCameraTaskFv: nomatch - ctor con base virtual (struct B:virtual V + C:B, V() llamado, 2 fases de vptr, this en 0x2C(sp)); estructura casi igual pero mwcc hoistea los lui/addiu de D_00A1B050/D_00A1AFE8 en otro orden y usa otros regs (t1/t0/a2); 4o arg de func_1A3DC0 = D_00A1AFE8
+- acmod 0x00A179D0 __ct__16Title2CameraTaskFv: nomatch - misma forma que Logo ctor
+- bs2mod 0x009C87C0 colliFunc__9Boss2TaskFv: nomatch - bool con movz resuelto (if(x)return true;return false; inline), pero mwcc emite `sw $v1` de la constante en vez de `swc1 $f1` y bc1fl en vez de bc1f
+- bs2mod 0x009CADC0 SetAttackDist__9Boss2TaskFf: match
+- bs3mod 0x009C9C00 GetPathParamCT__9Boss3TaskFifP4ANPO: nomatch - orden de comparacion del switch (orig 1,2,0 con bloques 2/0 antes) y orden de addiu a3/t0/t1 antes del jal difieren
+- bs4mod 0x009CEF40 InitMaskModel__6TBoss4Fv: nomatch - orig emite lui $v0 tras addiu $a1 y el addiu $t0 va en el delay slot del jal; mio pone addiu $t0 antes de mover a2/a3
+- gamemod 0x0092F460 born__16LauncherCtrlTaskF4ANPOf: nomatch - solo 7 bytes: orig lwc1 x4 antes del addiu sp, beqz+nop y jr/addiu en delay; mio addiu sp tras 2 lwc1, beql y addiu antes de jr
+- gamemod 0x0093C590 Ctrl_Pos__9EnEtcBoneFv: nomatch - bools movz ok; orig pone `or $v0,$a2,$a1` en el delay slot del beqz y reparte regs del bucle de copia (a2/a1/a3) distinto
+- gamemod 0x0093CD30 Ctrl_Put__11EnEtcAttachFv: match (vsqi/vlqd como .word; faab20 con locals z,y,x)
+- gamemod 0x00957040 ComeOff__9ArmorTaskFv: nomatch - 1 instruccion: ultimo addu orig `addu $v1,$v0,$a0` (off+base) vs mio `addu $v1,$a0,$v0`
+- gamemod 0x0096DB10 __ct__16GmOverCameraTaskFv: nomatch - misma forma que Logo ctor
+- gamemod 0x00970A90 __ct__19NameEntryCameraTaskFv: nomatch - misma forma que Logo ctor

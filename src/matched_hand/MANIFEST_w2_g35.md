@@ -1,0 +1,13 @@
+# w2 g35
+- match trnmod 009ECCB0 trn_free__12TrainingTaskFi -> trnmod_f_009ECCB0.cpp (C)
+- nomatch trnmod 009ED270 DecNowEnemyAlvNumChk__11TrainingBatFv: movz/gp OK con `c=(t->flag&2)?1:0; n=t->flag|2; if(!c){flag=n;g--}`; solo difieren los registros: orig c=$v1,tmp=$a1; mio c=$a1,tmp=$v1
+- nomatch trnmod 009ED2A0 DecNowEnemyNumChk__11TrainingBatFv: igual que 009ED270 (mascara 4, otro global); mismo swap $v1/$a1
+- nomatch acmod 00A104A0 loop__12DemoCtrlTaskFv: orig llena el delay slot del beqz con `lui $at` (primer instr del bloque then); mwcc pone nop y el lui despues
+- match bs2mod 009CE740 __ct__21CSwordTakionParticlesFv -> bs2mod_f_009CE740.cpp (c++)
+- match bs3mod 009C5AC0 EntryCollision__9Boss3TaskFv -> bs3mod_f_009C5AC0.cpp (c++, en C hace tail call j)
+- nomatch bs3mod 009CA250 setBlurOff__9Boss3TaskFv: solo difiere el orden: orig `sq $ra` antes de `addiu $v0,0x2b`; mwcc los intercambia (probado C/C++, struct, ctor, orden)
+- match bs3mod 009CC110 AdjustLocalPos__10TBoss3BombFv -> bs3mod_f_009CC110.cpp (C)
+- match bs3mod 009CC990 CtrlPre_Bound__10TBoss3BombFv -> bs3mod_f_009CC990.cpp (c++)
+- match bs4mod 009D0870 PrePut__13TBoss4ShoukanFv -> bs4mod_f_009D0870.cpp (c++, campos en 4/8)
+- nomatch bs5mod 009C8C60 CheckWeakHit__6TBoss5Fi: orig es switch(m){case1: if(i<12) v0=1 (reusa $v0=1 del compare) else 0} con `b;nop` vacio; mwcc genera 44 B vs 48 B (falta el b+nop del then vacio)
+- nomatch bs6mod 009CACB0 LoopSoundOff__9Boss6TaskFv: orig carga la constante 0x1D0012 (lui/ori a1) antes que la direccion del global; mwcc emite el global primero

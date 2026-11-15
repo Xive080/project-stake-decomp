@@ -1,0 +1,3 @@
+# w2 g495
+- nomatch gamemod 0x0095FF70 Wait__12EnZombieTaskFv: borrador estructuralmente correcto (948 B vs 944 B); difiere el orden de carga/registros del prologo (lbu/lw/lh y a1/a2 de la tabla D_009A22C0) y el test 0x95/0x94/0x93 (orig beq,beq,beq,b en orden descendente; mwcc genera rango sltiu o orden ascendente con switch).
+- nomatch trnmod 0x009E4670 game__12TrainingTaskFv: switch de 17 casos con tabla y estado 0/1/2 reproducidos (960 B vs 940 B); difiere el delay slot del primer bnez (orig rellena addiu v1,8 en el slot, mio no) y el resto se desplaza una instruccion; no verificado mas alla.

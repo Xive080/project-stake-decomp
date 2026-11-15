@@ -1,0 +1,6 @@
+# Grupo 261 (w2) - ninguna funcion llego a OK
+
+- nomatch main 00216BD0 init1st__11SprMgrClassFv (328 B): mwcc desenrolla los bucles x2/x1 en vez de x8; con #pragma opt_unroll_count 8 el bucle de bytes casi iguala (solo difiere el orden de un addiu), pero el bucle de struct (2 sw por elemento, stride 0x50) no se desenrolla ni con el pragma.
+- nomatch shpmod 009CB630 equip_exit__12OriginalTaskFv (328 B): 36 bytes distintos. Estructura y tamano correctos (switch con default primero, tabla D_009D1130 como int*[] con cast); quedan diferencias de planificacion: orden de args en jal (addiu $a1,-1 y la carga lui/ori/addiu de func_217C30 se reordenan distinto) y el sb $gp.
+- nomatch acmod 00A14070 Ranking_Init_AC__Fv (332 B): el switch sale como cadena beq pero mwcc no coloca el lui $v0 en los delay slots de cada beq (el objetivo si); 352 B vs 332 B.
+- nomatch acmod 00A19130 dispBulletLoop__18TutorialSampleTaskFv (332 B): casi (8 bytes distintos, 2 instrucciones). Con do{}while(i<8) en el primer bucle y for en el segundo, asm{.word} para vsqi/vlqd y 0.0013f, solo difiere en func_214B50(0x1016A,1): el objetivo pone "ori $a0" antes del jal y "addiu $a1,1" en el delay slot; mwcc lo deja al reves (ori en el delay slot). El mismo patron se repite en equip_exit con func_217C30.

@@ -1,0 +1,5 @@
+# Manifest w2 g271
+- nomatch trnmod 0x009EAFF0 trn_02__12TrainingTask - cuerpo casi igual (vsqi/vlqd con asm .word, ANPO via int *p); difiere solo en el delay slot tras 'bne $a0,$v0' (orig: addiu $v0,1 en el slot, mio nop) y en el orden del 'lb gp'; tamano igual 0x154 no alcanzado (348 B).
+- match bs3mod 0x009CF130 CalcBeamP1__11TBoss3LaserFv - lang c++; asm .word para VU0 (4 vsqi antes del jal), cvt.w.s/mfc1 con asm inline, y un 'li v0,1' muerto (asm .word 0x24020001) en la rama c1B1!=2.
+- nomatch bs6mod 0x009CC680 PlHitChk__10TBoss6XBatFv - 344 B iguales de tamano; la parte de flotantes y movz coinciden con ternarios; difiere el scheduling de los delay slots (orig: lui %hi en slot de bc1f y addiu $t0,0x40 en slot de jal a func_217C30; mio: nop y t0 adelantado).
+- nomatch gamemod 0x0096D9B0 notloop__14GmOverCtrlTaskFv - 344 B de tamano distinto (352 vs 344); difiere: lui $at (0x502905) en el slot de bc1t en el orig (mio nop), el 0.0f reutiliza $f1 con swc1 para campos 0x40/0x44 (mio sw $zero) y el sw del 0x48 de la estructura.

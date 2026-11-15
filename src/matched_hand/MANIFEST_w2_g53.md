@@ -1,0 +1,13 @@
+# Manifest w2 g53
+- threadCtrl__11SystemTask2Fv @001A3D70: match (lang c)
+- freeExec__13ColliMgrClassFP11DATAENT_REQ @001D34B0: nomatch - falta movn $a0,$v1,$a1 (mwcc genera beqz/branch y lw $v0 en vez de lw $a1)
+- clrAll__14SysCfgMgrClassFv @001D36D0: match (lang c)
+- putSt5Kouzui__9FcvEffectFv @001E0C70: match (lang c; TaskClose declarada sin argumentos)
+- WAIT_FLUSHDATA_NOPAUSE__13EventCtrlTaskFv @001E3940: nomatch - el original pone li $v1,1 en el delay de beqz; nosotros 76 B vs 72 B
+- reset_SightPos__11GunMgrClassFv @001EDB40: match (lang c)
+- exec__10PadActTaskFv @001EF890: match (lang c)
+- pushStat__13PauseMgrClassFv @001F36B0: nomatch - bnel con delay addu y salto al lb saltando addu; nosotros 72 B vs 68 B
+- entryOskBank_STAT_01__15OneSkinMgrClassFP11DATAENT_REQ @001FD6F0: nomatch - orden de carga de globales (orig a2,a0,a1; nosotros a0,a1,a2)
+- motionSelect__10PeopleTaskFPi @0020A200: nomatch - el original emite check div-por-cero (bnez/break 7); mwcc -O4,p no lo emite
+- dispLifePtclInit__10PlayerTaskFv @00211C50: nomatch - mtc1 $zero,$f0 hoisted antes del bucle y registros a0/a1/a2 distintos
+- PutAll__16CPutEntryControlFv @00215E50: match (lang c++, llamada virtual)

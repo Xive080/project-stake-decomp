@@ -1,0 +1,13 @@
+# MANIFEST w2 g142
+- trnmod 0x009ED3B0 RotPos__11TrainingBatFv: match (c++, asm .word VU0)
+- acmod 0x00A14300 __ct__17RankSampleTask_ACFv: nomatch. Ctor con base virtual; el original guarda this en 0x2C($sp) y usa el flag short a1; mi version con herencia virtual compila a -0x20 de pila y sin spill de this
+- acmod 0x00A18080 ctrl_pos__12TutPlDamTaskFv: nomatch. Todo igual salvo la conversion float->int: el original usa cvt.w.s inline (+mfc1 v1) y mwcc -O4,p emite helper (jal); ademas usa $v1 donde yo $v0 para constantes
+- acmod 0x00A18E40 dispCartridgeLoop__18TutorialSampleTaskFv: nomatch. Cuerpo del bucle casi igual; difiere el slot de retardo tras bgtz (original mete addiu a2,s0,0xC70 en el delay; yo nop) y slti $at vs slti $v1 en el test cnt>=0x79
+- bs3mod 0x009CF600 CalcBeamP0C__11TBoss3LaserFv: match (c++, asm .word VU0)
+- bs4mod 0x009CA630 prtsDispFunc__6TBoss4FP7_BODYPT: match (c, switch con case 0x19,0x1C,0x1D y return)
+- bs5mod 0x009C60C0 GetPosRotY__6TBoss5FP11tagNLpoint3fff: match (c++, asm .word VU0)
+- bs6mod 0x009C5110 CtrlPut__9Boss6TaskFv: nomatch. Mejor version difiere en 6 bytes: en el original el 'addiu a0,s0' de la llamada a DispLife va en el delay slot del beqz y despues de jal un nop; yo lo pongo al reves
+- bs6mod 0x009D02A0 __dt__13TBoss6B5WaterFv: nomatch. Dtor con base virtual: vbptr en this+0x140 (no en 0) y vptr de la base virtual en +0x30 de la base; no logre el layout de clases correcto (mi version usa vbptr en 0 o 0x144)
+- gamemod 0x009323E0 put__15ChapterDispTaskFP7CFcvTRSP7_BODYPT: match (c++, asm .word VU0)
+- gamemod 0x00932540 put_rcv__15ChapterDispTaskFP7CFcvTRSP7_BODYPT: match (c++, asm .word VU0)
+- gamemod 0x009486E0 put__14TAdverMahoujinFP7CFcvTRSP7_BODYPT: match (c++, asm .word VU0)

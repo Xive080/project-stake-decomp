@@ -1,0 +1,3 @@
+# w2 g546
+- nomatch gamemod 0x00965DE0 Wait_Bpt__12EnZombieTaskFv: frame 0xB0 vs 0xA0 y orden de carga distinto en el prologo (orig carga lh 0x5C, lbu 0x1DF1, lw 0x1D84 antes del movz; mio mezcla); 1240 B vs 1204 B. vsqi/vlqd se emiten con asm { vsqi.xyzw vf28, (vi13++) } (mnemonicos reales, el scheduler los mete en delay slots); sin ajustar estructura de temporales tagNLpoint3
+- nomatch trnmod 0x009E4F90 judge_put__12TrainingTaskFv: casi (misma estructura, 1200 B vs 1204 B). Diferencias: (1) en el switch del 0x502905 el orig pone `lui $v1` (tabla) en el delay de beqz y separa sll/addiu; mio deja nop y lui/addiu juntos; (2) en `if (this->0x60 >= 9)` el orig usa `slti $at,$v0,9; bnez $at`, mio `slti $v0,$v0,9`; no hallada la construccion C que lo reproduzca

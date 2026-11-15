@@ -1,0 +1,16 @@
+// opmp_strip_update__ResultTask @ 0x0097EC60 (gamemod) - byte-match a mano
+// lang: c
+typedef struct { float **src; } X;
+struct T { char pad[0x28]; float **p; };
+struct P { int a; int n; };
+void f(struct T *t, struct P *p)
+{
+    int n = p->n;
+    float *d = (float *)((char *)p + (n * 5 + 12) * 4);
+    while (n--) {
+        d[0] += 0.001f * t->p[0][0];
+        d[1] += 0.001f * t->p[0][1];
+        t->p = (float **)((char *)t->p + 4);
+        d += 2;
+    }
+}

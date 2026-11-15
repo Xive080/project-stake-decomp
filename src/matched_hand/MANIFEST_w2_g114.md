@@ -1,0 +1,14 @@
+# w2 g114 manifest
+- match main 0x00200050 setLink__6CChainFP6CChain - main_f_00200050.cpp (lang c)
+- nomatch main 0x001FDAF0 entryOskBank__15OneSkinMgrClassFP11DATAENT_REQ - switch(default,1,2,3,4) con llamadas (self,r) da estructura casi igual (144 B) pero mwcc rellena los delay slots de los beq (el original deja nop) y no logro reproducir los nop
+- nomatch main 0x00200050 -> ver match arriba
+- nomatch main 0x0020D4D0 __dt__10ErsPplTaskFv - 4 bytes de mas: el original rellena el delay slot del primer beqz a0 con lui; mio deja nop
+- nomatch main 0x0020D560 __dt__10PeopleTaskFv - misma forma que ErsPplTask (offsets 0x1D9C/0x1EF0/0x1F20), no probado por el mismo bloqueo
+- nomatch main 0x00218900 exec__13EntryDatClassFv - el original usa ternario ramificado (slt+bnez+li 0x100) y mwcc genera movz; regs s0/s1 tambien intercambiados
+- nomatch main 0x00218A70 flushCur__13EntryDatClassFv - mismo patron que exec
+- nomatch optmod 0x00933BF0 setDefaultModeParam - 144 B, 16 bytes distintos: solo orden del move s3,a0 y addiu v1 (planificacion)
+- nomatch optmod 0x00934440 checkColli__5CMenuFii - slot 11 vtable ok, regs ok; mwcc duplica p++ y mete nop extra en el tail del bucle (156 vs 144 B)
+- nomatch optmod 0x009350F0 checkColli__5CMenuFiii - igual que la anterior
+- nomatch optmod 0x00935490 gamesystemDefault - con externs grandes 144 B y 37 bytes distintos: mwcc sube la lb de D_0093DB28 al principio, el original la deja tras los sb
+- nomatch shpmod 0x009CBA40 shotsw_numcheck - 144 B, regs correctos; en el original el sll v0,s1,1 va en el delay slot del bltz, el mio deja nop
+- nomatch shpmod 0x009CCBD0 new_OriginalMotTask - 144 B con new(0,..) placement; solo difiere el tail: original hace move a0,v0 / beqz a0 y ctor de 5 args devolviendo this

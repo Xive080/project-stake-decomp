@@ -1,0 +1,13 @@
+# w2 grupo 157
+- gamemod 009668B0 Jump_Bpt__12EnZombieTaskFv: nomatch - solo difiere el slot de retardo: original `bc1t` con `move $a0,$s0` en el delay y `nop` tras el jal CheckCom; mio al reves (nop / move)
+- gamemod 00973540 faceAnim__7NpcTaskFv: match -> gamemod_f_00973540.cpp (C; global pequeno gv[4] para acceso por $gp)
+- gamemod 009744B0 b3_st3bs03_mae04_Job00__7NpcTaskFv: match -> gamemod_f_009744B0.cpp (c++, asm .word para vsqi/vlqd; clave: float* pa=&q->a)
+- main 001C9970 gameCameraCtrl__22CameraMgrInternalClassFv: nomatch - queda orden de prologo (move $s3,$a0 / lui) y t9 vs move a0/a1 antes de __ptmf_scall (7 bytes)
+- main 001DB4F0 initMurahensin__9FcvEffectFv: nomatch - la copia de D_26A608 (3 floats) sale con lui $at por float; el original usa lui+addiu $v1 y 3 lwc1; ademas orden de move $s2,$a0 vs addiu $a1,9
+- main 001DEA30 putPlant01__9FcvEffectFv: nomatch - bucle: original rellena el slot del bnez con slti $at (y slti $v1 hoisted); mio duplica slti $v1 y deja nop (2 palabras de mas)
+- main 001DF6E0 putBoss3xLaserPrep__9FcvEffectFv: nomatch - solo asignacion de registros: original this=$s0,i=$s1,off=$s2; mio this=$s2 (y orden lwc1 f24/lui 1.0)
+- main 001E34F0 WAIT_CAMFRM__13EventCtrlTaskFv: nomatch - original recalcula el 1 con addiu $v1 duplicado y no usa beql/CSE de ents[idx]; mio fusiona (204 B vs 212 B)
+- main 001EDFF0 read_SYNCH_gun2__11GunMgrClassFi: nomatch - prologo (addiu $sp antes de sll) y delay slots de beqz/beq distintos
+- main 002032B0 ctrl__13NoGameHitTaskFv: nomatch - con asm .word casi: difiere el lui 0.07 (original en slot de bc1f) y orden swc1 $f20 / move $s0
+- main 002069E0 ShapeAnimParasite__10PeopleTaskFv: nomatch - orden de scheduling: lw $a1,8($v0) antes de lw $a0,0x1D70; addiu 3 vs sh 0x1E34; move a0 vs addiu a2 (46 bytes)
+- main 0020DE80 joinGameInit__10PlayerTaskFv: nomatch - solo 20 bytes: move $a0,$s0 en slot del bne y addiu $a1,3 en slot del jal startInit; lw $a1,8($v0) antes de lw $a0 en changeExec

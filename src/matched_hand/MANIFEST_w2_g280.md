@@ -1,0 +1,4 @@
+- nomatch bs5mod 0x009CBDA0 CtrlPut__17TBoss5WaterPillarFv: no intentado a fondo (VU0 vsqi/vlqd + sq/lq, 4 llamadas float); presupuesto empleado en las otras tres.
+- nomatch bs6mod 0x009CED90 CtrlPost__13TBoss6XBulletFv: casi con c++ (switch s168 {0,1,2} + switch interno s16c, 2 comparaciones); difiere que el orig rellena el delay de beq con addiu v1 y usa beql con addiu a0,s0,0x180 sin duplicar el addiu en el bloque del case 1 (mio 360-372 B vs 356) y la cola de s170 (beql con move a0,s0 en el delay).
+- nomatch gamemod 0x0092C8A0 Vector_Hit_Box_Sub__Fv: el prefijo (hasta madd.s/jal) cuadra en C; falla (int)(10.0f*d): mwcc emite jal fptosi en vez de cvt.w.s inline (problema conocido, ver otros manifiestos); con asm{cvt.w.s} la funcion se desoptimiza (568 B).
+- nomatch gamemod 0x00932E00 __ct__17Boss6WindHaneTaskFP11ENEMY_TABLE: ctor con this spilleado en 0x2C($sp) y recargado cada vez; ni base virtual ni this volatile lo reproducen (obj 344-368 B vs 356).

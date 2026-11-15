@@ -1,0 +1,5 @@
+# w2 grupo 399
+- nomatch bs4mod 0x009CDCD0 SetBossLight__6TBoss4Fv (600 B) - estructura, switch (ladder 4,3,2,1,0 con agrupacion 0/1 y 2/3), frame 0xA0 y locales OK; difiere solo el relleno de delay slots (mwcc propio rellena `beq a0,2` con `addiu v1,1` y `bne a1,v1` con `addiu v1,2`; mi build deja nop) y 8 B de mas
+- nomatch main 0x001FB5C0 nearZYXrotYAxis__12BodyMgrClassFP4XYZAP4XYZAf (600 B) - casi igual (cvt.w.s via inline asm, regs f21-f24, frame 0x100); difiere en delay slots (`bne s1,v0` con `lui v0,0x3f80` en el slot; mi build nop) y orden del setup de a0 antes de `neg.s f12` en nlRotateAxeSC (obj 608 B vs 600)
+- nomatch main 0x00222300 st3SoraUV__14TrnKomono2TaskFv (600 B) - bucles con `i<=0xDB013B` dan el frame 0x20 correcto; difiere solo que mwcc original llena el slot de `bne/bc1t` con `addiu v0,1` (mi build: nop + addiu) -> obj 608 B vs 600
+- nomatch aomod 0x00A04F10 st6taDoor__11Komono2TaskFv (604 B) - todo igual salvo gp-load en $a1 vs $a2, orden `mtc1 $zero,$f13` vs `ori`, y 2 delay slots sin rellenar (bc1t con `lui v1,0x3f99`, bc1f con `addiu v1,1`); obj 612 B vs 604

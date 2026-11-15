@@ -1,0 +1,13 @@
+# w2 grupo 58
+- match acmod 0x00A1ABF0 __dt__16TutControlerTaskFv
+- match acmod 0x00A1AC40 __dt__18TutorialSampleTaskFv
+- match acmod 0x00A1AC90 __dt__10TutSprTaskFv
+- match acmod 0x00A1ACE0 __dt__14TutHitmarkTaskFv
+- match acmod 0x00A1AD30 __dt__12TutPlDamTaskFv
+- match aomod 0x009F6940 __dt__10KusariTaskFv
+- match aomod 0x009F6990 __dt__21KomonoKusariHahenTaskFv
+- match aomod 0x009F6B90 __dt__22KomonoCrosetKowareTaskFv
+- match aomod 0x009E9B10 ctrlPost__17KomonoTumiageTaskFv
+- match bs2mod 0x009CCCA0 CtrlPost__9TBoss2EffFv
+- nomatch acmod 0x00A18C40 dispCartridgeInit__18TutorialSampleTaskFv: bucle con puntero en $a1 y contador en $a0 coincide salvo que mwcc emite addiu $a1,$a0,0xc70 antes de sw $zero,0xc6c($a0) (orden de las dos primeras instrucciones)
+- nomatch bs2mod 0x009C88B0 CheckWeakHit__9Boss2TaskFi: cadena de comparaciones st==2, ==1, ==0 con 'b' al final (76 B); switch/if/goto dan 48-92 B, no reproduce el esquema de saltos

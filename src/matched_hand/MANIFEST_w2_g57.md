@@ -1,0 +1,12 @@
+- match orgmod 00A11440 gunOrgBulletSet__10PlayerTaskFv
+- nomatch shpmod 009CC700 OrgSetDispScore__12OriginalTaskFv - solo difiere el orden de init: orig lui,move a3(r),move a2(i),addiu t0(D_502690); nuestro lui,addiu t0,move a2,move a3
+- match trnmod 009F1330 ctrl__12CTrn10KomonoFv
+- match acmod 00A102A0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A102F0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A149B0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A14A00 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A14B80 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A163B0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A164B0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A17DA0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)
+- match acmod 00A17DF0 dtor (C, if(p){vptr;if(p){vptr;base_dt(p,0)}} return p)

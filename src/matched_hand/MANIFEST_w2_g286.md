@@ -1,0 +1,6 @@
+# Manifest w2 grupo 286
+
+- nomatch bs2mod 0x009C90C0 Damage__9Boss2TaskFUi: 368 B del mismo tamano; queda 1 instruccion de diferencia de registro/orden en la 1a llamada a func_217C30 (orig: ori $a1 antes que lui/addiu $a0 y move $a2,$a1; mio: lui/addiu $a0 primero) y en el bloque case 2 el orig asigna 1.2f a $f1 y 1.0f a $f2 (mio invierte/relee 0x2074). Estructura switch (case0 cae en case1, case2 al final) correcta.
+- nomatch bs2mod 0x009CA0B0 FinishTask0__9Boss2TaskFv: no intentado a fondo; usa $fp (marco con objeto C++ con tabla de excepciones, bucle infinito muerto 'b .' y llamada a func_1C7140 inalcanzable), no reproducible con C normal.
+- nomatch bs2mod 0x009D40B0 CtrlPre__18TFlyingPillarBlockFv: 368 B iguales, 18 bytes distintos: orig usa $a1 (no $v1) para la constante 1 comparada tras func_212D00, y carga lw $a1,8($v0) antes de lw $a0,0x160($s0) en las dos llamadas a func_1A3F60 (mio al reves). Truco clave: acceder a D_009D6F90/6FA0 con ((int*)&D)[2] para forzar lui+addiu.
+- nomatch gamemod 0x009526D0 FirstCtrl__13EnVampireTaskFv: mio 376 B vs 368; difiere el orden del addu (orig: addu $a1,$a0(idx*208),$a3(base); mio base,idx*208) y el orig rellena el delay slot de bc1t con addiu $v1,1 (mio nop). Globales gp-relativos correctos con extern pequeno.

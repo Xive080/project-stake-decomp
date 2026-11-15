@@ -1,0 +1,2 @@
+# w2 g642
+- nomatch gamemod 0x00955E00 Attack_Eknd__13EnVampireTaskFv (0xA10 B): switch de 7 casos (tabla de saltos, caso 0 cae en caso 1), 2 bases (llamadas con this?this+0x30:0 = segunda base), VU0 vsqi/vlqd via asm .word. C++ estructuralmente cercano (2640 B vs 2576 B). Primera diferencia: despacho del switch (orig: lui;sll;addiu / mio: lui;addiu;sll) y en el caso 0 el jal setAtcPlID__ va con delay nop (a0 intacto) mientras que el mio rellena el delay con paddub a0,s0; despues divergen el orden de cargas f34/f1DA8 (orig v1/a2) y la llamada func_1FA640.

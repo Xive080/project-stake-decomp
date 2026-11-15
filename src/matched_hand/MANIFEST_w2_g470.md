@@ -1,0 +1,3 @@
+# Manifest w2 g470
+- nomatch optmod 0x009371B0 sightgraphicPutSub__12CsOptionTaskFv (840 B): tamano y estructura OK (840 B); quedan ~45 instrucciones: asignacion de registros de las constantes de la estructura de 0x50 B (orig 0.9f/144.0f/1.0f en a1/a2/a0, mio a0/a1/v0), orden de inicializacion de s0..s4 en el prologo y planificacion de addiu 0x200A en la tercera estructura.
+- nomatch gamemod 0x0096C910 GameContLoop__Fv (844 B): mi C da 836 B; faltan las variables de 64 bits (daddiu s2,1 y movz s3,zero,s2 para a!=0) que no logre reproducir con long long/long/bool/inline, y el orden del resto del cuerpo desde 0x148.

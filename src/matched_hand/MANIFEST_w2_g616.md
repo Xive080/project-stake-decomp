@@ -1,0 +1,2 @@
+# w2 g616
+- nomatch trnmod 009E7F70 time_disp__FUiUiUi (0x830): frame 0x3D0, aritmetica de digitos y stores de structs 0x50 (6+5 en dos arrays) coinciden; difieren (1) asignacion de s-regs: orig y=s0,x=s1,h=s2,d1=s3,d2=s4, mio x=s4,y=s3,digitos s0..s2; (2) en las conversiones u32->float de x+K el orig rellena el delay slot del bltz con srl y no lo repite en la rama negativa (mio lo duplica, +1 insn por conversion, 2132 B vs 2096 B).

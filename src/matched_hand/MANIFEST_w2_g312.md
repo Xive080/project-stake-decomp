@@ -1,0 +1,5 @@
+# Manifest w2 g312
+- main 001D6EE0 dym_loop__12DynamicsTask: nomatch - c++ con asm .word para vsqi/vlqd; 400 B iguales salvo 0xEC: orig mete `lui $v0,%hi(D_500F20)` en el delay slot del bnez del bucle, mio deja nop y lui tras el (404 B); con D_500F20 como struct de 0x40 B / array sale lui+addiu correcto pero el delay no se rellena; con extern pequeno usa $gp (5 B distintos)
+- main 001D7820 donjon_00_loop__12DynamicsTask: nomatch - cadena de 10 compares (0x190001,3,7,0xC,0x10,0x12,0x18,0x1F,0x22,0x29) sobre id; mio deja nop en cada delay slot de beq (orig los rellena con el siguiente ori) -> 436 B vs 400 B
+- main 0021F240 __ct__13TrnKomonoTask: nomatch - ctor con base virtual; `this` en 0x6C($sp) emulado con puntero volatile, pero el orig guarda a1 (flag short) en $s4 (frame 0x70, 5 s-regs) y el mio usa frame 0x60; 388 B vs 400 B
+- orgmod 00A0FC90 putSilver__6McTaskFifff: nomatch - 400 B iguales de tamano; difiere el orden/registros: orig carga lb (0x502905) y el puntero D_00A123B0[g] antes de las constantes float y usa a2=1.0f,a3=1.1f,a1=2; mio usa a0=1.0f,a1=1.1f

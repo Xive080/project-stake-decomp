@@ -1,0 +1,13 @@
+# Grupo 140 - byte-match a mano (mwcps2-2.4-001213, -O4,p). 2 match de 12.
+- match aomod 0x009E2EF0 setLink__9CBoxPointFP9CBoxPoint: aomod_f_009E2EF0.cpp (c++)
+- match gamemod 0x0094F6E0 Disp__14EnEtc4Obj2TaskFv: gamemod_f_0094F6E0.cpp (c++; vsqi/vlqd como asm .word)
+- nomatch main 0x00227AF0 CheckGyouNum__11TrnMojiUchiFPcPi - logica correcta (184 B); solo difiere el orden de los moves de args en el bucle: el orig deja `addiu a1,s1,1` en el delay del jal y `move a0` en el delay del bnez de cola; mwcc lo invierte
+- nomatch bs3mod 0x009CECF0 CtrlPre_Run__11TBoss3LaserFv - 188 B, solo 2 instr. permutadas: el orig pone `addiu a0,s0,0x268` en el delay del jal func_94FC60 y `sb 1,0x1BE` antes; el mio al reves
+- nomatch bs5mod 0x009C59B0 ControlByMotion__6TBoss5Fv - logica (72.0/240.0, 0x1A0124/0x1A0125) ok pero el orig usa `beq id,0x1C9 -> cuerpo; b fin` y delay slots (lui en bc1t, li t0 en delay del jal) que mwcc no reproduce
+- nomatch gamemod 0x0095E000 MotSupSet2__12EnZombieTaskFiii - logica ok (herencia multiple con sub-objeto +0x30, 1FA640 con 5 args incl. t0); difiere la asignacion de registros de los params (orig t1/v1/t0; mio t2/t1/t0) y el uso de a1-a3 como temporales
+- nomatch gamemod 0x00973080 b5xOtherDisp__7NpcTaskFv - 188 B, solo difiere el ultimo jal func_1FE890: orig `move a1,s0` antes y `addiu a2` en el delay; mio al reves (necesita `return;` tras el ultimo call para igualar el tamano)
+- nomatch gamemod 0x0097A6D0 mainMenu__13PauseMenuTaskFv - 192 vs 188 B: el orig mete `move a0,s0` en el delay del beqz (hoist del else) y deja `nop` en el jal; mwcc mete addiu a1 en el delay
+- nomatch gamemod 0x0097C800 PutForEntry__13PauseMenuTaskFv - cuerpo identico; en cada `if(fl&x) call(this)` el orig pone `move a0,s0` en el delay del beqz y nop tras el jal, el mio nop en el beqz y move en el jal (mismo problema de delay slot que otros grupos)
+- nomatch gamemod 0x0097CE90 __dt__10ResultTask - plantilla dtor con vbase inline (EH/delay slots), no intentado a fondo: otros grupos agotaron ~17 variantes
+- nomatch gamemod 0x0097DCD0 GetNumAccuracy__10ResultTaskFi - necesita cvt.w.s inline (.word 0x46000024) + mfc1 y lwc1 de un int; mwcc -O4,p llama a fptosi; no intentado
+- nomatch gamemod 0x0097F7A0 __dt__18CWaterSurfaceModelFv - dtor con frame $fp 0x80 y EH (jal 1C7140 sobre fp+0x40/0x60, bucle b . muerto); no reproducible con -O4,p

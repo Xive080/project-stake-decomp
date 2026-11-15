@@ -1,0 +1,5 @@
+# Manifest w2 g254
+- match   gamemod 0x009495B0 PutHeatScreen__11CHeatScreenFv - hand_check OK (c++), fichero gamemod_f_009495B0.cpp
+- nomatch bs3mod 0x009C6750 CheckDamageEnd__9Boss3TaskFv - cvt.w.s solo via asm{}; el test de bit usa idiom "addiu v1,1; andi a0,a1,m; movz v1,zero,a0; beqz v1" (valor bool materializado) que no se reproduce: con if(fl&m) sale andi+beqz; con (..?1:0)==1 sale movz pero con otros registros y bne extra. Resto del cuerpo coincide en forma
+- nomatch bs6mod 0x009CA100 GetPathParam__9Boss6TaskFifP4ANPO - borrador funcional pero difiere en: globales gp (lw t0,-0x7338($gp); a0=gp-0x7310 requiere sdata), vec local sp+0x30 leido en bloque antes del jal, orden del switch (beq 2, beq 1, beqz 0), movz de flag 0x800, no se spillean f20-22 en el original
+- nomatch gamemod 0x00974110 st3bs01_00b3c_Job__7NpcTaskFv - forma casi igual (new con ctor inline + stores); difiere: x en $t0 en vez de $v0, el original testa beqz $v0 justo tras el jal (move a s1 en delay slot) y calcula constantes (a3,t0,a0,a2,a1) antes de la 1a store tras func_1A3C40

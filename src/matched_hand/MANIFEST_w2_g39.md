@@ -1,0 +1,13 @@
+# Grupo 39 (w2)
+- nomatch gamemod 0x00943AC0 GetNumPlayer__Fv: clamp de (short)(global-1) a 0..1; mwcc duplica el slti y usa beql (obj 60-64 B vs 52 B); el original hoistea slti al delay slot de bgez
+- match gamemod 0x00978280 destroy__10CParticlesFv
+- match gamemod 0x00978B00 __ct__15CColorGradationFP14GRADATION_DATA
+- match main 0x001A4100 __nw__10SystemTaskFUiPvP11SYSTEM_TASKP11SYSTEM_TASKP11SYSTEM_TASK
+- match main 0x001C8710 setBGCtrlTbl__11BGCtrlClassFs
+- match main 0x001E3B70 OVLAP__13EventCtrlTaskFv
+- match main 0x001E47B0 FLUSHDATA__13EventCtrlTaskFv
+- match main 0x001E4D40 JIMAKU__13EventCtrlTaskFv
+- match main 0x001E7B50 put__7CFcvTRSFff (c++, vsqi/vlqd como .word)
+- match main 0x001E7BB0 putNotPushPop2__7CFcvTRSFff11tagNLpoint3if (c++)
+- match main 0x001F3790 reqPauseUntilAllDataEntry__13PauseMgrClassFv (c++, break 0 como .word 13)
+- match main 0x001FA920 setSupplement__12BodyMgrClassFii (c++)

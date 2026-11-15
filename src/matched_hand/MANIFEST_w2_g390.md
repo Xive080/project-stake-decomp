@@ -1,0 +1,5 @@
+# w2 g390
+- main 001FC070 entryBankImm__11MotMgrClassFi: nomatch - tamano y estructura iguales (568 B, flags -O4,p -sdatathreshold 0); solo difiere la asignacion de registros salvados (orig s1=n,s2=buf/sz,s3=&tabla[idx]; mio s1=&tabla,s2=n,s3=buf) y el orden de calculo de s3 y de la direccion de D_51481A
+- trnmod 009EF5B0 ctrl__12CTrn08KomonoFv: match (lang c++; vsqi/vlqd como asm .word; 1.0f en variable local por bloque, 2.0f literal en el 2o bloque)
+- main 001CA6C0 game_calcGameCam__22CameraMgrInternalClassFi: nomatch - marco 0x90 OK con dos temporales de 0x20 B; difiere la asignacion de s0/s1/s2 (orig s0=tabla+0x10,s1=cam+0x150,s2=cam; mio s0=cam,s1=tabla,s2=+0x150) y el relleno de delay slot tras is_DemoPlay (orig lui $at en el slot, mio nop)
+- optmod 00935EB0 credits__12CsOptionTaskFv: nomatch - con switch 588 B vs 572 B: faltan los lui $at rellenando delay slots de beq y orig mantiene a1=2/a2=1 como constantes (mio v1/a1); llamadas virtuales y logica correctas (vtable slots v2,v4,v7,v8,v12)

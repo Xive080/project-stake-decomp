@@ -1,0 +1,13 @@
+# Manifest w2 g95 (groups_all.json[95])
+- main 0x001E7A50 put__7CFcvTRSFf: nomatch - 4 ramas flags&0x20/0x80; mwcc deja la instr hoisted (andi/lui) duplicada en el bloque destino del slot (obj 132 B vs 124 B)
+- main 0x001E7AD0 put2__7CFcvTRSFf: nomatch - identica a put (mismo problema)
+- main 0x0020F060 setMaxLife__10PlayerTask: match - if(*(short*)0x500F14==10) con gotos para bloques case2/case1; OK en c y c++
+- main 0x00210C60 dispBulletInit__10PlayerTask: nomatch - solo difieren 2 instr (orden sll a0,a2,2 vs lui v1 en el calculo de src)
+- main 0x00213450 exec__14PostPlayerTask: nomatch - cadena if m==2/1/0 con layout de bloques distinto (120 B vs 124 B)
+- main 0x002177A0 releaseMuteSound__13SoundMgrClass: nomatch - clamp usa $at (slt $at) y hoist de move a0; mio usa $v1 y duplica
+- main 0x00218FB0 entryBankObj__13EntryDatClass: nomatch - solo difiere el orden de move s1,a0 (planificacion), 5 instr
+- main 0x0021B170 checkEndCP__14CTrnKomonoBase: nomatch - casi (bucle goto con b a condicion); falta hoist de addiu v0,1 / move v0,0 en delay slots (124 B vs 120 B)
+- main 0x0021C5B0 newPtcl__23KomonoTrnDishKowareTask: nomatch - new T[n] con __construct_new_array ctor=0,dtor=0 size 0x40; no logro clase que anule ctor/dtor
+- main 0x00225350 animback__8IraiNote: nomatch - solo difiere store de 0.0/1.0: orig usa swc1 $f1 (reg de la comparacion), mio sw $zero / sw $v0 (const-prop)
+- optmod 0x0092C2B0 setScale__19CCompositeCsoptItem: match - -lang c++, clase con 4 virtuales previos + CCsoptItem::setScale, bucle 16 items vcall slot 0x18
+- shpmod 0x009C9F30 equipIconFade__Fiii: nomatch - constante 0.526315808296f correcta; difieren orden prologo (lui antes de addiu sp) y hoist de lui 0x3f00 en else

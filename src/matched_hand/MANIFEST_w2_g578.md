@@ -1,0 +1,3 @@
+# w2 g578
+- nomatch main 0x001EA1E0 eCHGFOG__11FogCtrlTaskFPUi (1448 B): estructura casi completa (switch a[1] con tabla de 6 entradas, 5 sub-estructuras de 16 B desde +4, abs via if(d<0) d=-1.0f*d, globales lui $at). Ultima diferencia: con `default: case 0:` mwcc no rellena el delay slot de bc1f con `lui $v0,0xBF80` (pone nop; 64 B de mas) y en la cabecera emite lui/addiu/sll en vez de lui/sll/addiu. Sin default si rellena, pero entonces falta la rama beql de fuera de rango.
+- nomatch bs2mod 0x009C4B50 __ct__9Boss2TaskFP11ENEMY_TABLE (1456 B): ctor C++ enorme con `this` reloaded desde 0x4C($sp), ctores inlined y muchas llamadas; no intentado a fondo.

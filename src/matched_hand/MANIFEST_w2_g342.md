@@ -1,0 +1,5 @@
+# Grupo 342 (w2)
+- nomatch trnmod 0x009E58C0 failed_put__12TrainingTaskFv (460 B): con -lang c++ el cuerpo y la pila (0x110) coinciden en estructura, pero en la llamada a sprputm mwcc carga 7.0f en $f12 antes que 1.0f en $f13 (orig: 1.0 primero, luego 7.0, nop, y addiu $a2 mas tarde); obj 456 B vs 460 B.
+- nomatch aomod 0x009EDAE0 silverGrassCtrl__11Komono3TaskFv (464 B): falla el orden del addu del indice*208 (orig v1+a2), el reparto de delay slots en setColli (orig mueve move $a0 al delay del bnez) y el orden del switch (orig testea ==1 antes que ==0); 480 B vs 464 B.
+- nomatch bs3mod 0x009CF7C0 __ct__16TBoss3LaserLocusFP11TBoss3Laser (464 B): ctor con base virtual (vbptr en this+0, base en +0x7C, llamada a func_2197F0, this spilleado en 0x3C($sp)); la jerarquia reconstruida genera inicializaciones inline distintas (248 B vs 464 B).
+- nomatch bs4mod 0x009C92E0 SetCamPathAttr__6TBoss4Fv (460 B): switch con tabla de saltos casi igual (22 bytes distintos): tabla de valores (a,b,c) y default primero OK; difieren el orden sll/addiu del acceso a la tabla (0x38-0x3C) y en los casos con a=0 el orig emite sb $zero antes del addiu del 2o valor (0x64, 0x120).

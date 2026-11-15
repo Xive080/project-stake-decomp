@@ -1,0 +1,13 @@
+# w2 grupo 111
+- gamemod 0x0097B760 pauseConfig__13PauseMenuTaskFP13PauseMenuTask: nomatch - todo coincide (struct de 3 floats copiado de globales, cadena if 1/2) salvo el orden de `sw $zero,0x60` / `addiu $v1,5` / `sw $v1,0x64` (el objetivo hace sw zero antes del li; mwcc sube el li); probados orden de asignaciones, switch, volatile, array
+- main 0x001CEAA0 init0__6CClothFiii: nomatch - mismas llamadas Malloc (80*a*b, 72*n, 4*n x3) y offsets; difiere el scheduling del prologo (objetivo: sh a3 antes del sll a1; mio sll primero) y que `sw v0,0x30` va en el delay slot del ultimo jal Malloc (tras `move a0,s0`)
+- main 0x001D4ED0 eCHGDOF__11DofCtrlTaskFPUiii: nomatch - estructura y registros ok (s0=p+3, s1=id, s2=ptr); solo difiere la posicion de `addiu $s0,$a1,0xc` (objetivo tras los move s3/s4, mio justo tras el lw s2)
+- main 0x001DB5D0 initBoss3xBombEyeH__9FcvEffectFv: nomatch - en C (struct copiado, gp con extern int[2]) todo igual salvo scheduling: objetivo `move s1,a0` antes de `li a1,1` y `sw 0x28` (110.0f) antes de `addiu a0,gp`; mio al reves
+- main 0x001E5270 PutForEntry__12EvCancelTaskFv: nomatch - mismos 14 stores/valores en el SPR_ARG de pila; difiere el scheduling/asignacion de registros de las constantes (objetivo: lb en a0, constantes en t0/a3/a1/a2, stores despues de todos los lui)
+- main 0x001FA540 motChange__12BodyMgrClassFP10MotObjTaski: nomatch - coincide salvo 3 reordenaciones: `move s1,a1` va despues de `sb 0x3A` en el objetivo, `sw s1,4(a0)` antes de `addiu v0,s1,0x70`, y `move a2,s0` antes de `addiu a0,gp`
+- main 0x00201CF0 updateEntryStat__15OverlayMgrClassFii: nomatch - switch con fallthrough (casos 0/13/default -> 11/12 -> 10 con cola propia y b al final; 3->2->4..9->1 con segunda cola) reproduce estructura y bytes del cuerpo; solo difiere que el objetivo rellena el delay slot del `beqz $at` con `lui $v1,%hi(jtbl)` y mio deja nop (+4 B)
+- main 0x00216100 eENB__16ScrBlurCtrlClassFPUi: nomatch - coincide todo salvo orden de `move s1,a0` y `addiu s0,a1,0xc` (objetivo: move s1 primero y el addiu en el delay slot del bnez)
+- main 0x00219FA0 free__14TexBufMgrClassFP10TexSurface: match (lang c++) - clave: `if ((b = getFreeBlock()) != 0)` y copia struct `*b = *s` (5 int + 2 ushort) -> main_f_00219FA0.cpp
+- trnmod 0x009F0C40 checkColli__12CTrn10KomonoFv: match (lang c) -> trnmod_f_009F0C40.cpp
+- aomod 0x009E2310 __dt__8ItemTaskFv: match (lang c) - clave: el `beqz` vacio del dtor inline del miembro se obtiene con `switch((int)m){case 0:break;default:...}`; externs como char[64] para evitar sdata -> aomod_f_009E2310.cpp
+- bs3mod 0x009D0660 __dt__14Boss3XWingTaskFv: match (lang c) - igual que ItemTask -> bs3mod_f_009D0660.cpp

@@ -1,0 +1,13 @@
+# w2 grupo 116
+- nomatch main 001EF0B0 read_SYNCH_gun1__14SwitchMgrClassFv: estructura de bucle correcta pero mwcc hoistea las constantes 1 y 6 a registros ($a0/$a1) y el original las materializa en $v1 dentro del bucle; difieren la asignacion de registros (46 bytes)
+- nomatch main 001EF7F0 __dt__10PadActTaskFv: dtor con base virtual (vbptr en +0, vptr en +4, SystemTask en +0x1C); en C casi igual salvo la cola (delay slot sin rellenar tras el null-check de la base); en c++ no sale la disposicion de vptr/vbase ni la llamada inline a SystemTask
+- nomatch main 001FDC30 free__15OneSkinMgrClassFi: cuerpo identico (solo difiere el orden de la prologa: orig addiu sp / sll a1 / sq ra / lui intercalados; mio hace sll+lui antes del addiu sp)
+- nomatch main 0020EE30 checkCredAndStBtn__10PlayerTaskFi: casi igual; el original rellena el delay slot del beqz tras is_PressStart con 'lui $at' (acceso a 0x500F14) y el mio deja nop
+- nomatch optmod 0093B1D0 memoryCardLoad__12CsOptionTaskFv: con switch(1 cae a 2) sale casi igual; difiere solo el orden de los dos lw antes de func_1A3F60 (orig: lw a1,8(v0) antes que lw a0,0(s0); mio al reves)
+- nomatch trnmod 009EDCD0 __dt__15CTrnKomonoBase2Fv: dtor con EH (frame $fp, jal 1C7140 muerto); con -Cpp_exceptions on casi igual, difiere la cola (orig: tras el delete 'b' a 'move v0,s1')
+- match acmod 00A10890 ctrl__15RankHitmarkTaskFv (c++, vsqi/vlqd como asm .word): acmod_f_00A10890.cpp
+- nomatch acmod 00A16710 __ct__10Title2TaskFv: c++ con base virtual (this en pila) casi igual; difiere el orden de los lui/addiu y el registro del vptr (orig $t0, mio $a0)
+- nomatch aomod 009F40C0 checkEquipItem__Fii: tabla de saltos + bucle correctos; solo difiere que el orig rellena el delay slot del segundo bne con 'lui $v1' y el mio deja nop
+- match bs2mod 009C8440 prtsDispFunc__9Boss2TaskFP7_BODYPT (c): bs2mod_f_009C8440.cpp (switch con return en cada case)
+- nomatch bs2mod 009CEE20 __dt__21CSwordTakionParticlesFv: dtor con EH ($fp, __unexpected muerto), mismo patron de cola que 009EDCD0; no probado a fondo
+- match bs3mod 009C7FB0 actDelete__9Boss3TaskFv (c): bs3mod_f_009C7FB0.cpp

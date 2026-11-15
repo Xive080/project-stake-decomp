@@ -1,0 +1,3 @@
+# w2 g559
+- nomatch gamemod 0x0095B640 Damage__12EnZombieTask (1300 B): usa sq/lq VU inline (vsqi/vlqd vf28-31 alrededor de llamadas), tabla de saltos jtbl_009B5880 de 6 casos con bloques sin etiqueta propia; no abordado dentro del presupuesto (m2c no soporta VU ni jtbl).
+- nomatch shpmod 0x009C7A20 shop_buy_open_book2__12OriginalTask (1300 B): borrador parcial; el prologo (frame 0x90 vs 0x40 mio, locales/struct de 0x40..0x88 sin reproducir), el patron if(x!=1){if(x==0)x=1;} (orig carga v0=1 antes de beq, mio lo hace distinto) y el resto del cuerpo (switch de botones, conversiones uint->float) sin cuadrar; ultima diferencia: tamano de pila y orden de instrucciones desde 0x18.

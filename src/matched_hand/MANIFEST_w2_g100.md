@@ -1,0 +1,13 @@
+# w2 grupo 100
+- bs3mod 0x009D0540 __dt__15Boss3SubchrTaskFv: nomatch - dtor con base virtual; mwcc no rellena el delay slot de beqz (lui hi(vtbl) antes del beqz, nop en el hueco) -> 136 B vs 132 B; mejor variante (struct C) difiere solo en ese nop
+- bs3mod 0x009D05D0 __dt__14TBS3XWingLightFv: nomatch - igual: delay slot del 2o beqz no se rellena con lui (136 B vs 132 B); otra variante: 132 B con solo lui/beqz intercambiados en 0x48/0x4C
+- bs4mod 0x009C7980 AttackDamageFrame__6TBoss4Fv: nomatch - mwcc pone addiu t0,0x40 antes del ori a1 (3 instr de args reordenadas); orig lo deja en el delay slot del jal (24 B distintos)
+- bs4mod 0x009C9D50 ControlDispLife__6TBoss4Fv: match (lang c)
+- bs4mod 0x009CBA90 actDelete__6TBoss4Fv: match (lang c)
+- bs4mod 0x009D2850 __dt__11TBoss4EgureFv: nomatch - mismo patron dtor base virtual (delay slot sin rellenar, +4 B)
+- bs4mod 0x009D29D0 __dt__13TBoss4ShoukanFv: nomatch - mismo patron dtor base virtual (delay slot sin rellenar, +4 B)
+- bs5mod 0x009C7900 ControlDispLife__6TBoss5Fv: match (lang c)
+- bs5mod 0x009C9490 SetDamageMotion__6TBoss5Fv: nomatch - cabecera y switch igualan; falta cola: orig hace move a1,a0 en el delay de bltz y addiu a1,a1,0x30; mwcc deja nop y addiu a1,a0,0x30 (+4 B)
+- bs5mod 0x009C9650 actDelete__6TBoss5Fv: match (lang c)
+- bs5mod 0x009CBB00 __dt__17TBoss5WaterPillarFv: nomatch - mismo patron dtor base virtual (delay slot sin rellenar, +4 B)
+- bs5mod 0x009CD8F0 Morph__9TBoss5IceFv: nomatch - clamp 0..1 con else-if: mwcc deja un lui v1 redundante antes del 2o mtc1 (+4 B); con dos if seguidos 132 B pero falta el b L950 tras t=0

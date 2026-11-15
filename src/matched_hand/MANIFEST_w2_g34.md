@@ -1,0 +1,13 @@
+# Manifest w2 g34
+- main 001E48B0 DOFCTRL__13EventCtrlTaskFv: match (c++)
+- main 001FA8F0 motSupplementMove__12BodyMgrClassFP10MotObjTaskiii: match (c++)
+- main 001FFE70 oskDispFunc__10MotObjTaskFii: match (c++)
+- main 002000E0 setLink__6CChainFP6CChainf: match (c++)
+- main 0020AF60 addPeopleNum__10PeopleTaskFv: nomatch - sh a $gp-global se programa antes del addu en el original; mwcc pone addu antes del sh (6 bytes)
+- main 0020C960 oskDispFunc__10PeopleTaskFii: match (c++)
+- main 00215220 entryEvent__16PostRendMgrClassFPUi: match (c++, hereda de ScrBlurCtrlClass; break 0 con asm{ .word 13 })
+- main 00218990 chkRemain__13EntryDatClassFv: nomatch - el original usa slt en $at + addiu en delay slot y comparacion con bne/li; mwcc genera movz o xor+sltiu
+- main 00219B70 returnFreeBlock__14TexBufMgrClassFP10TexSurface: match (c++)
+- main 00219BA0 returnAllocBlock__14TexBufMgrClassFP10TexSurface: match (c++)
+- optmod 00935210 actvOff__5CMenuFi: nomatch - solo difiere el orden: original sll,sq ra,addu; mwcc sll,addu,sq (vtable slot 0x50 correcto)
+- optmod 00935240 actvOn__5CMenuFi: nomatch - igual que actvOff (slot 0x54)

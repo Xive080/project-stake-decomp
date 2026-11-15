@@ -1,0 +1,5 @@
+# Grupo 382 (w2) - sin matches
+- nomatch gamemod 0x0094E580 EngJimaPut__FUiPCcf: no intentado a fondo (tamano 0x220, float/char loop con paddub; sin tiempo tras los otros tres).
+- nomatch gamemod 0x00966990 AttackPlayerSelect_Bpt__12EnZombieTaskFv: estructura con switch(S500DFC){case1,case2} y globales gp ok; difiere el relleno de delay slots (orig mete 'lui $at' en el delay slot del bnez 0x500F07 y del primer beq; el mio pone nop y repite lui) -> 552 vs 544 B. Mismo bloqueo que AttackPlayerSelect/_Asd de otros grupos.
+- nomatch main 0x001CA900 game_calcGameInt__22CameraMgrInternalClassFi: cuerpo y tamano (540 B) iguales con structs (C 576 B, P 60 B), pero el orden/regalloc del prologo difiere y el orig usa 'addiu $a0,$zero,1' propio en la rama != 1 (el mio reutiliza $a1=1 por CSE); 195 bytes distintos.
+- nomatch main 0x001FE890 attach__15OneSkinMgrClassFP10MotObjTaskP10ONESKIN_DB: con asm{.word} para vsqi/vlqd mwcc deja de usar 'lui $at' en ((short*)0x1F29860)[idx] (usa lui+ori), cosa que el orig si hace; no se logra inline-asm que lo evite (asm inline/always_inline no ayudan). 556 vs 544 B.

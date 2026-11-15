@@ -1,0 +1,4 @@
+# w2 grupo 490
+
+- nomatch hntmod 0x009CABB0 PutFontEng__10HFMojiUchiFiUiPcf (0x39C): mismo tamano (924 B) pero ~420 B distintos; asignacion de registros distinta (orig s0=k, s1=code, s2=q, s3=s, s4=this, s5=col, s6=row; mio s0=col, s1=k, s2=row, s3=code, s4=s, s5=this, s6=q; permutar el orden de declaracion de locales no cambia nada) y mwcc no rellena los delay slots con la 1a instruccion del bloque destino como en el original (p.ej. bne s1,0x508 con addiu v1,-3 en el slot).
+- nomatch main 0x002044E0 Disp__7BudTask (0x39C): mi objeto 968 B vs 924 B; registros s0/s1/s2 ya iguales, pero faltan delay slots rellenados (bc1t -> lui v0,0x3f80; bltz a0 -> lui $at; beqz andi->andi siguiente), orden lw a1/lw a0 en changeExec distinto, y la cadena de comparaciones de mode (3,2,1,0) sale en otro orden/forma.

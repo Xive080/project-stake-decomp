@@ -1,0 +1,2 @@
+# w2 g664 manifest
+- optmod 0x009378C0 configurationPutSub__12CsOptionTaskFi (0xBD4 B): nomatch - estructura reconstruida (16 locals Spr de 0x50 B distintos, bucle 0..3 y 4..7 con k unsigned, switch de idioma 6/5/4/3 con e fuera del if/else), tamano 3044 vs 3028 B; difieren: orden del despacho del switch (orig beq 6,5,4,3 + b default; mwcc genera 3,4,5,6 o bne final), asignacion de registros fp (orig c=$f22,d=$f23,e=$f21,f24..f27; mio c queda en $f27) y planificacion de stores/cvt.s.w en cada bloque de sprite.

@@ -1,0 +1,5 @@
+# Manifest w2 g191
+- acmod 0xA17BE0 Title2TaskConst__Fv: nomatch. Cuerpo equivalente (3x new via func_1A40F0/func_1A4100 + ctor, 4 llamadas finales); registros y cargas iguales hasta el primer ctor. Falla: en el original `beqz; por a0,v0; jal ct; addiu a1,1` (mov de a0 en el delay del beqz, li a1 en el delay del jal), mwcc genera `beqz; nop; addiu a1,1; jal ct; por a0` con 2 args constantes.
+- aomod 0x9E9F80 ctrl__10KomonoTaskFv: nomatch. Contiene vsqi/vlqd (guardado/restauracion VU vf28-31 con vi13), no emitible desde C; no se intento mas.
+- bs2mod 0x9C97A0 actDead__9Boss2TaskFv: nomatch. Cabecera (movz) y resto casi igual; diferencias: `swc1 $f2,0x2130($a0)` (0.0f desde registro; mwcc emite `sw $zero`), epilogo del early-return (`b L; lq ra` en el delay y `por v0` compartido) y orden `sb 2,gp-0x73CC` antes del `lw gp-0x729C`.
+- bs3mod 0x9CAEC0 CheckDamage__14Boss3XWingTaskFv: nomatch. Estructura del bucle/float igual; difiere la cabecera: original carga flags en $a1 y copia a0->s2 en el delay del beqz (mwcc copia s2 antes y usa $a0), y la base t->m se recarga en $v1 con offset en $t0 (mwcc usa $t0 base/$v1 offset).

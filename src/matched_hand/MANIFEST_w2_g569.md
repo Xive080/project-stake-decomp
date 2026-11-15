@@ -1,0 +1,3 @@
+# Manifest w2 g569
+- nomatch main 0x001F9FE0 setMotPtr__12BodyMgrClassFi: no intentado a fondo; usa vsqi/vlqd (save/restore de $vf28-31 via $vi13), mula.s/madd.s, 1364 B con bucle de interpolacion de angulos; fuera de presupuesto.
+- nomatch trnmod 0x009EC600 trn_free0__Fi: switch (n-11, 6 casos) casi igual (35 B distintos con `p=tbl; for(i=0;i<30;i++) fd(obj,*p++)`); difiere en (1) orden sll/addiu del jump table (0x20/0x24), (2) el bucle del caso 12 en el original tiene `b cond` de entrada + delay slot relleno con el lui siguiente; mwcc genera rotado sin b y con nop tras el bnez. Con goto cond obtengo la b pero nop en el delay.

@@ -1,0 +1,13 @@
+# w2 g165 - sin matches (hand_check no dio OK en ninguna)
+- nomatch gamemod 0097C1C0 configGun1Menu__13PauseMenuTaskFv - C casi igual (232 vs 228 B); el orig mete `move a0,s0` en el delay del beqz tras func_201FC0 y deja nop en el delay de jal pauseCancel; mwcc lo pone en el delay del jal (y en gun1 el addiu a1 va en el delay del beq en el orig)
+- nomatch gamemod 0097FFA0 CtrlPut__13TStage4DarkBGFv - 228 B iguales, 1 palabra: orig `addu a0,v1,a1` (offset+base, idx*0xD0) y mio `addu a0,a1,v1`; probadas ~10 formas de la expresion
+- nomatch hntmod 009C9000 __ct__18HuntFileCameraTaskFv - ctor con base virtual (this volcado a 0x2C($sp)); no reproducible (ver otros ctor de CameraTask)
+- nomatch main 001D3330 entryExec_ReadEndWait__13ColliMgrClassFP11DATAENT_REQ - 228 B con ternario pero orig usa movn (s0=n, s1=fin) y mio movz con n en s1; ademas orden de carga a2 antes que a0 en ADXF_ReadNw32
+- nomatch main 001E9B00 __ct__11FogCtrlTaskFv - ctor con base virtual (SystemTaskLevelCheck, this en 0x2C($sp)); spill no reproducible
+- nomatch main 001F4DB0 __ct__15McchkCameraTaskFv - ctor con base virtual, this en 0x2C($sp); frame 0x20 en vez de 0x30
+- nomatch main 00201A80 entryExec_STAT_00__15OverlayMgrClassFP11DATAENT_REQ - casi (232 vs 228): orden de sll/addiu en el calculo de &D_26D630[j] y &D_5036A0[j] (orig sll antes de addiu) y una instruccion de mas
+- nomatch main 0021A680 entryBank_STAT_02__11TexMgrClassFP11DATAENT_REQ - 232 vs 228: orden de carga a2/a1 en ADXF_ReadNw32 y `lui $at` compartido en el delay del beq (orig) que mwcc no hace
+- nomatch main 00226DE0 __ct__22ClearRankingCameraTaskFv - ctor con base virtual, this volcado en pila; igual que CameraTask
+- nomatch main 00227A00 GetMojiCode2__11TrnMojiUchiFPCc - cadena if/else de 9 comparaciones: orig carga la constante siguiente solo en el delay del bne (228 B), mwcc la repite (260 B); probados if, else-if, switch, ternarios
+- nomatch optmod 0093B360 __ct__18CsOptionCameraTaskFv - ctor con base virtual, this en 0x2C($sp); no reproducible
+- nomatch acmod 00A10100 Adver2TaskConst__Fv - 236 vs 232: en el primer bloque el orig pone `move a0,v0` en el delay del beqz y `addiu a1,1` en el delay del jal ctor; mwcc lo deja nop/move en el jal

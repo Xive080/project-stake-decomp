@@ -1,0 +1,12 @@
+match gamemod 0x009710D0 @332@64@__dt__18NameEntryCharaTaskFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x009710E0 @852@64@__dt__19NameEntryCameraTaskFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x009780D0 @8136@64@__dt__7NpcTaskFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x0097A110 @32@160@putEntry__18CDistBallParticlesFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x0097A120 @32@160@put__18CDistBallParticlesFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x0097A130 @180@64@__dt__12TSparkPrtclsFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x0097A140 @240@64@__dt__14TSnowParticlesFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x0097ED70 @9744@64@__dt__10ResultTaskFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x009824E0 @72@64@__dt__13TStage4DarkBGFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x009824F0 @68@64@__dt__12TStage5WaterFv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x00982500 @68@64@__dt__13TStage5Water2Fv - thunk MI virtual-base; OK hand_check c++
+match gamemod 0x00982510 @68@64@__dt__13TStage5Water3Fv - thunk MI virtual-base; OK hand_check c++

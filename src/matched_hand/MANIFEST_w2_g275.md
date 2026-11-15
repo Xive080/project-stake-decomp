@@ -1,0 +1,5 @@
+# Manifest w2 g275
+- nomatch main 0x00223D40 CheckWordReturn__8MojiUchiFPcPi (348 B): estructura de bucle ok pero mwcc fusiona `v==-1||v==-2` en sltiu y asigna regs distintos (orig: cnt=s0 idx=s1 run=s2 p=s3 out=s4 s=s5 this=s6 n=s7; el mio pone n en s0/s4). No se logra bajar la prioridad de n a s7.
+- nomatch shpmod 0x009CD2E0 faceAnim__15OriginalMotTaskFv (348 B): casi; con switch(gState) cases 1..4 y `*(float*)(t+0x1D14) += ...` solo difiere el relleno de delay slots de la cadena de beq (orig mete el addiu del siguiente test en el delay slot; el mio deja nop) -> 364 B vs 348 B.
+- nomatch acmod 0x00A10720 __ct__15RankHitmarkTaskFiff (352 B): casi con `char *volatile t`; el orig recarga this una vez en a0 y usa move t0,a0 (no volatile real), distinta planificacion de lw 0x3c($sp) y orden de lui de constantes.
+- nomatch bs2mod 0x009CE890 add__21CSwordTakionParticlesFP11tagNLpoint3P11tagNLpoint3if (352 B): layout y offsets correctos (elemento 0x30); (int)float requiere cvt.w.s inline (asm) pero el asm altera la planificacion (prologo y mul.s/cvt.w.s en otro orden); sin asm usa helper de conversion.

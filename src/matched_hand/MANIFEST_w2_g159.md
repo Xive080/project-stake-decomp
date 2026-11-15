@@ -1,0 +1,13 @@
+# Manifest w2 grupo 159
+- aomod 0x009EA520 __dt__11Komono3TaskFv: nomatch (no probado a fondo: dtor con base virtual (vbptr en 0x140, vptr 0x600, V en 0x604) + delete de miembro 0x2AC; sin plantilla)
+- bs2mod 0x009C96C0 InitBunshin__9Boss2TaskFv: match
+- bs2mod 0x009CB200 SelectAttackTarget__9Boss2TaskFv: nomatch (switch(short) casos 0,1 + tabla en $gp; cuerpo y cola casi igual (return 1), difiere el orden de sll/addiu($gp) y el hoist de addiu v0,a0,1 al delay slot: 232 B vs 220 B)
+- bs3mod 0x009C7C80 DamageUpperBody__9Boss3TaskFUi: nomatch (switch + base en +0x30 con herencia Z,Y: tamano y gran parte igual; difiere el relleno del delay slot / orden de mov a1,s0 y lui $at)
+- bs4mod 0x009CD500 SelectAttackTarget__6TBoss4Fv: nomatch (misma funcion que Boss2 con offset 0x1F25; mismo bloqueo)
+- bs5mod 0x009CAB30 SelectAttackTarget__6TBoss5Fv: nomatch (misma funcion que Boss2 con offset 0x1F2D; mismo bloqueo)
+- bs6mod 0x009CDC60 new_Boss6AllBat__FP9Boss6Task: nomatch (casi: 14 B distintos; orden de mov t0,s3 vs li a0,0x2D0 y de li a1,1 vs addiu a2,sp,0x50 en la llamada al ctor con flag vbase)
+- gamemod 0x0092BDB0 Shoot_VS_FixBox__13ColliCtrlTaskFUi: nomatch (bucle OK salvo regs s1/s2 (i vs p) y asignacion de registros FP f15-f17 / orden de carga de floats; prologo sll/addiu sp invertido)
+- gamemod 0x00944CF0 __ct__13TAttackObjectFP11ENEMY_TABLE: match (lang c++; bases multiples A,Q,R)
+- gamemod 0x00944DD0 __dt__13TAttackObjectFv: nomatch (no abordado; dtor con bloques de excepcion fp+0x30)
+- gamemod 0x00945420 __dt__6CPrismFv: nomatch (bucle delete OK; faltan los marcos de excepcion (jal 1C7140 con fp+0x60/0x80 + b .) y frame 0xA0: 156 B vs 220 B)
+- gamemod 0x0096D160 GameMissionInit__Fv: nomatch (switch 0/3/2/1 con orden de comparaciones 0,3,2; no consegui el layout: 204-240 B vs 220 B)

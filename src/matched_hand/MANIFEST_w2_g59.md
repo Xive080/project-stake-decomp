@@ -1,0 +1,13 @@
+# w2 g59
+- bs2mod 009D4220 CtrlPre2__18TFlyingPillarBlockFv: match
+- bs4mod 009CCD10 SeqCmdCall__6TBoss4Fs: match
+- bs4mod 009D2800 __dt__14TBoss4KiriKabeFv: match
+- bs4mod 009D2980 __dt__14TSt4YamiKomonoFv: match
+- bs6mod 009D25E0 CtrlPre__15TBS6MaskFeatherFv: match
+- gamemod 0092E280 __dt__13ColliCtrlTaskFv: match
+- gamemod 00933C00 __dt__11HitmarkTaskFv: match
+- gamemod 00933C50 __dt__16LifeUpEffectTaskFv: match
+- gamemod 00933CA0 __dt__14LifeUpTubuTaskFv: match
+- gamemod 00933CF0 __dt__14ItemGetEffTaskFv: match
+- gamemod 00933D40 __dt__16LauncherCtrlTaskFv: match
+- gamemod 00933D90 __dt__16TyakudanCtrlTaskFv: match

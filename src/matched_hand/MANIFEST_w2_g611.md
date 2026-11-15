@@ -1,0 +1,1 @@
+- nomatch gamemod 0x0093F230 Ctrl5_Pre__13EnEtcThrowObjFv (2032 B): switch con jump table de 6 casos, guardado/restauracion de 4 regs VU (sqi/lqd vf28-31) alrededor de llamadas a matriz, bucle de 4 llamadas rand con mfhi, muchos float inlines (mula.s/madd.s); no se intento match completo, demasiado grande/sin borrador compilable. Sin fichero .cpp creado.

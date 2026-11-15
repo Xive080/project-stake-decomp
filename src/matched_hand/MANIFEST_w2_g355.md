@@ -1,0 +1,5 @@
+# w2 g355 (ninguna funcion cayo a byte-match)
+- nomatch acmod 0xA14740 putRanker0__17RankSampleTask_ACFifi - 496 B vs 488 B; difiere el scheduling de las llamadas a new_RankSprPutTask (mwcc rellena el delay slot con el addiu a1 en el original, el mio deja nop) y el orden mov.s f21,f12 / swc1 f20 en el prologo; ademas s1/s2 intercambian registros en el 2o bucle.
+- nomatch bs4mod 0x9C70A0 EntryCameraTarget__6TBoss4Fv - no abordada a fondo (VU0 vsqi/vlqd via asm .word + estructura grande); sin intentos de compilacion.
+- nomatch gamemod 0x971D60 Ctrl__7NpcTask - 532 B vs 488 B; el original mantiene v1=1 hoisteado (slti $at en la 2a comparacion) en el chequeo de c (lb 0x1CC0) y usa movz para (g&4); mis variantes (&&/||/anidado) no reproducen ese hoist.
+- nomatch main 0x1C9FA0 game__22CameraMgrInternalClassFi - 492 B vs 488 B; cuerpo casi igual; difieren la planificacion del prologo y de los args de getCameraPath, y la copia del vector D_266888 (original: lui+addiu y 3 lwc1 desde el puntero; el mio emite lui $at directo por componente).

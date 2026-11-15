@@ -1,0 +1,2 @@
+# w2 g635
+- nomatch aomod 0x009FA910 st2Haguruma__11Komono2TaskFv (2464 B): reconstruida la semantica completa (rangos de frame 50-51.2, 336-339.2, 385-386.2, bloques VU vsqi/vlqd como asm .word en c++), pero no cae: el patron de la macro de rango `sc==0x1A1 && a<=f && f<b` en el original emite `bc1t T; (delay v0=1); b F; nop; T: b End; nop; F: v0=0` (retorno 0/1 con saltos), ningun ternario/inline probado lo reproduce (salen bc1f con otro layout). Primera diferencia: 0x0084 bc1t vs bc1f y orden de b/nop.

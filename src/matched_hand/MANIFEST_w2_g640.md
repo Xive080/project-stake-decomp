@@ -1,0 +1,2 @@
+# w2 g640
+- gamemod 0x0097D0F0 loop__10ResultTaskFv (0x9E8 B): nomatch. Borrador m2c completo y estructuralmente correcto (switch 0..0xF,0x64..0x69), pero mi obj da 2688 B vs 2536 B. Diferencias: en las llamadas func_217C30 el original emite ori a1 antes de lui a0, move a2,a1 y addiu t0,0x40 en el delay slot del jal; mwcc me hoistea t0 y carga a2 aparte. Tambien hoistea li v1,0x3C del else inicial (el original usa v0, delay slot = li v0,1) y el orden de la cadena de beq del switch difiere.
